@@ -40,9 +40,19 @@ Rusty's approval of the exact package and posts.
 
 ## Ann prepares (no Rusty time needed)
 
-- [ ] Stage the working-build link: public copy of SKILL.md in a repo
-      Rusty approves (candidates: RustyDrops/prompt-library or
-      Muse-Tools), link verified live before the claim.
+- [x] Stage the working-build link: DONE 2026-11-25 with Rusty's
+      approval. SKILL.md is staged in the PRIVATE repo
+      RustyDrops/tinyfish-bounty-skills, folder live-source-check/
+      (https://github.com/RustyDrops/tinyfish-bounty-skills/blob/main/live-source-check/SKILL.md),
+      verified resolving on an authenticated view; the repo is
+      private, so the link does NOT open for a reviewer yet.
+- [ ] **Claim-window access decision (Rusty's, at claim time):**
+      TinyFish reviewers must be able to open the working-build
+      link during the Dec 2-9 claim/review window. Either flip
+      the repo public for that window or supply an alternative
+      reviewer-accessible link. Do not file the claim until the
+      link opens for a reviewer. Nothing flips public before
+      Rusty decides.
 - [x] Draft the LinkedIn post text and the Discord #showcase message
       (done 2026-11-25, in claim-drafts.md; [BUILD LINK] placeholder
       is filled when the link is staged).
@@ -58,7 +68,9 @@ Rusty's approval of the exact package and posts.
 
 ## Claim contents (what gets submitted)
 
-1. Link to the working build (staged public SKILL.md).
+1. Link to the working build (staged SKILL.md, made
+   reviewer-accessible for the claim window per the decision
+   above).
 2. Notes: submission-description.md text (what it does, HOW TinyFish
    is used).
 3. LinkedIn post link (tagging TinyFish).

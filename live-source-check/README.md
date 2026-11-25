@@ -65,12 +65,18 @@ window, and the LinkedIn post and Discord share are claim-window
 actions (they announce the claimed build). What exists NOW is
 everything that can exist before the window: the build (SKILL.md),
 the claim notes, and the finished social drafts in claim-drafts.md.
-What is created in the window, in order: (1) Ann stages the
-working-build link (public copy of SKILL.md at
-github.com/RustyDrops/Muse-Tools, path `tinyfish/live-source-check/SKILL.md`,
-link click-verified) once Rusty approves this package; (2) Rusty
-posts the LinkedIn draft and the Discord share; (3) the claim is
-filed with the build link, the notes, and the LinkedIn post link.
+Staging, done early with Rusty's approval (2026-11-25): the
+working-build link is staged in the PRIVATE repo
+RustyDrops/tinyfish-bounty-skills, path
+`live-source-check/SKILL.md`, verified resolving on an
+authenticated view. The repo stays private until the
+competitions end, per Rusty's decision. What is created in the
+window, in order: (1) the repo is flipped public for the claim/
+review window OR an alternative reviewer-accessible link is
+supplied (Rusty's decision at claim time; reviewers must be
+able to open the link during Dec 2-9); (2) Rusty posts the
+LinkedIn draft and the Discord share; (3) the claim is filed
+with the build link, the notes, and the LinkedIn post link.
 
 ## What "working build" means for the Skill tier
 
@@ -79,8 +85,8 @@ self-contained skill file that any agent with TinyFish tool access
 (TinyFetch / TinySearch) runs as-is. It needs no server, install, or
 account of its own. The "Reviewer quick-run" section of SKILL.md is
 its run procedure, executable in under 15 minutes against a stated
-live target. The staged link is simply the public, claimable URL of
-that file.
+live target. The staged link is the claimable URL of that file,
+made reviewer-accessible for the claim window.
 
 ## Open items (not package defects)
 
@@ -88,5 +94,9 @@ that file.
   handle, and LinkedIn (skipped at setup). The Discord handle and
   LinkedIn are needed for the claim's social steps; see
   claim-checklist.md.
-- A working-build link must be staged before claiming (public copy of
-  SKILL.md in a repo Rusty approves). Not staged yet.
+- Working-build link: STAGED 2026-11-25 in the private repo
+  RustyDrops/tinyfish-bounty-skills (live-source-check/SKILL.md).
+  Remaining decision is Rusty's at claim time: flip the repo
+  public for the Dec 2-9 claim/review window or supply an
+  alternative reviewer-accessible link. The claim is not filed
+  until the link opens for a reviewer.

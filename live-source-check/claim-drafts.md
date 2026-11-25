@@ -2,7 +2,7 @@
 
 Status: DRAFTS, prepared 2026-11-25. Not posted anywhere. Rusty
 reviews, edits, and posts both himself during the Dec 1 drop window;
-the LinkedIn post link then goes into the claim. [BUILD LINK] is
+the LinkedIn post link then goes into the claim. https://github.com/RustyDrops/tinyfish-bounty-skills/blob/main/live-source-check/SKILL.md is
 replaced with the staged working-build link at claim time (see
 claim-checklist.md).
 
@@ -27,7 +27,7 @@ claim-checklist.md).
 > If TinyFish is unavailable, the skill stops and says so. It never
 > simulates a fetch.
 >
-> Build: [BUILD LINK]
+> Build: https://github.com/RustyDrops/tinyfish-bounty-skills/blob/main/live-source-check/SKILL.md
 
 ## Discord #showcase share
 
@@ -39,4 +39,4 @@ claim-checklist.md).
 > NOT FOUND) plus the evidence, source URLs, and fetch times.
 > Repeat runs diff against the last recorded check, and the digest
 > only pings you when something changed, when sources conflict, or
-> when you asked for the result. Build: [BUILD LINK]
+> when you asked for the result. Build: https://github.com/RustyDrops/tinyfish-bounty-skills/blob/main/live-source-check/SKILL.md
