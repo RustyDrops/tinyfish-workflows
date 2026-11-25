@@ -1,0 +1,16 @@
+# Demo Script - Stale Sign Check
+Town used in the demo: Ada, OK. Demo cap: 5 businesses. Total demo length: about 3 minutes narrated, plus the reviewer reproduction path budgeted in SPEC Section 9 (a time budget, not a measured promise).
+Honesty rules for whoever demos: no staged findings, no pre-picked business known to have a conflict, no claim of a measured runtime or accuracy rate. If the live list shows no discrepancy, say so and show a Checked, No Discrepancy result and an Appendix A case. Both are real outcomes of this product.
+
+## Narrated demo, about 3 minutes
+0:00 to 0:30, The boundary first: Show page 1. Read the permitted bases and the attestation, then the non-outputs list. Say: "This does not find prospects. You bring a list you already have a basis to check: your own business, your association's members, or your clients. It never contacts anyone and it collects no contacts."
+0:30 to 1:00, The input: Enter 5 businesses in Ada, OK (a bakery, a coffee shop, a barber, a hardware store, a florist, supplied as a sample member list). Select Mode B, Member check, show the roster the 5 names were matched against, and show the recorded organisation and authorising person in the run log. Point out that a name not on the roster is rejected at input and never fetched. Note the fetch budget on screen: max 25 fetches plus 5 retries.
+1:00 to 1:50, One verification, live: Open the first completed brief. Show the two sources side by side, their quotes, URLs, and fetch times. If they disagree on hours, read the printed line aloud: "Neither source is confirmed correct. Only the owner can confirm the true hours." If they agree, say so plainly and move to the next brief. Do not hunt for a dramatic one.
+1:50 to 2:30, The score, recomputed: Pick one brief and recompute its score on camera from its printed lines, including a line that scored 0 and why, and one mutual exclusion if present. Show the Confidence label and explain that it counts provenance families, not pages, and that Medium means two publication channels disagreed, not two independent observers, and that syndicated copies are disclosed.
+2:30 to 3:00, The honest ending: Show Appendix A (a blocked or image-only hours case, scored as nothing, inferred as nothing), state plainly that v3 has no town discovery mode, no ranking, and no machine-readable export, and close on the verification outcome options: Confirmed discrepancy, Sources now agree, Owner confirmation required. Say: "A person verifies. The app contacts no one."
+
+## Reviewer reproduction in under 10 minutes
+Follow SPEC Section 9 exactly: 2 minutes to read page 1 and enter a list, up to 5 minutes to run 5 businesses inside the fetch budget, 3 minutes to click 2 source URLs on one brief and recompute its score. Fallback: if a live site blocks fetching on judging day, use the snapshot brief in example-brief.md to verify the format and scoring, noting that it is labelled synthetic and that a live snapshot replaces it before submission.
+
+## What a demo must never do
+Never show a town-wide list of businesses nobody supplied, and never present the grouped briefs as a ranking. Never show an outreach draft. Never present the synthetic example brief as a live Ada finding. Never claim a fetch success rate, an accuracy rate, or a measured runtime that was not measured.
