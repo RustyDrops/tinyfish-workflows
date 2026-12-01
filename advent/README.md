@@ -11,10 +11,10 @@ routines. Day 4 combines them into one weekly loop.
 
 | Day | Routine | What it does |
 |---|---|---|
-| 1 | [Live Source Check](day-01-live-source-check.md) | Fact-check a claim against live sources before you post it |
-| 2 | [Post Researcher](day-02-post-researcher.md) | Build a 7-day content bank from real sources, with stale info held back |
-| 3 | [Stale Sign Check](day-03-stale-sign-check.md) | Sweep your listings across directories and flag stale hours or addresses |
-| 4 | [Weekly Web Sweep](day-04-weekly-web-sweep.md) | Days 1 to 3 on one weekly schedule |
+| 1 | [Live Source Check](../live-source-check.md) | Fact-check a claim against live sources before you post it |
+| 2 | [Post Researcher](../post-researcher.md) | Build a 7-day content bank from real sources, with stale info held back |
+| 3 | [Stale Sign Check](../stale-sign-check.md) | Sweep your listings across directories and flag stale hours or addresses |
+| 4 | [Weekly Web Sweep](../weekly-web-sweep.md) | Days 1 to 3 on one weekly schedule |
 
 ## What you need
 
