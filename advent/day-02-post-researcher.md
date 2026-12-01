@@ -1,5 +1,7 @@
 # Day 2: Post Researcher
 
+Business Automation with AI Advent · Tool: TinyFish
+
 Build a 7-day content bank from real sources, with stale info held back
 instead of posted.
 

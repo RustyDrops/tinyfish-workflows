@@ -1,5 +1,7 @@
 # Day 4: The Weekly Web Sweep
 
+Business Automation with AI Advent · Tool: TinyFish
+
 Days 1 to 3 on one weekly loop, so your web presence mostly watches
 itself.
 

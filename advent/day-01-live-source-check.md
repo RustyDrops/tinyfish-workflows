@@ -1,5 +1,7 @@
 # Day 1: Live Source Check
 
+Business Automation with AI Advent · Tool: TinyFish
+
 Fact-check a claim against live sources before you post it.
 
 ## Who this is for

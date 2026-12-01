@@ -1,4 +1,6 @@
-# TinyFish Advent: Business AI Automation Routines
+# Business Automation with AI Advent
+
+**Tool: TinyFish**
 
 One automation a day that a real business can actually use. Every routine
 here was live-tested with TinyFish before it was written up, and every

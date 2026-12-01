@@ -1,5 +1,7 @@
 # Day 3: Stale Sign Check
 
+Business Automation with AI Advent · Tool: TinyFish
+
 Sweep your business listings across the web, flag where the info no
 longer matches, fix it, and recheck.
 
