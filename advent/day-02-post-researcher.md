@@ -39,7 +39,7 @@ date, price, or event detail.
 
 ## Worked example
 
-A local theatre (McSwain Theatre, Ada, OK) needed a week of posts.
+A local events venue needed a week of posts.
 TinyFish fetched 5 real sources and drafted 7 posts:
 
 - 5 drafts READY, every fact traced to a fetched page
