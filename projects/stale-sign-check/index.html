@@ -6,9 +6,9 @@
 <title>Stale Sign Check — TinyFish Workflows</title>
 <style>
 *{box-sizing:border-box}
-  [hidden]{display:none!important}
+[hidden]{display:none!important}
 body{margin:0;background:#F2F7FC;color:#16233a;font-family:system-ui,-apple-system,"Segoe UI",Roboto,Helvetica,Arial,sans-serif;line-height:1.5}
-.wrap{max-width:720px;margin:0 auto;padding:16px 14px 40px}
+.wrap{max-width:1080px;margin:0 auto;padding:16px 14px 40px}
 h1{font-size:1.35rem;margin:6px 0 2px;color:#0064D1}
 h2{font-size:1.1rem;margin:0 0 6px}
 p{margin:6px 0}
@@ -19,6 +19,9 @@ p{margin:6px 0}
 .btn:hover{background:#0064D1}
 .btn2{display:inline-block;background:#fff;color:#0064D1;text-decoration:none;border:1px solid #BFD9F5;border-radius:999px;padding:9px 16px;font-weight:650;cursor:pointer}
 .pill{display:inline-block;background:#E3F0FF;color:#0064D1;border-radius:999px;padding:4px 12px;font-weight:650;font-size:.85rem}
+.badges{margin:0 0 4px}
+.pill-blue{background:#0082FB;color:#fff}
+.pill-amber{background:#EFA00C;color:#fff}
 label{display:block;font-weight:650;margin:10px 0 4px}
 input,textarea,select{width:100%;border:1px solid #D7E3F2;border-radius:14px;padding:10px 12px;font:inherit;background:#fff}
 textarea{min-height:72px}
@@ -32,6 +35,10 @@ pre{white-space:pre-wrap;word-break:break-word;background:#F2F7FC;border-radius:
 details{margin-top:12px}
 summary{cursor:pointer;font-weight:650;color:#0064D1}
 a{color:#0064D1}
+.layout{display:grid;grid-template-columns:2fr 1fr;gap:16px;align-items:start}
+.side ol{margin:6px 0;padding-left:20px}
+.side p{margin:8px 0}
+@media(max-width:760px){.layout{grid-template-columns:1fr}}
 </style>
 </head>
 <body>
@@ -39,13 +46,16 @@ a{color:#0064D1}
 <p class="top"><a href="../../">&larr; All workflows</a></p>
 <h1>Stale Sign Check</h1>
 <p class="tag">Check your business listings against your source of truth, and flag anything that does not match.</p>
+<div class="layout"><main>
 <section class="card">
+<p class="badges"><span class="pill pill-blue">Runs in 1 to 3 minutes</span> <span class="pill pill-amber">Saves about 2 hours</span></p>
 <div id="keyEntry" class="keyrow"><input id="apiKey" type="password" autocomplete="off" placeholder="TinyFish API key"><button class="btn2" id="saveKey" type="button">Save key</button><a href="https://rustydrops.github.io/tinyfish-workflows/try/">Get a key</a></div>
 <div id="keySaved" hidden><span class="pill">Key saved</span> <button class="btn2" id="changeKey" type="button">Change</button></div>
 <p class="small" id="keyNote">Your key is saved only in localStorage on this device, and sent only to TinyFish when you press Run.</p>
+<p class="small">Demo example is prefilled. Replace it with yours, or press Run to see how it works.</p>
 <div class="row2">
-<div><label for="business">Business name</label><input id="business" type="text" placeholder="e.g. Ada Hardware"></div>
-<div><label for="town">Town</label><input id="town" type="text" placeholder="e.g. Ada, Oklahoma"></div>
+<div><label for="business">Business name</label><input id="business" type="text" placeholder="e.g. Ada Hardware" value="Ada Hardware"></div>
+<div><label for="town">Town</label><input id="town" type="text" placeholder="e.g. Ada, Oklahoma" value="Ada, Oklahoma"></div>
 </div>
 <details><summary>More options (optional)</summary>
 <label for="truth">Source of truth — correct hours, address, phone, open / closed status</label>
@@ -67,12 +77,17 @@ TripAdvisor"></textarea>
 <div class="row"><button class="btn2" id="copyBtn" type="button">Copy results</button><button class="btn2" id="downloadBtn" type="button">Download results</button></div>
 </div>
 </section>
-<details class="card"><summary>Demo — example from the workflow file</summary><pre>In Ada, Oklahoma, one hardware store&apos;s Saturday closing time reads 3:00 PM on one directory and 1:00 PM on another. Under the old scoring that mismatch counted for nothing, because neither listing credited an upstream feed. Under this version it is a Rank 1 flag with both fetched pages in the evidence table, which is where it belongs.</pre></details>
-<details class="card"><summary>How it works</summary><ol><li>Find the listings with TinySearch: business name plus town, then name plus “hours”. Aim for 4 to 8 listings. Search snippets are leads only, never evidence.</li><li>Fetch every listing with TinyFetch and record it in the evidence table.</li><li>Compare each listing to the source of truth, field by field. A listing that does not show a field is “not shown”, not a mismatch.</li><li>Flag every mismatch. Rank 1: wrong hours, or listed open when closed / closed when open. Rank 2: wrong phone. Rank 3: old or wrong address. Rank 4: formatting only — separate no-action list, never counted as a finding.</li><li>Write the fix list and set the recheck date, 3 to 7 days out.</li></ol><p>This routine reports findings only. It never edits a listing, never contacts a business or a directory, and never sends anything.</p></details>
-<p><a href="../../">&larr; Back to the gallery</a> · <a href="https://github.com/RustyDrops/tinyfish-workflows/blob/main/projects/stale-sign-check/workflow.md">Give this to your AI agent</a></p>
+</main><aside class="card side">
+<h2>How it works</h2>
+<ol><li>Find the listings with TinySearch: business name plus town, then name plus “hours”. Aim for 4 to 8 listings. Search snippets are leads only, never evidence.</li><li>Fetch every listing with TinyFetch and record it in the evidence table.</li><li>Compare each listing to the source of truth, field by field. A listing that does not show a field is “not shown”, not a mismatch.</li><li>Flag every mismatch. Rank 1: wrong hours, or listed open when closed / closed when open. Rank 2: wrong phone. Rank 3: old or wrong address. Rank 4: formatting only — separate no-action list, never counted as a finding.</li><li>Write the fix list and set the recheck date, 3 to 7 days out.</li></ol>
+<p>This routine reports findings only. It never edits a listing, never contacts a business or a directory, and never sends anything.</p>
+<p><a href="https://github.com/RustyDrops/tinyfish-workflows/blob/main/projects/stale-sign-check/workflow.md">Give this to your AI agent</a></p>
+<p><a href="../../">&larr; Back to the gallery</a></p>
+</aside></div>
 </div>
 <script>
 const KEY='tinyfish-api-key';
+const DEMO="In Ada, Oklahoma, one hardware store's Saturday closing time reads 3:00 PM on one directory and 1:00 PM on another. Under the old scoring that mismatch counted for nothing, because neither listing credited an upstream feed. Under this version it is a Rank 1 flag with both fetched pages in the evidence table, which is where it belongs.";
 const keyEl=document.getElementById('apiKey'),entry=document.getElementById('keyEntry'),saved=document.getElementById('keySaved');
 function showKey(){const v=localStorage.getItem(KEY)||'';keyEl.value=v;entry.hidden=!!v;saved.hidden=!v;}
 showKey();
@@ -85,6 +100,7 @@ async function callFetch(u){return callApi('https://api.fetch.tinyfish.ai',{url:
 function urlsFrom(d){const out=[];const walk=x=>{if(!x)return;if(typeof x==='string'){if(/^https?:\/\//.test(x))out.push(x);return;}if(Array.isArray(x))x.forEach(walk);else if(typeof x==='object'){if(x.url)out.push(x.url);if(x.link)out.push(x.link);Object.values(x).forEach(walk);}};walk(d);return [...new Set(out)].slice(0,8);}
 document.getElementById('runBtn').onclick=async()=>{
 const status=document.getElementById('status'),out=document.getElementById('results');
+if(!(localStorage.getItem(KEY)||keyEl.value||'').trim()){out.textContent='Demo result — add your TinyFish key to run your own\n\n'+DEMO;status.textContent='Demo result shown. Add your TinyFish key to run your own.';document.getElementById('resultsWrap').scrollIntoView({behavior:'smooth'});return;}
 status.textContent='Running…';status.className='small';out.textContent='Running…';
 try{const biz=document.getElementById('business').value.trim(),town=document.getElementById('town').value.trim(),truth=document.getElementById('truth').value.trim();
 if(!biz||!town)throw new Error('Enter the business name and town first.');
