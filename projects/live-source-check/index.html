@@ -6,9 +6,9 @@
 <title>Live Source Check — TinyFish Workflows</title>
 <style>
 *{box-sizing:border-box}
-  [hidden]{display:none!important}
+[hidden]{display:none!important}
 body{margin:0;background:#F2F7FC;color:#16233a;font-family:system-ui,-apple-system,"Segoe UI",Roboto,Helvetica,Arial,sans-serif;line-height:1.5}
-.wrap{max-width:720px;margin:0 auto;padding:16px 14px 40px}
+.wrap{max-width:1080px;margin:0 auto;padding:16px 14px 40px}
 h1{font-size:1.35rem;margin:6px 0 2px;color:#0064D1}
 h2{font-size:1.1rem;margin:0 0 6px}
 p{margin:6px 0}
@@ -31,6 +31,10 @@ pre{white-space:pre-wrap;word-break:break-word;background:#F2F7FC;border-radius:
 details{margin-top:12px}
 summary{cursor:pointer;font-weight:650;color:#0064D1}
 a{color:#0064D1}
+.layout{display:grid;grid-template-columns:2fr 1fr;gap:16px;align-items:start}
+.side ol{margin:6px 0;padding-left:20px}
+.side p{margin:8px 0}
+@media(max-width:760px){.layout{grid-template-columns:1fr}}
 </style>
 </head>
 <body>
@@ -38,15 +42,17 @@ a{color:#0064D1}
 <p class="top"><a href="../../">&larr; All workflows</a></p>
 <h1>Live Source Check</h1>
 <p class="tag">Fact-check a claim against live sources before you post it.</p>
+<div class="layout"><main>
 <section class="card">
-<div id="keyEntry" class="keyrow"><input id="apiKey" type="password" autocomplete="off" placeholder="TinyFish API key"><button class="btn2" id="saveKey" type="button">Save key</button><a href="https://rustydrops.github.io/tinyfish-workflows/try/">Get a key</a></div>
+<div id="keyEntry" class="keyrow"><input id="apiKey" type="password" autocomplete="off" placeholder="TinyFish API key"><button class="btn" id="saveKey" type="button">Save key</button><a href="https://rustydrops.github.io/tinyfish-workflows/try/">Get a key</a></div>
 <div id="keySaved" hidden><span class="pill">Key saved</span> <button class="btn2" id="changeKey" type="button">Change</button></div>
-<p class="small" id="keyNote">Your key is saved only in localStorage on this device, and sent only to TinyFish when you press Run.</p>
+<p class="small" id="keyNote">Your key is saved only in localStorage on this device, and sent only to TinyFish.</p>
+<p class="small">Demo example is prefilled. Replace it with yours, or press Run to see how it works.</p>
 <label for="draft">Paste your draft or claim</label>
-<textarea id="draft" placeholder="Paste the draft text or the claim to check."></textarea>
+<textarea id="draft" placeholder="e.g. 1 in 3 fourth graders read below the basic level">Our marketing draft for a read-aloud app said 1 in 3 fourth graders read below the basic level.</textarea>
 <details><summary>More options (optional)</summary>
-<label for="sourceUrl">Primary source URL, if you already know it</label>
-<input id="sourceUrl" type="url" placeholder="https://example.com/original-report">
+<label for="source">Primary source URL (optional — Search finds one if you leave this blank)</label>
+<input id="source" type="url" placeholder="https://example.com/report">
 </details>
 <div class="row"><button class="btn" id="runBtn" type="button">Run Live Source Check</button></div>
 <p class="small" id="status"></p>
@@ -56,44 +62,47 @@ a{color:#0064D1}
 <div class="row"><button class="btn2" id="copyBtn" type="button">Copy results</button><button class="btn2" id="downloadBtn" type="button">Download results</button></div>
 </div>
 </section>
-<details class="card"><summary>Demo — example from the workflow file</summary><pre>Old draft claim: 1 in 3 (about 33%) below basic
-NAEP 2024, the current report: 40% of fourth graders scored below Basic in reading, up from 37% in 2022
-Only 31% read at proficient or above
-
-The campaign was corrected before it ever ran. The wrong stat would have understated the very problem the app exists to help with.</pre></details>
-<details class="card"><summary>How it works</summary><ol><li>Pull out every checkable claim in your draft.</li><li>TinySearch finds a live source for the claim, then TinyFetch fetches what it finds.</li><li>Corroborate with at least one independent source.</li><li>Mark each claim: confirmed, corrected (write down the live value), or unverifiable.</li><li>Fix the draft with the corrected values. Drop or soften any claim you could not verify.</li><li>Save the check with the draft: source URLs and the date you ran it.</li></ol></details>
-<p><a href="../../">&larr; Back to the gallery</a> · <a href="https://github.com/RustyDrops/tinyfish-workflows/blob/main/projects/live-source-check/workflow.md">Give this to your AI agent</a></p>
+</main><aside class="card side">
+<h2>How it works</h2>
+<ol><li>Pull out every checkable claim in your draft.</li><li>TinySearch finds a live source for the claim, then TinyFetch fetches what it finds.</li><li>Corroborate with at least one independent source.</li><li>Mark each claim: confirmed, corrected (write down the live value), or unverifiable.</li><li>Fix the draft with the corrected values. Drop or soften any claim you could not verify.</li><li>Save the check with the draft: source URLs and the date you ran it.</li></ol>
+<p><a href="https://github.com/RustyDrops/tinyfish-workflows/blob/main/projects/live-source-check/workflow.md">Give this to your AI agent</a></p>
+<p><a href="../../">&larr; Back to the gallery</a></p>
+</aside></div>
 </div>
 <script>
 const KEY='tinyfish-api-key';
+const DEMO='Old draft claim: 1 in 3 (about 33%) below basic\nNAEP 2024, the current report: 40% of fourth graders scored below Basic in reading, up from 37% in 2022\nOnly 31% read at proficient or above\n\nThe campaign was corrected before it ever ran. The wrong stat would have understated the very problem the app exists to help with.';
 const keyEl=document.getElementById('apiKey'),entry=document.getElementById('keyEntry'),saved=document.getElementById('keySaved');
 function showKey(){const v=localStorage.getItem(KEY)||'';keyEl.value=v;entry.hidden=!!v;saved.hidden=!v;}
 showKey();
 document.getElementById('saveKey').onclick=()=>{const v=keyEl.value.trim();if(v)localStorage.setItem(KEY,v);else localStorage.removeItem(KEY);showKey();};
 document.getElementById('changeKey').onclick=()=>{entry.hidden=false;saved.hidden=true;keyEl.focus();};
-function fmt(x){const s=typeof x==='string'?x:JSON.stringify(x,null,2);return s.length>7000?s.slice(0,7000)+'\n\n[Truncated]':s;}
-async function callApi(url,body){const k=(localStorage.getItem(KEY)||keyEl.value||'').trim();if(!k)throw new Error('Enter your TinyFish API key first.');let r;try{r=await fetch(url,{method:'POST',headers:{'Content-Type':'application/json','X-API-Key':k},body:JSON.stringify(body)});}catch(e){throw new Error('Could not reach '+url+': '+e.message+'. The browser blocked the call (CORS or network) before TinyFish could answer.');}const t=await r.text();if(!r.ok)throw new Error(url+' returned HTTP '+r.status+': '+t.slice(0,600));try{return JSON.parse(t);}catch(e){return t;}}
+function fmt(x){const s=typeof x==='string'?x:JSON.stringify(x,null,2);return s.length>5000?s.slice(0,5000)+'…':s;}
+async function callApi(url,body){const k=(localStorage.getItem(KEY)||keyEl.value||'').trim();if(!k)throw new Error('Enter your TinyFish API key first.');const r=await fetch(url,{method:'POST',headers:{'Content-Type':'application/json','X-API-Key':k},body:JSON.stringify(body)});const t=await r.text();if(!r.ok)throw new Error(url+' returned HTTP '+r.status+' '+t);try{return JSON.parse(t);}catch(e){return t;}}
 async function callSearch(q){return callApi('https://api.search.tinyfish.ai',{query:q});}
 async function callFetch(u){return callApi('https://api.fetch.tinyfish.ai',{url:u});}
-function urlsFrom(d){const out=[];const walk=x=>{if(!x)return;if(typeof x==='string'){if(/^https?:\/\//.test(x))out.push(x);return;}if(Array.isArray(x))x.forEach(walk);else if(typeof x==='object'){if(x.url)out.push(x.url);if(x.link)out.push(x.link);Object.values(x).forEach(walk);}};walk(d);return [...new Set(out)].slice(0,3);}
+function urlsFrom(d){const out=[];const walk=x=>{if(!x)return;if(typeof x==='string'){if(/^https?:\/\//.test(x))out.push(x);return;}if(Array.isArray(x)){x.forEach(walk);return;}if(typeof x==='object')Object.values(x).forEach(walk);};walk(d);return [...new Set(out)];}
 document.getElementById('runBtn').onclick=async()=>{
 const status=document.getElementById('status'),out=document.getElementById('results');
+if(!(localStorage.getItem(KEY)||keyEl.value||'').trim()){out.textContent='Demo result — add your TinyFish key to run your own\n\n'+DEMO;status.textContent='Demo result shown. Add your TinyFish key to run your own.';document.getElementById('resultsWrap').scrollIntoView({behavior:'smooth'});return;}
 status.textContent='Running…';status.className='small';out.textContent='Running…';
 try{const draft=document.getElementById('draft').value.trim();
 if(!draft)throw new Error('Paste your draft or claim first.');
-const parts=[];const src=document.getElementById('sourceUrl').value.trim();
-if(src){parts.push('--- TinyFetch (your primary source): '+src);try{parts.push(fmt(await callFetch(src)));}catch(e){parts.push('TinyFetch failed: '+e.message);}}
-const q=draft.slice(0,300);
-parts.push('--- TinySearch: '+q);
+const parts=['Live Source Check — '+new Date().toDateString(),'Claim: '+draft];
+const src=document.getElementById('source').value.trim();
 let urls=[];
-try{const d=await callSearch(q);parts.push(fmt(d));urls=urlsFrom(d);}catch(e){parts.push('TinySearch failed: '+e.message);}
-for(const u of urls){parts.push('--- TinyFetch: '+u);try{parts.push(fmt(await callFetch(u)));}catch(e){parts.push('TinyFetch failed: '+e.message);}}
-parts.push('\nMark each claim: confirmed, corrected (write down the live value), or unverifiable. Fix the draft with the corrected values.');
+if(src)urls.push(src);
+try{const d=await callSearch(draft.slice(0,300));parts.push('','--- TinySearch:');parts.push(fmt(d));urls=urls.concat(urlsFrom(d));}catch(e){parts.push('','TinySearch failed: '+e.message);}
+const toFetch=[...new Set(urls)].slice(0,3);
+parts.push('','--- TinyFetch: '+toFetch.length+' page(s)');
+for(const u of toFetch){parts.push('--- '+u);try{parts.push(fmt(await callFetch(u)));}catch(e){parts.push('TinyFetch failed: '+e.message);}}
+parts.push('','Compare the fetched source with the search results before you publish.');
 out.textContent=parts.join('\n\n');status.textContent='Done. Compare the fetched source with the search results before you publish.';
 document.getElementById('resultsWrap').scrollIntoView({behavior:'smooth'});
-}catch(e){out.textContent='Error: '+e.message;status.textContent='The run failed. See the error above.';status.className='small err';document.getElementById('resultsWrap').scrollIntoView({behavior:'smooth'});}};
+}catch(e){out.textContent='Error: '+e.message;status.textContent='The run failed. See the error above.';status.className='small err';}
+};
 document.getElementById('copyBtn').onclick=async()=>{try{await navigator.clipboard.writeText(document.getElementById('results').textContent);document.getElementById('status').textContent='Results copied.';}catch(e){document.getElementById('status').textContent='Copy failed: '+e.message;}};
-document.getElementById('downloadBtn').onclick=()=>{const b=new Blob([document.getElementById('results').textContent],{type:'text/plain'});const a=document.createElement('a');a.href=URL.createObjectURL(b);a.download='live-source-check-results.txt';a.click();URL.revokeObjectURL(a.href);};
+document.getElementById('downloadBtn').onclick=()=>{const b=new Blob([document.getElementById('results').textContent],{type:'text/plain'});const a=document.createElement('a');a.href=URL.createObjectURL(b);a.download='live-source-check-results.txt';a.click();};
 </script>
 </body>
 </html>
