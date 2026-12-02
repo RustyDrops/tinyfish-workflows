@@ -10,8 +10,8 @@ Try TinyFish: https://rustydrops.github.io/tinyfish-workflows/try/
 
 | Workflow | Live runner | Workflow file |
 |---|---|---|
-| Live Source Check — Fact-check a claim against live sources before you post it. About 10 minutes. | [Open runner](https://rustydrops.github.io/tinyfish-workflows/projects/live-source-check/) | [projects/live-source-check/workflow.md](projects/live-source-check/workflow.md) |
-| Post Researcher — Build a 7-day content bank from real sources, with stale info held back instead of posted. About 30 minutes to review. | [Open runner](https://rustydrops.github.io/tinyfish-workflows/projects/post-researcher/) | [projects/post-researcher/workflow.md](projects/post-researcher/workflow.md) |
+| Live Source Check — Fact-check a claim against live sources before you post it. Runs in about 1 minute. Saves about 60 minutes. | [Open runner](https://rustydrops.github.io/tinyfish-workflows/projects/live-source-check/) | [projects/live-source-check/workflow.md](projects/live-source-check/workflow.md) |
+| Post Researcher — Build a 7-day content bank from real sources, with stale info held back instead of posted. Runs in about 3 minutes. Saves about 3 hours. | [Open runner](https://rustydrops.github.io/tinyfish-workflows/projects/post-researcher/) | [projects/post-researcher/workflow.md](projects/post-researcher/workflow.md) |
 
 ## Get a TinyFish key
 
