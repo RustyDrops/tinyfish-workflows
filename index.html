@@ -7,43 +7,64 @@
 <style>
 *{box-sizing:border-box}
 body{margin:0;background:#F2F7FC;color:#16233a;font-family:system-ui,-apple-system,"Segoe UI",Roboto,Helvetica,Arial,sans-serif;line-height:1.5}
-.wrap{max-width:860px;margin:0 auto;padding:18px 14px 40px}
-h1{font-size:1.5rem;margin:4px 0 2px;color:#0064D1}
-h2{margin:0 0 4px;font-size:1.05rem}
+.wrap{max-width:860px;margin:0 auto;padding:18px 14px 36px}
+header{margin-bottom:12px}
+h1{font-size:1.5rem;margin:4px 0 6px;color:#0064D1}
+h2{margin:0;font-size:1.05rem}
 p{margin:4px 0}
 .tag{margin:0 0 12px;color:#4a5d75}
-.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(260px,1fr));gap:12px}
-.card{background:#fff;border:0;border-radius:20px;box-shadow:0 12px 32px rgba(0,100,209,.10),0 2px 8px rgba(22,51,90,.06);padding:16px;display:flex;flex-direction:column;gap:4px}
-.btn{display:inline-block;background:#0082FB;color:#fff;text-decoration:none;border:0;border-radius:999px;padding:10px 18px;font-weight:650;cursor:pointer;text-align:center;margin-top:8px}
+.pill{display:inline-block;border-radius:999px;padding:4px 12px;font-size:.85rem;font-weight:650;line-height:1.4}
+.progress{background:#7B61FF;color:#fff}
+.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(280px,1fr));gap:14px}
+.card{background:#fff;border:0;border-radius:20px;box-shadow:0 12px 32px rgba(0,100,209,.10),0 2px 8px rgba(22,51,90,.06);overflow:hidden;display:flex;flex-direction:column}
+.visual{display:flex;align-items:center;justify-content:center;height:116px}
+.visual-violet{background:#7B61FF}
+.visual-blue{background:#0082FB}
+.visual svg{width:64px;height:64px;display:block}
+.body{padding:16px;display:flex;flex-direction:column;gap:8px;flex:1}
+.badges{display:flex;flex-wrap:wrap;gap:6px;align-items:center}
+.day-violet{background:#7B61FF;color:#fff}
+.day-blue{background:#0082FB;color:#fff}
+.time{background:#EFA00C;color:#16233a}
+.btn{display:block;background:#0082FB;color:#fff;text-decoration:none;border:0;border-radius:999px;padding:10px 18px;font-weight:650;cursor:pointer;text-align:center;margin-top:auto}
 .btn:hover{background:#0064D1}
+.filelink{display:block;text-align:center;font-size:.9rem;margin-top:2px}
 .small{font-size:.9rem;color:#4a5d75;margin-top:14px}
 a{color:#0064D1}
+@media (max-width:560px){.wrap{padding:14px 12px 28px}.visual{height:104px}}
 </style>
 </head>
 <body>
 <div class="wrap">
+<header>
 <h1>TinyFish Workflows</h1>
-<p class="tag">Four workflows. Pick one to run, or give its file to your AI agent.</p>
+<p><span class="pill progress">Advent: Day 2 of 24</span></p>
+<p class="tag">A new workflow unlocks each day. Here is what is live so far.</p>
+</header>
 <div class="grid">
 <article class="card">
+<div class="visual visual-violet" aria-hidden="true">
+<svg viewBox="0 0 64 64" fill="none" xmlns="http://www.w3.org/2000/svg"><circle cx="28" cy="28" r="16" stroke="#fff" stroke-width="5"/><path d="M21 28l5 5 9-10" stroke="#fff" stroke-width="4" stroke-linecap="round" stroke-linejoin="round"/><line x1="40" y1="40" x2="53" y2="53" stroke="#fff" stroke-width="5" stroke-linecap="round"/></svg>
+</div>
+<div class="body">
+<div class="badges"><span class="pill day-violet">Day 1</span><span class="pill time">About 10 minutes</span></div>
 <h2>Live Source Check</h2>
-<p>Fact-check a claim against live sources before you post it.</p>
-<a class="btn" href="projects/live-source-check/">Open</a>
+<p>Check if this stat or claim is still accurate before I post it.</p>
+<a class="btn" href="projects/live-source-check/">Open runner</a>
+<a class="filelink" href="https://github.com/RustyDrops/tinyfish-workflows/blob/main/projects/live-source-check/workflow.md">Workflow file</a>
+</div>
 </article>
 <article class="card">
+<div class="visual visual-blue" aria-hidden="true">
+<svg viewBox="0 0 64 64" fill="none" xmlns="http://www.w3.org/2000/svg"><rect x="12" y="7" width="40" height="50" rx="5" stroke="#fff" stroke-width="4"/><line x1="20" y1="20" x2="44" y2="20" stroke="#fff" stroke-width="4" stroke-linecap="round"/><line x1="20" y1="29" x2="44" y2="29" stroke="#fff" stroke-width="4" stroke-linecap="round"/><line x1="20" y1="38" x2="44" y2="38" stroke="#fff" stroke-width="4" stroke-linecap="round"/><line x1="20" y1="47" x2="36" y2="47" stroke="#fff" stroke-width="4" stroke-linecap="round"/></svg>
+</div>
+<div class="body">
+<div class="badges"><span class="pill day-blue">Day 2</span><span class="pill time">About 30 minutes to review</span></div>
 <h2>Post Researcher</h2>
-<p>Build a 7-day content bank from real sources, with stale info held back instead of posted.</p>
-<a class="btn" href="projects/post-researcher/">Open</a>
-</article>
-<article class="card">
-<h2>Stale Sign Check</h2>
-<p>Check your business listings against your source of truth, and flag anything that does not match.</p>
-<a class="btn" href="projects/stale-sign-check/">Open</a>
-</article>
-<article class="card">
-<h2>Weekly Web Sweep</h2>
-<p>Days 1 to 3 on one weekly loop, so your web presence mostly watches itself.</p>
-<a class="btn" href="projects/weekly-web-sweep/">Open</a>
+<p>Find fresh, accurate post ideas for my business from current sources.</p>
+<a class="btn" href="projects/post-researcher/">Open runner</a>
+<a class="filelink" href="https://github.com/RustyDrops/tinyfish-workflows/blob/main/projects/post-researcher/workflow.md">Workflow file</a>
+</div>
 </article>
 </div>
 <p class="small">Need a TinyFish key? <a href="https://rustydrops.github.io/tinyfish-workflows/try/">Try TinyFish</a>. By Rusty Jordan.</p>
