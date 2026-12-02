@@ -62,7 +62,7 @@ week.
 
 ## What you need
 
-- A TinyFish account: https://agent.tinyfish.ai/sign-up?ref=v1.dXNlcl8zTGllbklLVk8yM2VEUklXUmhiSk9NRUpiMWg.OgsHiKSV3AOVGyDygAlpGInf0CMZRYWo3eF-JbK4DWc
+- A TinyFish account: https://rustydrops.github.io/tinyfish-workflows/try/
 - The Day 1 to 3 routines, run at least once each so your source list,
   fact ledger, and listing list already exist
 - One fixed hour a week (same day, same time works best)
