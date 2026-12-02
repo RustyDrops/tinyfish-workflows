@@ -13,7 +13,7 @@ date, price, or event detail.
 
 ## What you need
 
-- A TinyFish account: https://agent.tinyfish.ai/sign-up?ref=v1.dXNlcl8zTGllbklLVk8yM2VEUklXUmhiSk9NRUpiMWg.OgsHiKSV3AOVGyDygAlpGInf0CMZRYWo3eF-JbK4DWc
+- A TinyFish account: https://rustydrops.github.io/tinyfish-workflows/try/
 - 3 to 5 source links you trust: your own pages, an event page, a menu,
   a schedule, a FAQ
 - A short voice note: 3 to 5 tone words and any banned words
