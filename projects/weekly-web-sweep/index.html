@@ -6,9 +6,9 @@
 <title>Weekly Web Sweep — TinyFish Workflows</title>
 <style>
 *{box-sizing:border-box}
-  [hidden]{display:none!important}
+[hidden]{display:none!important}
 body{margin:0;background:#F2F7FC;color:#16233a;font-family:system-ui,-apple-system,"Segoe UI",Roboto,Helvetica,Arial,sans-serif;line-height:1.5}
-.wrap{max-width:720px;margin:0 auto;padding:16px 14px 40px}
+.wrap{max-width:1080px;margin:0 auto;padding:16px 14px 40px}
 h1{font-size:1.35rem;margin:6px 0 2px;color:#0064D1}
 h2{font-size:1.1rem;margin:0 0 6px}
 p{margin:6px 0}
@@ -19,6 +19,9 @@ p{margin:6px 0}
 .btn:hover{background:#0064D1}
 .btn2{display:inline-block;background:#fff;color:#0064D1;text-decoration:none;border:1px solid #BFD9F5;border-radius:999px;padding:9px 16px;font-weight:650;cursor:pointer}
 .pill{display:inline-block;background:#E3F0FF;color:#0064D1;border-radius:999px;padding:4px 12px;font-weight:650;font-size:.85rem}
+.badges{margin:0 0 4px}
+.pill-blue{background:#0082FB;color:#fff}
+.pill-amber{background:#EFA00C;color:#fff}
 label{display:block;font-weight:650;margin:10px 0 4px}
 input,textarea,select{width:100%;border:1px solid #D7E3F2;border-radius:14px;padding:10px 12px;font:inherit;background:#fff}
 textarea{min-height:72px}
@@ -32,6 +35,10 @@ pre{white-space:pre-wrap;word-break:break-word;background:#F2F7FC;border-radius:
 details{margin-top:12px}
 summary{cursor:pointer;font-weight:650;color:#0064D1}
 a{color:#0064D1}
+.layout{display:grid;grid-template-columns:2fr 1fr;gap:16px;align-items:start}
+.side ol{margin:6px 0;padding-left:20px}
+.side p{margin:8px 0}
+@media(max-width:760px){.layout{grid-template-columns:1fr}}
 </style>
 </head>
 <body>
@@ -39,18 +46,21 @@ a{color:#0064D1}
 <p class="top"><a href="../../">&larr; All workflows</a></p>
 <h1>Weekly Web Sweep</h1>
 <p class="tag">Days 1 to 3 on one weekly loop, so your web presence mostly watches itself.</p>
+<div class="layout"><main>
 <section class="card">
+<p class="badges"><span class="pill pill-blue">Runs in about 3 minutes</span> <span class="pill pill-amber">Saves about 3 to 4 hours</span></p>
 <div id="keyEntry" class="keyrow"><input id="apiKey" type="password" autocomplete="off" placeholder="TinyFish API key"><button class="btn2" id="saveKey" type="button">Save key</button><a href="https://rustydrops.github.io/tinyfish-workflows/try/">Get a key</a></div>
 <div id="keySaved" hidden><span class="pill">Key saved</span> <button class="btn2" id="changeKey" type="button">Change</button></div>
 <p class="small" id="keyNote">Your key is saved only in localStorage on this device, and sent only to TinyFish when you press Run.</p>
+<p class="small">Demo example is prefilled. Replace it with yours, or press Run to see how it works.</p>
 <div class="row2">
-<div><label for="business">Business name</label><input id="business" type="text" placeholder="e.g. Ada Hardware"></div>
-<div><label for="town">Town</label><input id="town" type="text" placeholder="e.g. Ada, Oklahoma"></div>
+<div><label for="business">Business name</label><input id="business" type="text" placeholder="e.g. Ada Hardware" value="Ada Hardware"></div>
+<div><label for="town">Town</label><input id="town" type="text" placeholder="e.g. Ada, Oklahoma" value="Ada, Oklahoma"></div>
 </div>
 <details><summary>More options (optional)</summary>
 <label for="slot">Fixed weekly slot</label>
 <input id="slot" type="text" placeholder="e.g. Friday, 9:00 AM">
-<label for="truth">Source-of-truth details from Day 3 (correct hours, street address, phone, open/closed status)</label>
+<label for="truth">Source-of-truth details from Day 3 (correct hours, street address, phone, open/closed)</label>
 <textarea id="truth" placeholder="Mon–Fri 8:00 AM–5:00 PM; Sat 8:00 AM–1:00 PM; Sun closed. 123 Main St, Ada, OK. (580) 555-0100. Open."></textarea>
 <label for="watch">Pages TinyMonitor should watch (one per line)</label>
 <textarea id="watch" placeholder="https://example.com
@@ -66,18 +76,17 @@ https://example.com/menu"></textarea>
 <div class="row"><button class="btn2" id="copyBtn" type="button">Copy results</button><button class="btn2" id="downloadBtn" type="button">Download results</button></div>
 </div>
 </section>
-<details class="card"><summary>Sample — placeholder example of the output format only</summary><p class="small">Sample — this is a placeholder example of the output format only, not a real business and not real results. The workflow file has no worked example.</p><pre>Weekly sweep log — [date]
-- Listings checked: 6, evidence table behind any flags.
-- Flags by rank: Rank 1: 0, Rank 2: 0, Rank 3: 1 (fixed), waiting: 0.
-- TinyMonitor alerts seen this week: 1 (a watched page changed its hours).
-- Drafts: 5 READY (approved), 2 HELD (stale source).
-- Claims checked before posting: 3 verified clean, 1 corrected, 0 cut.
-- Next sweep date: same day and time next week.</pre></details>
-<details class="card"><summary>How it works</summary><ol><li>Listings first (Day 3, 15 minutes). Re-run Stale Sign Check: TinySearch for listings, TinyFetch for every page, evidence table, flags ranked by customer impact. Fix new Rank 1 and Rank 2 flags the same day.</li><li>Content next (Day 2, 30 minutes). Feed Post Researcher this week&apos;s sources. Review the 7 drafts, approve the READY ones, chase a current source for anything on HOLD.</li><li>Check before anything posts (Day 1, 15 minutes). Run every number, date, and price in the approved drafts through Live Source Check.</li><li>Log the sweep. One dated note per week: listings checked, mismatches flagged and fixed, monitor alerts seen, drafts approved and held, claims corrected.</li></ol><p>This workflow reports and drafts only. It never edits a listing, never posts a draft, never contacts anyone, and never sends anything.</p></details>
-<p><a href="../../">&larr; Back to the gallery</a> · <a href="https://github.com/RustyDrops/tinyfish-workflows/blob/main/projects/weekly-web-sweep/workflow.md">Give this to your AI agent</a></p>
+</main><aside class="card side">
+<h2>How it works</h2>
+<ol><li>Listings first (Day 3, 15 minutes). Re-run Stale Sign Check: search the listings, fetch them, compare to the source of truth, rank the flags.</li><li>Content next (Day 2, 30 minutes). Feed this week’s sources to Post Researcher and draft the week’s posts, marking every draft READY or HELD.</li><li>Check before anything posts (Day 1, 15 minutes). Run Live Source Check on every claim in the drafts.</li><li>Log the sweep: date, what changed, flags by rank, drafts READY or HELD, claims checked, and the next sweep date.</li></ol>
+<p>This workflow reports and drafts only. It never edits a listing, never posts a draft, never contacts anyone, and never sends anything.</p>
+<p><a href="https://github.com/RustyDrops/tinyfish-workflows/blob/main/projects/weekly-web-sweep/workflow.md">Give this to your AI agent</a></p>
+<p><a href="../../">&larr; Back to the gallery</a></p>
+</aside></div>
 </div>
 <script>
 const KEY='tinyfish-api-key';
+const DEMO='Weekly sweep log — [date]\n- Listings checked: 6, evidence table behind any flags.\n- Flags by rank: Rank 1: 0, Rank 2: 0, Rank 3: 1 (fixed), waiting: 0.\n- TinyMonitor alerts seen this week: 1 (a watched page changed its hours).\n- Drafts: 5 READY (approved), 2 HELD (stale source).\n- Claims checked before posting: 3 verified clean, 1 corrected, 0 cut.\n- Next sweep date: same day and time next week.';
 const keyEl=document.getElementById('apiKey'),entry=document.getElementById('keyEntry'),saved=document.getElementById('keySaved');
 function showKey(){const v=localStorage.getItem(KEY)||'';keyEl.value=v;entry.hidden=!!v;saved.hidden=!v;}
 showKey();
@@ -90,11 +99,13 @@ async function callFetch(u){return callApi('https://api.fetch.tinyfish.ai',{url:
 function urlsFrom(d){const out=[];const walk=x=>{if(!x)return;if(typeof x==='string'){if(/^https?:\/\//.test(x))out.push(x);return;}if(Array.isArray(x))x.forEach(walk);else if(typeof x==='object'){if(x.url)out.push(x.url);if(x.link)out.push(x.link);Object.values(x).forEach(walk);}};walk(d);return [...new Set(out)].slice(0,8);}
 document.getElementById('runBtn').onclick=async()=>{
 const status=document.getElementById('status'),out=document.getElementById('results');
+if(!(localStorage.getItem(KEY)||keyEl.value||'').trim()){out.textContent='Demo result — add your TinyFish key to run your own\n\n'+DEMO;status.textContent='Demo result shown. Add your TinyFish key to run your own.';document.getElementById('resultsWrap').scrollIntoView({behavior:'smooth'});return;}
 status.textContent='Running…';status.className='small';out.textContent='Running…';
 try{const biz=document.getElementById('business').value.trim(),town=document.getElementById('town').value.trim();
 if(!biz||!town)throw new Error('Enter the business name and town first.');
 const slot=document.getElementById('slot').value.trim()||'(no fixed slot given)';
-const parts=['Weekly sweep log — '+new Date().toDateString(),'Weekly slot: '+slot,'Business: '+biz+' — '+town,'Source of truth: '+(document.getElementById('truth').value.trim()||'(not given)')];
+const truth=document.getElementById('truth').value.trim();
+const parts=['Weekly sweep log — '+new Date().toDateString(),'Weekly slot: '+slot,'Business: '+biz+' — '+town,'Source of truth: '+(truth||'(not given)')];
 let urls=[];
 parts.push('','--- Listings first (Day 3)');
 try{const d=await callSearch(biz+' '+town);parts.push(fmt(d));urls=urls.concat(urlsFrom(d));}catch(e){parts.push('TinySearch failed: '+e.message);}
