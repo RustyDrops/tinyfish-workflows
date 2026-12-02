@@ -1,0 +1,120 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Weekly Web Sweep — TinyFish Workflows</title>
+<style>
+*{box-sizing:border-box}
+body{margin:0;background:#F2F7FC;color:#16233a;font-family:system-ui,-apple-system,"Segoe UI",Roboto,Helvetica,Arial,sans-serif;line-height:1.55}
+.wrap{max-width:860px;margin:0 auto;padding:28px 18px 56px}
+h1{font-size:1.9rem;margin:8px 0;color:#0064D1}
+h2{margin:0 0 8px;font-size:1.2rem}
+p{margin:8px 0}
+.card{background:#fff;border:0;border-radius:20px;box-shadow:0 12px 32px rgba(0,100,209,.10),0 2px 8px rgba(22,51,90,.06);padding:24px;margin:18px 0}
+.badge{display:inline-block;border-radius:999px;padding:5px 12px;font-size:.82rem;font-weight:600;margin:2px 4px 2px 0}
+.blue{background:#E3F0FF;color:#0064D1}.violet{background:#ECE8FF;color:#5B3EE6}.aqua{background:#E2F4F8;color:#0F7A92}.coral{background:#FFE7E2;color:#C93A26}.amber{background:#FFF1D6;color:#8A5A00}
+.btn{display:inline-block;background:#0082FB;color:#fff;text-decoration:none;border:0;border-radius:999px;padding:12px 20px;font-weight:650;cursor:pointer}
+.btn:hover{background:#0064D1}
+.btn2{display:inline-block;background:#fff;color:#0064D1;text-decoration:none;border:1px solid #BFD9F5;border-radius:999px;padding:11px 18px;font-weight:650;cursor:pointer}
+label{display:block;font-weight:650;margin:14px 0 6px}
+input,textarea,select{width:100%;border:1px solid #D7E3F2;border-radius:14px;padding:12px 14px;font:inherit;background:#fff}
+textarea{min-height:100px}
+pre{white-space:pre-wrap;word-break:break-word;background:#F2F7FC;border-radius:14px;padding:14px;margin:12px 0}
+.row{display:flex;flex-wrap:wrap;gap:10px;margin-top:12px}
+.small{font-size:.92rem;color:#4a5d75}
+.err{color:#C93A26;font-weight:650}
+a{color:#0064D1}
+@media(max-width:520px){h1{font-size:1.55rem}.wrap{padding:22px 14px 40px}}
+</style>
+</head>
+<body>
+<div class="wrap">
+<p><a href="../../">&larr; All workflows</a></p>
+<span class="badge coral">Day 4</span> <span class="badge amber">About an hour a week</span>
+<h1>Weekly Web Sweep</h1>
+<p>Days 1 to 3 on one weekly loop, so your web presence mostly watches itself.</p>
+<section class="card">
+<h2>Your TinyFish API key</h2>
+<label for="apiKey">TinyFish API key</label>
+<input id="apiKey" type="password" autocomplete="off" placeholder="Paste your TinyFish API key">
+<div class="row"><button class="btn" id="saveKey" type="button">Save key</button><button class="btn2" id="clearKey" type="button">Clear key</button></div>
+<p class="small" id="keyNote">Your key is saved only in localStorage on this device. It is never sent anywhere except TinyFish, when you press Run. No key? <a href="https://agent.tinyfish.ai/sign-up?ref=v1.dXNlcl8zTGllbklLVk8yM2VEUklXUmhiSk9NRUpiMWg.OgsHiKSV3AOVGyDygAlpGInf0CMZRYWo3eF-JbK4DWc">Get a TinyFish key with Rusty&apos;s referral link</a>.</p>
+</section>
+<section class="card">
+<h2>Run this workflow</h2>
+<label for="business">Business name, exactly as it trades</label>
+<input id="business" type="text" placeholder="e.g. Ada Hardware">
+<label for="town">Town</label>
+<input id="town" type="text" placeholder="e.g. Ada, Oklahoma">
+<label for="slot">Fixed weekly slot</label>
+<input id="slot" type="text" placeholder="e.g. Friday, 9:00 AM">
+<label for="truth">Source-of-truth details from Day 3 (correct hours, street address, phone, open/closed status)</label>
+<textarea id="truth" placeholder="Mon–Fri 8:00 AM–5:00 PM; Sat 8:00 AM–1:00 PM; Sun closed. 123 Main St, Ada, OK. (580) 555-0100. Open."></textarea>
+<label for="watch">Pages TinyMonitor should watch (one per line: your own website, main listings, primary sources)</label>
+<textarea id="watch" placeholder="https://example.com
+https://example.com/menu"></textarea>
+<label for="sources">This week&apos;s sources for Post Researcher (optional, one per line)</label>
+<textarea id="sources" placeholder="https://example.com/new-event"></textarea>
+<div class="row"><button class="btn" id="runBtn" type="button">Run Weekly Web Sweep</button></div>
+<p class="small" id="status"></p>
+</section>
+<section class="card">
+<h2>Results</h2>
+<pre id="results">Results will appear here.</pre>
+<div class="row"><button class="btn2" id="copyBtn" type="button">Copy results</button><button class="btn2" id="downloadBtn" type="button">Download results</button></div>
+</section>
+<section class="card">
+<h2>Sample — placeholder example of the output format only</h2>
+<p class="small">Sample — this is a placeholder example of the output format only, not a real business and not real results. The workflow file has no worked example.</p>
+<pre>Weekly sweep log — [date]
+- Listings checked: 6, evidence table behind any flags.
+- Flags by rank: Rank 1: 0, Rank 2: 0, Rank 3: 1 (fixed), waiting: 0.
+- TinyMonitor alerts seen this week: 1 (a watched page changed its hours).
+- Drafts: 5 READY (approved), 2 HELD (stale source).
+- Claims checked before posting: 3 verified clean, 1 corrected, 0 cut.
+- Next sweep date: same day and time next week.</pre>
+</section>
+<section class="card">
+<h2>The weekly loop</h2>
+<ol><li>Listings first (Day 3, 15 minutes). Re-run Stale Sign Check: TinySearch for listings, TinyFetch for every page, evidence table, flags ranked by customer impact. Fix new Rank 1 and Rank 2 flags the same day. Start from the TinyMonitor digest: a listing that changed this week gets checked first.</li><li>Content next (Day 2, 30 minutes). Feed Post Researcher this week&apos;s sources. Review the 7 drafts, approve the READY ones, chase a current source for anything on HOLD.</li><li>Check before anything posts (Day 1, 15 minutes). Run every number, date, and price in the approved drafts through Live Source Check.</li><li>Log the sweep. One dated note per week: listings checked, mismatches flagged and fixed, monitor alerts seen, drafts approved and held, claims corrected.</li></ol>
+<p>This workflow reports and drafts only. It never edits a listing, never posts a draft, never contacts anyone, and never sends anything.</p>
+<p><a href="../../">&larr; Back to the gallery</a> · <a href="https://github.com/RustyDrops/tinyfish-workflows/blob/main/projects/weekly-web-sweep/workflow.md">Give this to your AI agent</a></p>
+</section>
+</div>
+<script>
+const KEY='tinyfish-api-key';
+const keyEl=document.getElementById('apiKey');
+keyEl.value=localStorage.getItem(KEY)||'';
+document.getElementById('saveKey').onclick=()=>{localStorage.setItem(KEY,keyEl.value.trim());document.getElementById('keyNote').textContent='Key saved on this device only.';};
+document.getElementById('clearKey').onclick=()=>{localStorage.removeItem(KEY);keyEl.value='';document.getElementById('keyNote').textContent='Key cleared.';};
+function fmt(x){const s=typeof x==='string'?x:JSON.stringify(x,null,2);return s.length>5000?s.slice(0,5000)+'\n\n[Truncated]':s;}
+async function callApi(url,body){const k=keyEl.value.trim();if(!k)throw new Error('Enter your TinyFish API key first.');let r;try{r=await fetch(url,{method:'POST',headers:{'Content-Type':'application/json','X-API-Key':k},body:JSON.stringify(body)});}catch(e){throw new Error('Could not reach '+url+': '+e.message+'. The browser blocked the call (CORS or network) before TinyFish could answer.');}const t=await r.text();if(!r.ok)throw new Error(url+' returned HTTP '+r.status+': '+t.slice(0,600));try{return JSON.parse(t);}catch(e){return t;}}
+async function callSearch(q){return callApi('https://api.search.tinyfish.ai',{query:q});}
+async function callFetch(u){return callApi('https://api.fetch.tinyfish.ai',{url:u});}
+function urlsFrom(d){const out=[];const walk=x=>{if(!x)return;if(typeof x==='string'){if(/^https?:\/\//.test(x))out.push(x);return;}if(Array.isArray(x))x.forEach(walk);else if(typeof x==='object'){if(x.url)out.push(x.url);if(x.link)out.push(x.link);Object.values(x).forEach(walk);}};walk(d);return [...new Set(out)].slice(0,8);}
+document.getElementById('runBtn').onclick=async()=>{
+const status=document.getElementById('status'),out=document.getElementById('results');
+status.textContent='Running…';status.className='small';out.textContent='Running…';
+try{const biz=document.getElementById('business').value.trim(),town=document.getElementById('town').value.trim();
+if(!biz||!town)throw new Error('Enter the business name and town first.');
+const slot=document.getElementById('slot').value.trim()||'(no fixed slot given)';
+const parts=['Weekly sweep log — '+new Date().toDateString(),'Weekly slot: '+slot,'Business: '+biz+' — '+town,'Source of truth: '+(document.getElementById('truth').value.trim()||'(not given)')];
+let urls=[];
+parts.push('','--- Listings first (Day 3)');
+try{const d=await callSearch(biz+' '+town);parts.push(fmt(d));urls=urls.concat(urlsFrom(d));}catch(e){parts.push('TinySearch failed: '+e.message);}
+const watch=document.getElementById('watch').value.split('\n').map(s=>s.trim()).filter(Boolean);
+const sources=document.getElementById('sources').value.split('\n').map(s=>s.trim()).filter(Boolean);
+const toFetch=[...new Set(urls.concat(watch,sources))].slice(0,8);
+parts.push('','--- TinyFetch: '+toFetch.length+' page(s)');
+let fetched=0;
+for(const u of toFetch){parts.push('--- '+u);try{parts.push(fmt(await callFetch(u)));fetched++;}catch(e){parts.push('TinyFetch failed: '+e.message);}}
+const next=new Date(Date.now()+7*86400000);
+parts.push('\nSweep summary: listings checked: '+fetched+', TinyMonitor watch pages listed: '+watch.length+', this week\'s sources fetched: '+sources.length+'.','Review the fetched pages above, rank any mismatches (Rank 1 hours/open-closed, Rank 2 phone, Rank 3 address), mark drafts READY or HELD, and check every number, date and price before anything posts. If a step cannot be verified against a live fetched page, mark it HELD instead of guessing.','Next sweep date: '+next.toDateString()+' (same day and time next week).');
+out.textContent=parts.join('\n\n');status.textContent='Done. Fetched '+fetched+' page(s).';
+}catch(e){out.textContent='Error: '+e.message;status.textContent='The run failed. See the error above.';status.className='small err';}};
+document.getElementById('copyBtn').onclick=async()=>{try{await navigator.clipboard.writeText(document.getElementById('results').textContent);document.getElementById('status').textContent='Results copied.';}catch(e){document.getElementById('status').textContent='Copy failed: '+e.message;}};
+document.getElementById('downloadBtn').onclick=()=>{const b=new Blob([document.getElementById('results').textContent],{type:'text/plain'});const a=document.createElement('a');a.href=URL.createObjectURL(b);a.download='weekly-web-sweep-results.txt';a.click();URL.revokeObjectURL(a.href);};
+</script>
+</body>
+</html>
