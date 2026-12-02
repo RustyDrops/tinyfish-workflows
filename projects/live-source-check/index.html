@@ -6,92 +6,91 @@
 <title>Live Source Check — TinyFish Workflows</title>
 <style>
 *{box-sizing:border-box}
-body{margin:0;background:#F2F7FC;color:#16233a;font-family:system-ui,-apple-system,"Segoe UI",Roboto,Helvetica,Arial,sans-serif;line-height:1.55}
-.wrap{max-width:860px;margin:0 auto;padding:28px 18px 56px}
-h1{font-size:1.9rem;margin:8px 0;color:#0064D1}
-h2{margin:0 0 8px;font-size:1.2rem}
-p{margin:8px 0}
-.card{background:#fff;border:0;border-radius:20px;box-shadow:0 12px 32px rgba(0,100,209,.10),0 2px 8px rgba(22,51,90,.06);padding:24px;margin:18px 0}
-.badge{display:inline-block;border-radius:999px;padding:5px 12px;font-size:.82rem;font-weight:600;margin:2px 4px 2px 0}
-.blue{background:#E3F0FF;color:#0064D1}.violet{background:#ECE8FF;color:#5B3EE6}.aqua{background:#E2F4F8;color:#0F7A92}.coral{background:#FFE7E2;color:#C93A26}.amber{background:#FFF1D6;color:#8A5A00}
-.btn{display:inline-block;background:#0082FB;color:#fff;text-decoration:none;border:0;border-radius:999px;padding:12px 20px;font-weight:650;cursor:pointer}
+body{margin:0;background:#F2F7FC;color:#16233a;font-family:system-ui,-apple-system,"Segoe UI",Roboto,Helvetica,Arial,sans-serif;line-height:1.5}
+.wrap{max-width:720px;margin:0 auto;padding:16px 14px 40px}
+h1{font-size:1.35rem;margin:6px 0 2px;color:#0064D1}
+h2{font-size:1.1rem;margin:0 0 6px}
+p{margin:6px 0}
+.top{font-size:.9rem}
+.tag{margin:0 0 8px;color:#4a5d75}
+.card{background:#fff;border:0;border-radius:20px;box-shadow:0 12px 32px rgba(0,100,209,.10),0 2px 8px rgba(22,51,90,.06);padding:18px;margin:10px 0}
+.btn{display:inline-block;background:#0082FB;color:#fff;text-decoration:none;border:0;border-radius:999px;padding:11px 22px;font-weight:650;cursor:pointer}
 .btn:hover{background:#0064D1}
-.btn2{display:inline-block;background:#fff;color:#0064D1;text-decoration:none;border:1px solid #BFD9F5;border-radius:999px;padding:11px 18px;font-weight:650;cursor:pointer}
-label{display:block;font-weight:650;margin:14px 0 6px}
-input,textarea,select{width:100%;border:1px solid #D7E3F2;border-radius:14px;padding:12px 14px;font:inherit;background:#fff}
-textarea{min-height:110px}
-pre{white-space:pre-wrap;word-break:break-word;background:#F2F7FC;border-radius:14px;padding:14px;margin:12px 0}
-.row{display:flex;flex-wrap:wrap;gap:10px;margin-top:12px}
-.small{font-size:.92rem;color:#4a5d75}
+.btn2{display:inline-block;background:#fff;color:#0064D1;text-decoration:none;border:1px solid #BFD9F5;border-radius:999px;padding:9px 16px;font-weight:650;cursor:pointer}
+.pill{display:inline-block;background:#E3F0FF;color:#0064D1;border-radius:999px;padding:4px 12px;font-weight:650;font-size:.85rem}
+label{display:block;font-weight:650;margin:10px 0 4px}
+input,textarea,select{width:100%;border:1px solid #D7E3F2;border-radius:14px;padding:10px 12px;font:inherit;background:#fff}
+textarea{min-height:72px}
+.keyrow{display:flex;gap:8px;align-items:center;flex-wrap:wrap}
+.keyrow input{flex:1;min-width:170px}
+pre{white-space:pre-wrap;word-break:break-word;background:#F2F7FC;border-radius:14px;padding:12px;margin:10px 0}
+.row{display:flex;flex-wrap:wrap;gap:10px;margin-top:10px}
+.small{font-size:.9rem;color:#4a5d75}
 .err{color:#C93A26;font-weight:650}
+details{margin-top:12px}
+summary{cursor:pointer;font-weight:650;color:#0064D1}
 a{color:#0064D1}
-@media(max-width:520px){h1{font-size:1.55rem}.wrap{padding:22px 14px 40px}}
 </style>
 </head>
 <body>
 <div class="wrap">
-<p><a href="../../">&larr; All workflows</a></p>
-<span class="badge blue">Day 1</span> <span class="badge amber">About 10 minutes</span>
+<p class="top"><a href="../../">&larr; All workflows</a></p>
 <h1>Live Source Check</h1>
-<p>Fact-check a claim against live sources before you post it.</p>
+<p class="tag">Fact-check a claim against live sources before you post it.</p>
 <section class="card">
-<h2>Your TinyFish API key</h2>
-<label for="apiKey">TinyFish API key</label>
-<input id="apiKey" type="password" autocomplete="off" placeholder="Paste your TinyFish API key">
-<div class="row"><button class="btn" id="saveKey" type="button">Save key</button><button class="btn2" id="clearKey" type="button">Clear key</button></div>
-<p class="small" id="keyNote">Your key is saved only in localStorage on this device. It is never sent anywhere except TinyFish, when you press Run. No key? <a href="../../try/">Get a TinyFish key with Rusty&apos;s referral link</a>.</p>
-</section>
-<section class="card">
-<h2>Run this workflow</h2>
-<label for="draft">Draft text you are about to publish</label>
-<textarea id="draft" placeholder="Paste the draft text. Pull out every checkable claim: each number, date, price, deadline, and named fact."></textarea>
-<label for="claim">Claim to check</label>
-<input id="claim" type="text" placeholder="e.g. 1 in 3 fourth graders read below the basic level">
-<label for="sourceUrl">Primary source URL (the original page the claim came from)</label>
+<div id="keyEntry" class="keyrow"><input id="apiKey" type="password" autocomplete="off" placeholder="TinyFish API key"><button class="btn2" id="saveKey" type="button">Save key</button><a href="https://rustydrops.github.io/tinyfish-workflows/try/">Get a key</a></div>
+<div id="keySaved" hidden><span class="pill">Key saved</span> <button class="btn2" id="changeKey" type="button">Change</button></div>
+<p class="small" id="keyNote">Your key is saved only in localStorage on this device, and sent only to TinyFish when you press Run.</p>
+<label for="draft">Paste your draft or claim</label>
+<textarea id="draft" placeholder="Paste the draft text or the claim to check."></textarea>
+<details><summary>More options (optional)</summary>
+<label for="sourceUrl">Primary source URL, if you already know it</label>
 <input id="sourceUrl" type="url" placeholder="https://example.com/original-report">
+</details>
 <div class="row"><button class="btn" id="runBtn" type="button">Run Live Source Check</button></div>
 <p class="small" id="status"></p>
-</section>
-<section class="card">
+<div id="resultsWrap">
 <h2>Results</h2>
 <pre id="results">Results will appear here.</pre>
 <div class="row"><button class="btn2" id="copyBtn" type="button">Copy results</button><button class="btn2" id="downloadBtn" type="button">Download results</button></div>
+</div>
 </section>
-<section class="card">
-<h2>Demo — example from the workflow file</h2>
-<pre>Old draft claim: 1 in 3 (about 33%) below basic
+<details class="card"><summary>Demo — example from the workflow file</summary><pre>Old draft claim: 1 in 3 (about 33%) below basic
 NAEP 2024, the current report: 40% of fourth graders scored below Basic in reading, up from 37% in 2022
 Only 31% read at proficient or above
 
-The campaign was corrected before it ever ran. The wrong stat would have understated the very problem the app exists to help with.</pre>
-</section>
-<section class="card">
-<h2>Steps</h2>
-<ol><li>Pull out every checkable claim in your draft.</li><li>Fetch the primary source for each claim with TinyFetch.</li><li>Corroborate with TinySearch — at least one independent source.</li><li>Mark each claim: confirmed, corrected (write down the live value), or unverifiable.</li><li>Fix the draft with the corrected values. Drop or soften any claim you could not verify.</li><li>Save the check with the draft: source URLs and the date you ran it.</li></ol>
+The campaign was corrected before it ever ran. The wrong stat would have understated the very problem the app exists to help with.</pre></details>
+<details class="card"><summary>How it works</summary><ol><li>Pull out every checkable claim in your draft.</li><li>TinySearch finds a live source for the claim, then TinyFetch fetches what it finds.</li><li>Corroborate with at least one independent source.</li><li>Mark each claim: confirmed, corrected (write down the live value), or unverifiable.</li><li>Fix the draft with the corrected values. Drop or soften any claim you could not verify.</li><li>Save the check with the draft: source URLs and the date you ran it.</li></ol></details>
 <p><a href="../../">&larr; Back to the gallery</a> · <a href="https://github.com/RustyDrops/tinyfish-workflows/blob/main/projects/live-source-check/workflow.md">Give this to your AI agent</a></p>
-</section>
 </div>
 <script>
 const KEY='tinyfish-api-key';
-const keyEl=document.getElementById('apiKey');
-keyEl.value=localStorage.getItem(KEY)||'';
-document.getElementById('saveKey').onclick=()=>{localStorage.setItem(KEY,keyEl.value.trim());document.getElementById('keyNote').textContent='Key saved on this device only.';};
-document.getElementById('clearKey').onclick=()=>{localStorage.removeItem(KEY);keyEl.value='';document.getElementById('keyNote').textContent='Key cleared.';};
-function fmt(x){const s=typeof x==='string'?x:JSON.stringify(x,null,2);return s.length>9000?s.slice(0,9000)+'\n\n[Truncated]':s;}
-async function callApi(url,body){const k=keyEl.value.trim();if(!k)throw new Error('Enter your TinyFish API key first.');let r;try{r=await fetch(url,{method:'POST',headers:{'Content-Type':'application/json','X-API-Key':k},body:JSON.stringify(body)});}catch(e){throw new Error('Could not reach '+url+': '+e.message+'. The browser blocked the call (CORS or network) before TinyFish could answer.');}const t=await r.text();if(!r.ok)throw new Error(url+' returned HTTP '+r.status+': '+t.slice(0,600));try{return JSON.parse(t);}catch(e){return t;}}
+const keyEl=document.getElementById('apiKey'),entry=document.getElementById('keyEntry'),saved=document.getElementById('keySaved');
+function showKey(){const v=localStorage.getItem(KEY)||'';keyEl.value=v;entry.hidden=!!v;saved.hidden=!v;}
+showKey();
+document.getElementById('saveKey').onclick=()=>{const v=keyEl.value.trim();if(v)localStorage.setItem(KEY,v);else localStorage.removeItem(KEY);showKey();};
+document.getElementById('changeKey').onclick=()=>{entry.hidden=false;saved.hidden=true;keyEl.focus();};
+function fmt(x){const s=typeof x==='string'?x:JSON.stringify(x,null,2);return s.length>7000?s.slice(0,7000)+'\n\n[Truncated]':s;}
+async function callApi(url,body){const k=(localStorage.getItem(KEY)||keyEl.value||'').trim();if(!k)throw new Error('Enter your TinyFish API key first.');let r;try{r=await fetch(url,{method:'POST',headers:{'Content-Type':'application/json','X-API-Key':k},body:JSON.stringify(body)});}catch(e){throw new Error('Could not reach '+url+': '+e.message+'. The browser blocked the call (CORS or network) before TinyFish could answer.');}const t=await r.text();if(!r.ok)throw new Error(url+' returned HTTP '+r.status+': '+t.slice(0,600));try{return JSON.parse(t);}catch(e){return t;}}
 async function callSearch(q){return callApi('https://api.search.tinyfish.ai',{query:q});}
 async function callFetch(u){return callApi('https://api.fetch.tinyfish.ai',{url:u});}
+function urlsFrom(d){const out=[];const walk=x=>{if(!x)return;if(typeof x==='string'){if(/^https?:\/\//.test(x))out.push(x);return;}if(Array.isArray(x))x.forEach(walk);else if(typeof x==='object'){if(x.url)out.push(x.url);if(x.link)out.push(x.link);Object.values(x).forEach(walk);}};walk(d);return [...new Set(out)].slice(0,3);}
 document.getElementById('runBtn').onclick=async()=>{
 const status=document.getElementById('status'),out=document.getElementById('results');
 status.textContent='Running…';status.className='small';out.textContent='Running…';
-try{const parts=[];const claim=document.getElementById('claim').value.trim();const src=document.getElementById('sourceUrl').value.trim();const draft=document.getElementById('draft').value.trim();
-if(!claim&&!src&&!draft)throw new Error('Enter a draft, a claim, or a primary source URL first.');
-if(src){parts.push('--- TinyFetch: '+src);try{parts.push(fmt(await callFetch(src)));}catch(e){parts.push('TinyFetch failed: '+e.message);}}
-if(claim){parts.push('--- TinySearch: '+claim);try{parts.push(fmt(await callSearch(claim)));}catch(e){parts.push('TinySearch failed: '+e.message);}}
-if(draft&&!claim){parts.push('--- Draft');parts.push(draft);parts.push('Tip: enter one claim above to corroborate it with TinySearch.');}
+try{const draft=document.getElementById('draft').value.trim();
+if(!draft)throw new Error('Paste your draft or claim first.');
+const parts=[];const src=document.getElementById('sourceUrl').value.trim();
+if(src){parts.push('--- TinyFetch (your primary source): '+src);try{parts.push(fmt(await callFetch(src)));}catch(e){parts.push('TinyFetch failed: '+e.message);}}
+const q=draft.slice(0,300);
+parts.push('--- TinySearch: '+q);
+let urls=[];
+try{const d=await callSearch(q);parts.push(fmt(d));urls=urlsFrom(d);}catch(e){parts.push('TinySearch failed: '+e.message);}
+for(const u of urls){parts.push('--- TinyFetch: '+u);try{parts.push(fmt(await callFetch(u)));}catch(e){parts.push('TinyFetch failed: '+e.message);}}
 parts.push('\nMark each claim: confirmed, corrected (write down the live value), or unverifiable. Fix the draft with the corrected values.');
 out.textContent=parts.join('\n\n');status.textContent='Done. Compare the fetched source with the search results before you publish.';
-}catch(e){out.textContent='Error: '+e.message;status.textContent='The run failed. See the error above.';status.className='small err';}};
+document.getElementById('resultsWrap').scrollIntoView({behavior:'smooth'});
+}catch(e){out.textContent='Error: '+e.message;status.textContent='The run failed. See the error above.';status.className='small err';document.getElementById('resultsWrap').scrollIntoView({behavior:'smooth'});}};
 document.getElementById('copyBtn').onclick=async()=>{try{await navigator.clipboard.writeText(document.getElementById('results').textContent);document.getElementById('status').textContent='Results copied.';}catch(e){document.getElementById('status').textContent='Copy failed: '+e.message;}};
 document.getElementById('downloadBtn').onclick=()=>{const b=new Blob([document.getElementById('results').textContent],{type:'text/plain'});const a=document.createElement('a');a.href=URL.createObjectURL(b);a.download='live-source-check-results.txt';a.click();URL.revokeObjectURL(a.href);};
 </script>
