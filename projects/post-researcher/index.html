@@ -1,0 +1,102 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Post Researcher — TinyFish Workflows</title>
+<style>
+*{box-sizing:border-box}
+body{margin:0;background:#F2F7FC;color:#16233a;font-family:system-ui,-apple-system,"Segoe UI",Roboto,Helvetica,Arial,sans-serif;line-height:1.55}
+.wrap{max-width:860px;margin:0 auto;padding:28px 18px 56px}
+h1{font-size:1.9rem;margin:8px 0;color:#0064D1}
+h2{margin:0 0 8px;font-size:1.2rem}
+p{margin:8px 0}
+.card{background:#fff;border:0;border-radius:20px;box-shadow:0 12px 32px rgba(0,100,209,.10),0 2px 8px rgba(22,51,90,.06);padding:24px;margin:18px 0}
+.badge{display:inline-block;border-radius:999px;padding:5px 12px;font-size:.82rem;font-weight:600;margin:2px 4px 2px 0}
+.blue{background:#E3F0FF;color:#0064D1}.violet{background:#ECE8FF;color:#5B3EE6}.aqua{background:#E2F4F8;color:#0F7A92}.coral{background:#FFE7E2;color:#C93A26}.amber{background:#FFF1D6;color:#8A5A00}
+.btn{display:inline-block;background:#0082FB;color:#fff;text-decoration:none;border:0;border-radius:999px;padding:12px 20px;font-weight:650;cursor:pointer}
+.btn:hover{background:#0064D1}
+.btn2{display:inline-block;background:#fff;color:#0064D1;text-decoration:none;border:1px solid #BFD9F5;border-radius:999px;padding:11px 18px;font-weight:650;cursor:pointer}
+label{display:block;font-weight:650;margin:14px 0 6px}
+input,textarea,select{width:100%;border:1px solid #D7E3F2;border-radius:14px;padding:12px 14px;font:inherit;background:#fff}
+textarea{min-height:110px}
+pre{white-space:pre-wrap;word-break:break-word;background:#F2F7FC;border-radius:14px;padding:14px;margin:12px 0}
+.row{display:flex;flex-wrap:wrap;gap:10px;margin-top:12px}
+.small{font-size:.92rem;color:#4a5d75}
+.err{color:#C93A26;font-weight:650}
+a{color:#0064D1}
+@media(max-width:520px){h1{font-size:1.55rem}.wrap{padding:22px 14px 40px}}
+</style>
+</head>
+<body>
+<div class="wrap">
+<p><a href="../../">&larr; All workflows</a></p>
+<span class="badge violet">Day 2</span> <span class="badge amber">About 30 minutes to review</span>
+<h1>Post Researcher</h1>
+<p>Build a 7-day content bank from real sources, with stale info held back instead of posted.</p>
+<section class="card">
+<h2>Your TinyFish API key</h2>
+<label for="apiKey">TinyFish API key</label>
+<input id="apiKey" type="password" autocomplete="off" placeholder="Paste your TinyFish API key">
+<div class="row"><button class="btn" id="saveKey" type="button">Save key</button><button class="btn2" id="clearKey" type="button">Clear key</button></div>
+<p class="small" id="keyNote">Your key is saved only in localStorage on this device. It is never sent anywhere except TinyFish, when you press Run. No key? <a href="https://agent.tinyfish.ai/sign-up?ref=v1.dXNlcl8zTGllbklLVk8yM2VEUklXUmhiSk9NRUpiMWg.OgsHiKSV3AOVGyDygAlpGInf0CMZRYWo3eF-JbK4DWc">Get a TinyFish key with Rusty&apos;s referral link</a>.</p>
+</section>
+<section class="card">
+<h2>Run this workflow</h2>
+<label for="sourceLinks">Source links you trust (3 to 5, one per line)</label>
+<textarea id="sourceLinks" placeholder="https://your-site.example.com/event
+https://your-site.example.com/menu
+https://your-site.example.com/schedule"></textarea>
+<label for="tone">Tone words (3 to 5)</label>
+<input id="tone" type="text" placeholder="e.g. warm, friendly, local, practical">
+<label for="banned">Banned words (optional)</label>
+<input id="banned" type="text" placeholder="Words never to use in the drafts">
+<div class="row"><button class="btn" id="runBtn" type="button">Run Post Researcher</button></div>
+<p class="small" id="status"></p>
+</section>
+<section class="card">
+<h2>Results</h2>
+<pre id="results">Results will appear here.</pre>
+<div class="row"><button class="btn2" id="copyBtn" type="button">Copy results</button><button class="btn2" id="downloadBtn" type="button">Download results</button></div>
+</section>
+<section class="card">
+<h2>Demo — example from the workflow file</h2>
+<pre>A local events venue needed a week of posts.
+TinyFish fetched 5 real sources and drafted 7 posts:
+
+- 5 drafts READY, every fact traced to a fetched page
+- 2 drafts HOLD, because the source info behind them was stale
+
+That hold is the feature. Automation that knows when not to post is worth more than automation that posts faster.</pre>
+</section>
+<section class="card">
+<h2>Steps</h2>
+<ol><li>Gather 3 to 5 source links. No source links, no bank: the routine never invents content from a topic alone.</li><li>Fetch every source with TinyFetch. Record each fact in a fact ledger, tied to the page it came from.</li><li>Check freshness. A time-sensitive fact from a page with no date, or a date older than the week you are posting, is flagged as a stale risk.</li><li>Draft 7 posts, one per day, in your voice. Every factual claim traces back to a fetched source.</li><li>Sort the bank: READY if all facts check out, HOLD if a fact is a stale risk. A hold clears only when a dated, current source confirms the fact.</li><li>Approve the exact text yourself before anything is scheduled or posted.</li></ol>
+<p><a href="../../">&larr; Back to the gallery</a> · <a href="https://github.com/RustyDrops/tinyfish-workflows/blob/main/projects/post-researcher/workflow.md">Give this to your AI agent</a></p>
+</section>
+</div>
+<script>
+const KEY='tinyfish-api-key';
+const keyEl=document.getElementById('apiKey');
+keyEl.value=localStorage.getItem(KEY)||'';
+document.getElementById('saveKey').onclick=()=>{localStorage.setItem(KEY,keyEl.value.trim());document.getElementById('keyNote').textContent='Key saved on this device only.';};
+document.getElementById('clearKey').onclick=()=>{localStorage.removeItem(KEY);keyEl.value='';document.getElementById('keyNote').textContent='Key cleared.';};
+function fmt(x){const s=typeof x==='string'?x:JSON.stringify(x,null,2);return s.length>7000?s.slice(0,7000)+'\n\n[Truncated]':s;}
+async function callApi(url,body){const k=keyEl.value.trim();if(!k)throw new Error('Enter your TinyFish API key first.');let r;try{r=await fetch(url,{method:'POST',headers:{'Content-Type':'application/json','X-API-Key':k},body:JSON.stringify(body)});}catch(e){throw new Error('Could not reach '+url+': '+e.message+'. The browser blocked the call (CORS or network) before TinyFish could answer.');}const t=await r.text();if(!r.ok)throw new Error(url+' returned HTTP '+r.status+': '+t.slice(0,600));try{return JSON.parse(t);}catch(e){return t;}}
+async function callFetch(u){return callApi('https://api.fetch.tinyfish.ai',{url:u});}
+document.getElementById('runBtn').onclick=async()=>{
+const status=document.getElementById('status'),out=document.getElementById('results');
+status.textContent='Running…';status.className='small';out.textContent='Running…';
+try{const links=document.getElementById('sourceLinks').value.split('\n').map(s=>s.trim()).filter(Boolean).slice(0,5);
+if(!links.length)throw new Error('Enter 3 to 5 source links first.');
+const tone=document.getElementById('tone').value.trim(),banned=document.getElementById('banned').value.trim();
+const parts=['Tone: '+(tone||'(not given)'),'Banned words: '+(banned||'(none)'),'','Fetched sources — use only facts from these pages:'];
+for(const u of links){parts.push('--- TinyFetch: '+u);try{parts.push(fmt(await callFetch(u)));}catch(e){parts.push('TinyFetch failed: '+e.message);}}
+parts.push('\nNext: draft 7 posts, one per day, in your voice, using only facts above. Sort them READY (every fact traced to a fetched page) or HOLD (a time-sensitive fact with no date, or a date older than this week). Approve the exact text yourself before anything is scheduled or posted.');
+out.textContent=parts.join('\n\n');status.textContent='Done. Fetched '+links.length+' source(s).';
+}catch(e){out.textContent='Error: '+e.message;status.textContent='The run failed. See the error above.';status.className='small err';}};
+document.getElementById('copyBtn').onclick=async()=>{try{await navigator.clipboard.writeText(document.getElementById('results').textContent);document.getElementById('status').textContent='Results copied.';}catch(e){document.getElementById('status').textContent='Copy failed: '+e.message;}};
+document.getElementById('downloadBtn').onclick=()=>{const b=new Blob([document.getElementById('results').textContent],{type:'text/plain'});const a=document.createElement('a');a.href=URL.createObjectURL(b);a.download='post-researcher-results.txt';a.click();URL.revokeObjectURL(a.href);};
+</script>
+</body>
+</html>
