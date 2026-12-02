@@ -96,14 +96,14 @@ const status=document.getElementById('status'),out=document.getElementById('resu
 if(!(localStorage.getItem(KEY)||keyEl.value||'').trim()){out.textContent='Demo result — add your TinyFish key to run your own\n\n'+DEMO;status.textContent='Demo result shown. Add your TinyFish key to run your own.';document.getElementById('resultsWrap').scrollIntoView({behavior:'smooth'});return;}
 status.textContent='Running…';status.className='small';out.textContent='Running…';
 try{const topic=document.getElementById('topic').value.trim();
-if(!topic)throw new Error('Enter the topic first.');
+if(!topic)throw new Error('Enter a topic or a few words about the post first.');
 const tone=document.getElementById('tone').value.trim(),banned=document.getElementById('banned').value.trim();
 const parts=['Topic: '+topic,'Tone: '+(tone||'(not given)'),'Banned words: '+(banned||'(none)'),''];
 let links=document.getElementById('sourceLinks').value.split('\n').map(s=>s.trim()).filter(Boolean).slice(0,5);
-if(links.length===0){try{const d=await callSearch(topic);parts.push('--- TinySearch: '+topic);parts.push(fmt(d));links=urlsFrom(d).slice(0,5);}catch(e){parts.push('TinySearch failed: '+e.message);}}
-parts.push('','--- TinyFetch: '+links.length+' source(s) — use only facts from these pages.');
-for(const u of links){parts.push('--- '+u);try{parts.push(fmt(await callFetch(u)));}catch(e){parts.push('TinyFetch failed: '+e.message);}}
-parts.push('\nNext: draft 7 posts from the fetched facts only. Every factual claim traces back to a fetched source. Mark each post READY or HOLD; a HOLD clears only when a dated, current source confirms the fact.');
+if(!links.length){parts.push('--- TinySearch: '+topic);try{const d=await callSearch(topic);parts.push(fmt(d));links=urlsFrom(d);}catch(e){parts.push('TinySearch failed: '+e.message);}}
+parts.push('','Fetched sources — use only facts from these pages:');
+for(const u of links){parts.push('--- TinyFetch: '+u);try{parts.push(fmt(await callFetch(u)));}catch(e){parts.push('TinyFetch failed: '+e.message);}}
+parts.push('\nNext: draft 7 posts, one per day, in your voice, using only facts above. Sort them READY (every fact traced to a fetched page) or HOLD (a time-sensitive fact with no date, or a date older than this week). Approve the exact text yourself before anything is scheduled or posted.');
 out.textContent=parts.join('\n\n');status.textContent='Done. Fetched '+links.length+' source(s).';
 document.getElementById('resultsWrap').scrollIntoView({behavior:'smooth'});
 }catch(e){out.textContent='Error: '+e.message;status.textContent='The run failed. See the error above.';status.className='small err';document.getElementById('resultsWrap').scrollIntoView({behavior:'smooth'});}};
