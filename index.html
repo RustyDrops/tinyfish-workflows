@@ -1,65 +1,511 @@
-<!doctype html>
+<!DOCTYPE html>
 <html lang="en">
 <head>
-<meta charset="utf-8">
-<meta name="viewport" content="width=device-width, initial-scale=1">
-<title>TinyFish Workflows</title>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>TinyFish Workflows — Business Automation with AI Advent</title>
 <style>
-*{box-sizing:border-box}
-body{margin:0;background:#F2F7FC;color:#16233a;font-family:system-ui,-apple-system,"Segoe UI",Roboto,Helvetica,Arial,sans-serif;line-height:1.5}
-.wrap{max-width:860px;margin:0 auto;padding:16px 14px 40px}
-h1{font-size:1.5rem;margin:6px 0 4px;color:#0064D1}
-h2{font-size:1.15rem;margin:0 0 6px}
-p{margin:6px 0}
-.tag{color:#4a5d75}
-.pill{display:inline-block;border-radius:999px;padding:4px 12px;font-size:.85rem;font-weight:650;line-height:1.4}
-.progress{background:#7B61FF;color:#fff}
-.card{background:#fff;border:0;border-radius:20px;box-shadow:0 12px 32px rgba(0,100,209,.10),0 2px 8px rgba(22,51,90,.06);overflow:hidden;display:flex;flex-direction:column}
-.visual{display:flex;align-items:center;justify-content:center;height:116px}
-.visual-violet{background:#7B61FF}
-.visual-blue{background:#0082FB}
-.visual svg{width:64px;height:64px;display:block}
-.body{padding:16px}
-.badges{display:flex;flex-wrap:wrap;gap:6px;align-items:center}
-.day-violet{background:#7B61FF;color:#fff}
-.day-blue{background:#0082FB;color:#fff}
-.time{background:#EFA00C;color:#16233a}
-.run{background:#0082FB;color:#fff}
-.btn{display:block;background:#0082FB;color:#fff;text-decoration:none;border:0;border-radius:999px;padding:11px 22px;font-weight:650;cursor:pointer;text-align:center;margin-top:10px}
-.btn:hover{background:#0064D1}
-.file{color:#0064D1}
-.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(280px,1fr));gap:14px}
-.small{font-size:.9rem;color:#4a5d75}
+  * { box-sizing: border-box; }
+  [hidden] { display: none !important; }
+  body { margin: 0; background: #F2F7FC; color: #16283F; font-family: -apple-system, "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif; -webkit-font-smoothing: antialiased; }
+  a { color: #0064D1; }
+  .wrap { max-width: 1080px; margin: 0 auto; padding: 0 16px 40px; }
+  /* Top bar */
+  .topbar { position: sticky; top: 0; z-index: 20; background: rgba(242,247,252,.92); backdrop-filter: blur(6px); }
+  .topbar-in { max-width: 1080px; margin: 0 auto; padding: 10px 16px; display: flex; align-items: center; justify-content: space-between; gap: 10px; flex-wrap: wrap; }
+  .brand { display: flex; align-items: center; gap: 8px; font-weight: 800; font-size: 16px; color: #16283F; text-decoration: none; }
+  .brand .dot { width: 9px; height: 9px; border-radius: 50%; background: #0082FB; display: inline-block; }
+  .pill { display: inline-flex; align-items: center; gap: 5px; padding: 4px 11px; border-radius: 999px; font-size: 12px; font-weight: 600; background: #E3EDFA; color: #0064D1; white-space: nowrap; }
+  .pill.amber { background: #FDF0D3; color: #8A5E00; }
+  .pill.violet { background: #E9E4FF; color: #4B32B8; }
+  .pill.coral { background: #FDE3DE; color: #A02A1B; }
+  .keybox { display: flex; align-items: center; gap: 7px; flex-wrap: wrap; }
+  .keybox input { padding: 8px 13px; border-radius: 999px; border: none; background: #fff; box-shadow: 0 2px 10px rgba(22,40,63,.08); font-size: 13px; width: 190px; color: #16283F; }
+  /* Cards and buttons */
+  .card { background: #fff; border-radius: 20px; box-shadow: 0 10px 34px rgba(22,40,63,.09), 0 2px 8px rgba(22,40,63,.05); }
+  .btn { display: inline-flex; align-items: center; justify-content: center; gap: 6px; padding: 10px 20px; border-radius: 999px; border: none; background: #0082FB; color: #fff; font-size: 14px; font-weight: 700; cursor: pointer; text-decoration: none; transition: background .15s ease; }
+  .btn:hover { background: #0064D1; }
+  .btn.small { padding: 7px 14px; font-size: 13px; }
+  .btn.ghost { background: #EAF2FC; color: #0064D1; }
+  .btn.ghost:hover { background: #DCEAFB; }
+  .btn.ai { background: #16283F; }
+  .btn.ai:hover { background: #24344D; }
+  .btn.ai.preferred { background: #7B61FF; }
+  .btn.ai.preferred:hover { background: #6547E8; }
+  .linkish { background: none; border: none; color: #0064D1; font-size: 13px; font-weight: 600; cursor: pointer; padding: 2px 4px; text-decoration: underline; text-underline-offset: 3px; }
+  /* Workbench */
+  .bench { margin-top: 14px; overflow: hidden; }
+  .band { padding: 20px 24px 16px; color: #fff; }
+  .band.live { background: linear-gradient(120deg, #7B61FF, #6547E8); }
+  .band.post { background: linear-gradient(120deg, #0082FB, #0064D1); }
+  .band h1 { margin: 0 0 4px; font-size: 24px; letter-spacing: -.01em; }
+  .band p { margin: 0; font-size: 14px; opacity: .92; max-width: 560px; }
+  .bandrow { display: flex; align-items: flex-start; gap: 14px; }
+  .bandicon { flex: none; width: 52px; height: 52px; border-radius: 16px; background: rgba(255,255,255,.18); display: flex; align-items: center; justify-content: center; }
+  .bandicon svg { width: 30px; height: 30px; }
+  .badges { display: flex; gap: 6px; flex-wrap: wrap; margin-top: 10px; }
+  .badges .pill { background: rgba(255,255,255,.2); color: #fff; }
+  .badges .pill.amber { background: #EFA00C; color: #231A00; }
+  .tabs { display: flex; gap: 8px; padding: 14px 24px 0; flex-wrap: wrap; }
+  .tab { padding: 8px 16px; border-radius: 999px; border: none; background: #EAF2FC; color: #33506E; font-size: 13px; font-weight: 700; cursor: pointer; }
+  .tab.active { background: #16283F; color: #fff; }
+  .cols { display: grid; grid-template-columns: minmax(0,1fr) 300px; gap: 22px; padding: 18px 24px 24px; }
+  label.flabel { display: block; font-size: 13px; font-weight: 700; margin: 0 0 6px; }
+  .note { font-size: 12.5px; color: #5B7186; margin: 0 0 8px; }
+  textarea, input[type="text"] { width: 100%; padding: 11px 14px; border-radius: 14px; border: none; background: #F2F7FC; box-shadow: inset 0 0 0 1px #DCE7F3; font-size: 14px; font-family: inherit; color: #16283F; resize: vertical; }
+  textarea:focus, input[type="text"]:focus { outline: 2px solid #0082FB; outline-offset: 0; }
+  details.more { margin-top: 12px; }
+  details.more summary { font-size: 13px; font-weight: 700; color: #0064D1; cursor: pointer; }
+  details.more .inner { padding-top: 10px; display: grid; gap: 10px; }
+  .runrow { margin-top: 14px; display: flex; align-items: center; gap: 12px; flex-wrap: wrap; }
+  .status { font-size: 13px; color: #5B7186; }
+  .status.err { color: #A02A1B; font-weight: 600; }
+  /* Results */
+  .results-wrap { margin-top: 18px; }
+  .results-wrap h3 { margin: 0 0 8px; font-size: 15px; }
+  .summary { background: #F2F7FC; border-radius: 14px; padding: 12px 14px; font-size: 13.5px; }
+  .summary ul { margin: 6px 0 0; padding-left: 18px; }
+  .summary li { margin: 3px 0; }
+  pre.results { background: #F7FAFD; border-radius: 14px; padding: 12px 14px; font-size: 12.5px; line-height: 1.5; white-space: pre-wrap; word-break: break-word; max-height: 380px; overflow: auto; margin: 10px 0 0; font-family: ui-monospace, Menlo, Consolas, monospace; }
+  details.raw summary { font-size: 12.5px; font-weight: 600; color: #5B7186; cursor: pointer; margin-top: 8px; }
+  /* Step 2 */
+  .step2 { margin-top: 14px; background: #FDF6E0; border-radius: 14px; padding: 13px 14px; }
+  .step2 h4 { margin: 0 0 3px; font-size: 14px; }
+  .step2 .sub { font-size: 12.5px; color: #5B7186; margin: 0 0 10px; }
+  .airow { display: flex; gap: 7px; flex-wrap: wrap; align-items: center; }
+  .quietrow { margin-top: 9px; display: flex; gap: 4px; flex-wrap: wrap; align-items: center; font-size: 13px; color: #5B7186; }
+  .chips { display: flex; gap: 6px; flex-wrap: wrap; margin: 0 0 10px; align-items: center; }
+  .chips .clabel { font-size: 12.5px; font-weight: 700; color: #5B7186; margin-right: 2px; }
+  .chip { padding: 6px 13px; border-radius: 999px; border: none; background: #fff; box-shadow: 0 1px 5px rgba(22,40,63,.12); font-size: 12.5px; font-weight: 600; color: #33506E; cursor: pointer; }
+  .chip.active { background: #0082FB; color: #fff; }
+  pre.promptprev { background: #fff; border-radius: 12px; padding: 10px 12px; font-size: 12px; white-space: pre-wrap; word-break: break-word; max-height: 240px; overflow: auto; margin: 8px 0 0; font-family: ui-monospace, Menlo, Consolas, monospace; }
+  /* Sidebar */
+  .side h3 { margin: 2px 0 10px; font-size: 15px; }
+  .side ol { margin: 0; padding-left: 20px; font-size: 13.5px; line-height: 1.45; }
+  .side ol li { margin: 7px 0; }
+  .side .agentbox { margin-top: 16px; background: #F2F7FC; border-radius: 14px; padding: 12px 14px; }
+  .side .agentbox h4 { margin: 0 0 4px; font-size: 13.5px; }
+  .side .agentbox p { margin: 0 0 9px; font-size: 12.5px; color: #5B7186; }
+  .side .agentbox .row { display: flex; gap: 7px; flex-wrap: wrap; }
+  /* Bottom strip */
+  .strip { display: grid; grid-template-columns: repeat(3, minmax(0,1fr)); gap: 14px; margin-top: 16px; }
+  .strip .card { padding: 16px 18px; }
+  .strip h3 { margin: 6px 0 4px; font-size: 15.5px; }
+  .strip p { margin: 0 0 10px; font-size: 13px; color: #5B7186; line-height: 1.45; }
+  .strip .iconrow { display: flex; align-items: center; justify-content: space-between; }
+  .doticon { width: 38px; height: 38px; border-radius: 12px; display: flex; align-items: center; justify-content: center; color: #fff; }
+  .doticon svg { width: 21px; height: 21px; }
+  .locked { opacity: .88; }
+  footer { margin-top: 22px; font-size: 12.5px; color: #5B7186; display: flex; gap: 8px; flex-wrap: wrap; align-items: center; justify-content: space-between; }
+  /* Toast */
+  #toast { position: fixed; left: 50%; bottom: 22px; transform: translateX(-50%) translateY(16px); background: #16283F; color: #fff; padding: 11px 18px; border-radius: 999px; font-size: 13.5px; font-weight: 600; opacity: 0; pointer-events: none; transition: all .2s ease; z-index: 50; box-shadow: 0 12px 30px rgba(22,40,63,.3); max-width: 92vw; text-align: center; }
+  #toast.show { opacity: 1; transform: translateX(-50%) translateY(0); }
+  @media (max-width: 820px) {
+    .cols { grid-template-columns: 1fr; }
+    .strip { grid-template-columns: 1fr; }
+    .band h1 { font-size: 21px; }
+    .keybox input { width: 150px; }
+  }
 </style>
 </head>
 <body>
+<header class="topbar">
+  <div class="topbar-in">
+    <a class="brand" href="./"><span class="dot"></span>TinyFish Workflows</a>
+    <span class="pill">Advent · Day 2 of 24</span>
+    <div class="keybox" id="keyBox">
+      <span id="keyEntry">
+        <input type="password" id="apiKey" placeholder="Paste your TinyFish key" autocomplete="off">
+        <button class="btn small" id="saveKey">Save key</button>
+      </span>
+      <span id="keySaved" hidden>
+        <span class="pill violet">TinyFish key saved</span>
+        <button class="linkish" id="changeKey">Change</button>
+      </span>
+      <a class="linkish" href="try/">Get a free key</a>
+    </div>
+  </div>
+</header>
+
 <div class="wrap">
-<h1>TinyFish Workflows</h1>
-<p><span class="pill progress">Advent: Day 2 of 24</span></p>
-<p class="tag">A new workflow unlocks each day. Here is what is live so far.</p>
-<div class="grid">
-<article class="card">
-<div class="visual visual-violet"><svg viewBox="0 0 64 64" fill="none" xmlns="http://www.w3.org/2000/svg"><circle cx="28" cy="28" r="16" stroke="#fff" stroke-width="5"/><path d="M21 28l5 5 9-10" stroke="#fff" stroke-width="4" stroke-linecap="round" stroke-linejoin="round"/><line x1="40" y1="40" x2="53" y2="53" stroke="#fff" stroke-width="5" stroke-linecap="round"/></svg></div>
-<div class="body">
-<div class="badges"><span class="pill day-violet">Day 1</span><span class="pill run">Runs in about 1 minute</span><span class="pill time">Saves about 60 minutes</span></div>
-<h2>Live Source Check</h2>
-<p>Check if this stat or claim is still accurate before I post it.</p>
-<a class="btn" href="projects/live-source-check/">Open runner</a>
-<p class="small"><a class="file" href="https://github.com/RustyDrops/tinyfish-workflows/blob/main/projects/live-source-check/workflow.md">Workflow file</a></p>
+  <main class="card bench">
+    <div class="band post" id="band">
+      <div class="bandrow">
+        <div class="bandicon" id="bandIcon"></div>
+        <div>
+          <h1 id="wfTitle">Post Researcher</h1>
+          <p id="wfDesc"></p>
+          <div class="badges">
+            <span class="pill" id="dayBadge">Day 2 · Dec 2</span>
+            <span class="pill" id="runBadge">Runs in about 3 minutes</span>
+            <span class="pill amber" id="saveBadge">Saves about 3 hours</span>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <div class="tabs" role="tablist">
+      <button class="tab" data-wf="live-source-check">Day 1 · Live Source Check</button>
+      <button class="tab active" data-wf="post-researcher">Day 2 · Post Researcher</button>
+    </div>
+
+    <div class="cols">
+      <section>
+        <label class="flabel" id="inputLabel" for="mainInput">Your topic</label>
+        <p class="note">Demo example is prefilled. Replace it with yours, or press Run to see how it works.</p>
+        <textarea id="mainInput" rows="3"></textarea>
+        <details class="more" id="moreBox">
+          <summary>More options (optional)</summary>
+          <div class="inner" id="moreInner"></div>
+        </details>
+        <div class="runrow">
+          <button class="btn" id="runBtn">Run it</button>
+          <span class="status" id="status"></span>
+        </div>
+
+        <div class="results-wrap" id="resultsWrap" hidden>
+          <h3 id="resultsTitle">Results</h3>
+          <div class="summary" id="summaryBox"></div>
+          <details class="raw" id="rawBox">
+            <summary>Raw data</summary>
+            <pre class="results" id="results"></pre>
+          </details>
+
+          <div class="step2" id="step2">
+            <h4 id="step2Title">Step 2 · Finish it with your AI</h4>
+            <p class="sub" id="step2Sub"></p>
+            <div class="chips" id="chipRow" hidden></div>
+            <div class="airow">
+              <button class="btn ai" data-ai="chatgpt">Open in ChatGPT</button>
+              <button class="btn ai" data-ai="claude">Open in Claude</button>
+              <button class="btn ai" data-ai="gemini">Open in Gemini</button>
+              <button class="btn ghost" id="downloadAi">Download for AI (.md)</button>
+            </div>
+            <div class="quietrow">
+              <button class="linkish" id="copyPrompt">Copy prompt</button> ·
+              <button class="linkish" id="copyRaw">Copy raw data</button> ·
+              <button class="linkish" id="togglePreview">Preview prompt</button>
+            </div>
+            <pre class="promptprev" id="promptPrev" hidden></pre>
+            <p class="sub" style="margin:10px 0 0">This sends the results to your AI.</p>
+          </div>
+        </div>
+      </section>
+
+      <aside class="side">
+        <h3>How it works</h3>
+        <ol id="stepsList"></ol>
+        <div class="agentbox">
+          <h4>Have your own AI agent?</h4>
+          <p>Skip the form. Hand your agent the full workflow file and it will set up TinyFish, ask you a few questions, and run the whole thing.</p>
+          <div class="row">
+            <button class="btn ghost small" id="copyWorkflow">Copy workflow for your agent</button>
+            <button class="btn ghost small" id="downloadWorkflow">Download workflow file</button>
+          </div>
+          <p style="margin-top:9px"><a id="runnerLink" href="projects/post-researcher/">Open the standalone runner page</a></p>
+        </div>
+      </aside>
+    </div>
+  </main>
+
+  <section class="strip">
+    <div class="card">
+      <div class="iconrow">
+        <span class="doticon" style="background:#7B61FF">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="10.5" cy="10.5" r="6.5"/><path d="M15.5 15.5 21 21"/><path d="M8 10.5l1.8 1.8L13 9"/></svg>
+        </span>
+        <span class="pill violet">Day 1</span>
+      </div>
+      <h3>Live Source Check</h3>
+      <p>Check a claim in your draft against the live source before it goes out. Runs in about 1 minute, saves about 60 minutes.</p>
+      <button class="btn ghost small" data-open="live-source-check">Open in workbench</button>
+    </div>
+    <div class="card locked">
+      <div class="iconrow">
+        <span class="doticon" style="background:#1599B8">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 2"/></svg>
+        </span>
+        <span class="pill">Day 3</span>
+      </div>
+      <h3>Stale Sign Check</h3>
+      <p>Unlocks tomorrow. Finds the listings and directories that still show your old hours, phone, or address, and ranks what to fix first.</p>
+      <span class="pill amber">
+        <svg width="11" height="11" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round"><rect x="5" y="11" width="14" height="9" rx="2"/><path d="M8 11V8a4 4 0 0 1 8 0v3"/></svg>
+        Locked · opens Dec 3
+      </span>
+    </div>
+    <div class="card">
+      <div class="iconrow">
+        <span class="doticon" style="background:#F2604C">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3l1.9 4.6L18.5 9l-4.6 1.4L12 15l-1.9-4.6L5.5 9l4.6-1.4z"/><path d="M19 15l.8 2 2 .8-2 .8-.8 2-.8-2-2-.8 2-.8z"/></svg>
+        </span>
+        <span class="pill coral">Free to start</span>
+      </div>
+      <h3>New to TinyFish?</h3>
+      <p>Every workflow runs on a free TinyFish key. Step 1 is always TinyFish doing the live research. Step 2 is your own AI finishing the job.</p>
+      <a class="btn small" href="try/">Get your free key</a>
+    </div>
+  </section>
+
+  <footer>
+    <span>Business Automation with AI Advent · one workflow a day, tested before it ships.</span>
+    <span>By Rusty Jordan · <a href="https://github.com/RustyDrops/tinyfish-workflows">GitHub repo</a> · <a href="try/">Try TinyFish</a></span>
+  </footer>
 </div>
-</article>
-<article class="card">
-<div class="visual visual-blue"><svg viewBox="0 0 64 64" fill="none" xmlns="http://www.w3.org/2000/svg"><rect x="12" y="7" width="40" height="50" rx="5" stroke="#fff" stroke-width="4"/><line x1="20" y1="20" x2="44" y2="20" stroke="#fff" stroke-width="4" stroke-linecap="round"/><line x1="20" y1="29" x2="44" y2="29" stroke="#fff" stroke-width="4" stroke-linecap="round"/><line x1="20" y1="38" x2="44" y2="38" stroke="#fff" stroke-width="4" stroke-linecap="round"/><line x1="20" y1="47" x2="36" y2="47" stroke="#fff" stroke-width="4" stroke-linecap="round"/></svg></div>
-<div class="body">
-<div class="badges"><span class="pill day-blue">Day 2</span><span class="pill run">Runs in about 3 minutes</span><span class="pill time">Saves about 3 hours</span></div>
-<h2>Post Researcher</h2>
-<p>Find fresh, accurate post ideas for my business from current sources.</p>
-<a class="btn" href="projects/post-researcher/">Open runner</a>
-<p class="small"><a class="file" href="https://github.com/RustyDrops/tinyfish-workflows/blob/main/projects/post-researcher/workflow.md">Workflow file</a></p>
-</div>
-</article>
-</div>
-<p class="small">Need a TinyFish key? <a href="try/">Try TinyFish</a>. By Rusty Jordan.</p>
-</div>
+
+<div id="toast" role="status"></div>
+<script>
+// TinyFish: Search is GET https://api.search.tinyfish.ai?query=... ; Fetch is POST https://api.fetch.tinyfish.ai with {"urls":[...]} ; both take the X-API-Key header.
+const $ = id => document.getElementById(id);
+const KEY_NAME = 'tinyfish_api_key';
+const AI_SITES = {
+  chatgpt: { name: 'ChatGPT', base: 'https://chatgpt.com/', q: 'https://chatgpt.com/?q=' },
+  claude:  { name: 'Claude',  base: 'https://claude.ai/new', q: 'https://claude.ai/new?q=' },
+  gemini:  { name: 'Gemini',  base: 'https://gemini.google.com/app', q: null }
+};
+const ICONS = {
+  live: '<svg viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="10.5" cy="10.5" r="6.5"/><path d="M15.5 15.5 21 21"/><path d="M8 10.5l1.8 1.8L13 9"/></svg>',
+  post: '<svg viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 5h13v14H6a2 2 0 0 1-2-2z"/><path d="M17 8h1.5A1.5 1.5 0 0 1 20 9.5V17a2 2 0 0 1-2 2"/><path d="M7.5 9h6M7.5 12.5h6M7.5 16h4"/></svg>'
+};
+const WF = {
+  'live-source-check': {
+    day: 'Day 1 · Dec 1', title: 'Live Source Check', band: 'live', icon: 'live',
+    desc: 'Paste a claim from your draft. TinyFish finds the live source and fetches it, so you can see what the source actually says today before anything goes out.',
+    runBadge: 'Runs in about 1 minute', saveBadge: 'Saves about 60 minutes',
+    inputLabel: 'Your draft or claim',
+    demoInput: 'Our marketing draft for a read-aloud app said 1 in 3 fourth graders read below the basic level.',
+    more: [],
+    steps: ['Paste the claim or the draft that contains it.', 'TinyFish Search finds the live source for that claim.', 'TinyFish Fetch pulls the full text of the source and the top results.', 'Compare the claim with what the source says today.', 'Fix the draft with the corrected values, or cut what cannot be verified.'],
+    demoSummary: { counts: 'Demo run · 1 claim checked against its live source', bullets: ['Old draft claim: 1 in 3 (about 33%) below basic', 'NAEP 2024, the current report: 40% of fourth graders scored below Basic in reading, up from 37% in 2022', 'Only 31% read at proficient or above'] },
+    demoText: 'Demo result — add your TinyFish key to run your own\n\nOld draft claim: 1 in 3 (about 33%) below basic\nNAEP 2024, the current report: 40% of fourth graders scored below Basic in reading, up from 37% in 2022\nOnly 31% read at proficient or above\n\nThe campaign was corrected before it ever ran. The wrong stat would have understated the very problem the app exists to help with.',
+    step2Title: 'Step 2 · Fix the draft with your AI',
+    step2Sub: 'Your AI marks each claim confirmed, corrected, or unverifiable, using only the live data from Step 1.',
+    chips: null,
+    role: 'You are my fact-checking editor.',
+    ask: 'Go through my draft claim by claim. For each claim, mark it confirmed, corrected (write the corrected value from the live data), or unverifiable (say so plainly). Then give me the fixed draft, ready to paste, with the corrected values in place. Use only the live data below. If a claim is not covered by the live data, mark it unverifiable instead of guessing.',
+    runner: 'projects/live-source-check/'
+  },
+  'post-researcher': {
+    day: 'Day 2 · Dec 2', title: 'Post Researcher', band: 'post', icon: 'post',
+    desc: 'Give it a topic. TinyFish searches the live web and fetches the real pages behind the results, so every fact in your posts traces back to a page that was actually read.',
+    runBadge: 'Runs in about 3 minutes', saveBadge: 'Saves about 3 hours',
+    inputLabel: 'Your topic',
+    demoInput: 'A local events venue needs a week of posts',
+    more: [
+      { id: 'sourceLinks', label: 'Source links, one per line (optional)', rows: 2, ph: 'Leave blank and TinyFish Search will find sources for the topic' },
+      { id: 'tone', label: 'Tone (optional)', rows: 1, ph: 'e.g. friendly, plain-spoken, no hype' },
+      { id: 'banned', label: 'Words to avoid (optional)', rows: 1, ph: 'e.g. synergy, leverage, game-changer' }
+    ],
+    steps: ['Enter a topic, or paste source links if you already have them.', 'TinyFish Search finds live sources for the topic.', 'TinyFish Fetch pulls the full text of each source page.', 'Draft posts using only facts from the fetched pages.', 'Sort each draft READY or HOLD. A time-sensitive fact with no fresh source is a HOLD, every time.'],
+    demoSummary: { counts: 'Demo run · 5 sources fetched · 7 posts drafted', bullets: ['5 drafts READY, every fact traced to a fetched page', '2 drafts HOLD, because the source info behind them was stale'] },
+    demoText: 'Demo result — add your TinyFish key to run your own\n\nA local events venue needed a week of posts.\nTinyFish fetched 5 real sources and drafted 7 posts:\n\n- 5 drafts READY, every fact traced to a fetched page\n- 2 drafts HOLD, because the source info behind them was stale\n\nThat hold is the feature. Automation that knows when not to post is worth more than automation that posts faster.',
+    step2Title: 'Step 2 · Turn the research into posts with your AI',
+    step2Sub: 'Your AI drafts the posts using only the fetched sources from Step 1, and sorts each one READY or HOLD.',
+    chips: { label: 'Format', options: ['X / Threads posts', 'LinkedIn posts', 'Newsletter section'], def: 'X / Threads posts' },
+    role: 'You are my social media writer.',
+    ask: 'Using only the live data below, draft 7 posts, one per day, in my voice. Every fact in a post must trace to a fetched page in the data. Sort each draft READY (every fact traced) or HOLD (a time-sensitive fact with no date, or a date older than this week), and say why for each HOLD. Do not invent facts, dates, prices, or quotes that are not in the data.',
+    runner: 'projects/post-researcher/'
+  }
+};
+let current = 'post-researcher';
+let lastResults = '';
+let lastSummary = null;
+let chipChoice = {};
+
+function toast(msg) {
+  const t = $('toast'); t.textContent = msg; t.classList.add('show');
+  clearTimeout(t._h); t._h = setTimeout(() => t.classList.remove('show'), 3200);
+}
+async function copyText(txt, msg) {
+  try { await navigator.clipboard.writeText(txt); toast(msg); return true; }
+  catch (e) {
+    const ta = document.createElement('textarea'); ta.value = txt; document.body.appendChild(ta);
+    ta.select(); let ok = false; try { ok = document.execCommand('copy'); } catch (e2) {}
+    ta.remove(); toast(ok ? msg : 'Copy failed. Use the Preview or Download instead.'); return ok;
+  }
+}
+function getKey() { try { return localStorage.getItem(KEY_NAME) || ''; } catch (e) { return ''; } }
+function showKey() {
+  const k = getKey();
+  $('keyEntry').hidden = !!k; $('keySaved').hidden = !k;
+}
+$('saveKey').onclick = () => {
+  const v = $('apiKey').value.trim();
+  if (!v) { toast('Paste your TinyFish key first.'); return; }
+  try { localStorage.setItem(KEY_NAME, v); } catch (e) {}
+  $('apiKey').value = ''; showKey(); toast('Key saved in this browser.');
+};
+$('changeKey').onclick = () => { try { localStorage.removeItem(KEY_NAME); } catch (e) {} showKey(); $('apiKey').focus(); };
+
+async function callSearch(q) {
+  const key = getKey();
+  const r = await fetch('https://api.search.tinyfish.ai?query=' + encodeURIComponent(q), { headers: { 'X-API-Key': key } });
+  const t = await r.text(); let d; try { d = JSON.parse(t); } catch (e) { d = t; }
+  if (!r.ok) throw new Error('TinySearch returned HTTP ' + r.status + ': ' + (typeof d === 'string' ? d : JSON.stringify(d)));
+  return d;
+}
+async function callFetch(u) {
+  const key = getKey();
+  const r = await fetch('https://api.fetch.tinyfish.ai', { method: 'POST', headers: { 'Content-Type': 'application/json', 'X-API-Key': key }, body: JSON.stringify({ urls: [u] }) });
+  const t = await r.text(); let d; try { d = JSON.parse(t); } catch (e) { d = t; }
+  if (!r.ok) throw new Error('TinyFetch returned HTTP ' + r.status + ': ' + (typeof d === 'string' ? d : JSON.stringify(d)));
+  return d;
+}
+function fmt(x) {
+  const a = Array.isArray(x) ? x : (x && x.results) || null;
+  if (!a) { const s = typeof x === 'string' ? x : JSON.stringify(x, null, 2); return s.length > 6000 ? s.slice(0, 6000) + '\n[Truncated]' : s; }
+  const o = a.map((r, i) => r && r.snippet !== undefined ? (i + 1) + '. ' + (r.title || '') + '\n   ' + (r.url || '') + '\n   ' + r.snippet : (r && r.text !== undefined ? 'URL: ' + (r.url || '') + (r.title ? '\nTitle: ' + r.title : '') + '\n' + String(r.text).slice(0, 3000) : JSON.stringify(r))).join('\n');
+  return (o || 'No results returned.') + (x && x.errors && x.errors.length ? '\nFetch errors: ' + x.errors.map(e => typeof e === 'string' ? e : (e.url ? e.url + ': ' + (e.error || e.message || '') : JSON.stringify(e))).join(' | ') : '');
+}
+function urlsFrom(d, n) {
+  const out = [];
+  if (d && Array.isArray(d.results)) { d.results.forEach(r => { if (r && r.url) out.push(r.url); }); return [...new Set(out)].slice(0, n); }
+  const walk = x => { if (!x) return; if (typeof x === 'string') { if (/^https?:\/\//.test(x)) out.push(x); return; } if (Array.isArray(x)) { x.forEach(walk); return; } if (typeof x === 'object') { if (x.url) out.push(x.url); if (x.link) out.push(x.link); Object.values(x).forEach(walk); } };
+  walk(d); return [...new Set(out)].slice(0, n);
+}
+function titlesFrom(d, n) {
+  const out = [];
+  if (d && Array.isArray(d.results)) d.results.forEach(r => { if (r && r.title) out.push(r.title); });
+  return out.slice(0, n);
+}
+</script>
+<script>
+function renderSummary() {
+  const s = lastSummary; if (!s) { $('summaryBox').innerHTML = ''; return; }
+  $('summaryBox').innerHTML = '<strong>' + s.counts + '</strong>' + (s.bullets.length ? '<ul>' + s.bullets.map(b => '<li>' + b.replace(/</g, '&lt;') + '</li>').join('') + '</ul>' : '');
+}
+function buildPrompt() {
+  const w = WF[current];
+  let ask = w.ask;
+  if (w.chips) {
+    const c = chipChoice[current] || w.chips.def;
+    ask = ask.replace('draft 7 posts, one per day', 'draft 7 posts, one per day, formatted as ' + c);
+  }
+  const inputVal = $('mainInput').value.trim();
+  return w.role + '\n\n' + ask + '\n\nMy input: ' + inputVal + '\n\n--- START LIVE DATA (fetched by TinyFish just now) ---\n' + lastResults + '\n--- END LIVE DATA ---\n\n' + ask;
+}
+function refreshPreview() { if (!$('promptPrev').hidden) $('promptPrev').textContent = buildPrompt(); }
+function markPreferredAI() {
+  let pref = ''; try { pref = localStorage.getItem('tinyfish_preferred_ai') || ''; } catch (e) {}
+  document.querySelectorAll('[data-ai]').forEach(b => b.classList.toggle('preferred', b.dataset.ai === pref));
+}
+function render() {
+  const w = WF[current];
+  $('band').className = 'band ' + w.band;
+  $('bandIcon').innerHTML = ICONS[w.icon];
+  $('wfTitle').textContent = w.title;
+  $('wfDesc').textContent = w.desc;
+  $('dayBadge').textContent = w.day;
+  $('runBadge').textContent = w.runBadge;
+  $('saveBadge').textContent = w.saveBadge;
+  $('inputLabel').textContent = w.inputLabel;
+  $('mainInput').value = w.demoInput;
+  $('moreInner').innerHTML = w.more.map(m => '<div><label class="flabel" for="' + m.id + '">' + m.label + '</label>' + (m.rows > 1 ? '<textarea id="' + m.id + '" rows="' + m.rows + '" placeholder="' + m.ph + '"></textarea>' : '<input type="text" id="' + m.id + '" placeholder="' + m.ph + '">') + '</div>').join('');
+  $('moreBox').hidden = !w.more.length; $('moreBox').open = false;
+  $('stepsList').innerHTML = w.steps.map(s => '<li>' + s + '</li>').join('');
+  $('runnerLink').href = w.runner;
+  $('step2Title').textContent = w.step2Title;
+  $('step2Sub').textContent = w.step2Sub;
+  const cr = $('chipRow');
+  if (w.chips) {
+    chipChoice[current] = chipChoice[current] || w.chips.def;
+    cr.hidden = false;
+    cr.innerHTML = '<span class="clabel">' + w.chips.label + '</span>' + w.chips.options.map(o => '<button class="chip' + (o === chipChoice[current] ? ' active' : '') + '" data-chip="' + o + '">' + o + '</button>').join('');
+    cr.querySelectorAll('[data-chip]').forEach(b => b.onclick = () => { chipChoice[current] = b.dataset.chip; render(); showResults(lastResults, lastSummary, true); });
+  } else { cr.hidden = true; cr.innerHTML = ''; }
+  document.querySelectorAll('.tab').forEach(t => t.classList.toggle('active', t.dataset.wf === current));
+  $('status').textContent = ''; $('status').className = 'status';
+  showResults('', null, false);
+  markPreferredAI();
+}
+function showResults(text, summary, show) {
+  lastResults = text || ''; lastSummary = summary || null;
+  $('resultsWrap').hidden = !show;
+  if (show) { $('results').textContent = lastResults; renderSummary(); $('rawBox').open = false; $('promptPrev').hidden = true; }
+}
+document.querySelectorAll('.tab').forEach(t => t.onclick = () => { current = t.dataset.wf; render(); window.scrollTo({ top: 0, behavior: 'smooth' }); });
+document.querySelectorAll('[data-open]').forEach(b => b.onclick = () => { current = b.dataset.open; render(); window.scrollTo({ top: 0, behavior: 'smooth' }); });
+
+$('runBtn').onclick = async () => {
+  const w = WF[current];
+  const status = $('status'), out = $('results');
+  const input = $('mainInput').value.trim();
+  if (!input) { status.textContent = 'Enter something first.'; status.className = 'status err'; return; }
+  if (!getKey()) { showResults(w.demoText, w.demoSummary, true); status.textContent = 'Demo result — add your TinyFish key to run your own.'; status.className = 'status'; return; }
+  const btn = $('runBtn'); btn.disabled = true; btn.textContent = 'Running…';
+  status.textContent = 'TinyFish is searching and fetching…'; status.className = 'status';
+  try {
+    let text, summary;
+    if (current === 'live-source-check') {
+      const parts = [];
+      parts.push('--- TinySearch: ' + input.slice(0, 300));
+      let d, urls = [], titles = [];
+      try { d = await callSearch(input.slice(0, 300)); parts.push(fmt(d)); urls = urlsFrom(d, 3); titles = titlesFrom(d, 3); }
+      catch (e) { parts.push('TinySearch failed: ' + e.message); }
+      let fetched = 0;
+      for (const u of urls) { parts.push('--- TinyFetch: ' + u); try { parts.push(fmt(await callFetch(u))); fetched++; } catch (e) { parts.push('TinyFetch failed: ' + e.message); } }
+      parts.push('\nMark each claim: confirmed, corrected (write down the live value), or unverifiable. Fix the draft with the corrected values.');
+      text = parts.join('\n\n');
+      summary = { counts: 'Found ' + urls.length + ' source(s) · fetched ' + fetched + ' page(s)', bullets: titles.length ? titles : ['No search results came back. Try a shorter, more specific claim.'] };
+    } else {
+      const tone = $('tone') ? $('tone').value.trim() : '', banned = $('banned') ? $('banned').value.trim() : '';
+      const parts = ['Topic: ' + input, 'Tone: ' + (tone || '(not given)'), 'Banned words: ' + (banned || '(none)'), ''];
+      let links = $('sourceLinks') ? $('sourceLinks').value.split('\n').map(s => s.trim()).filter(Boolean).slice(0, 5) : [];
+      let titles = [];
+      if (!links.length) {
+        parts.push('--- TinySearch: ' + input);
+        try { const d = await callSearch(input); parts.push(fmt(d)); links = urlsFrom(d, 5); titles = titlesFrom(d, 3); }
+        catch (e) { parts.push('TinySearch failed: ' + e.message); }
+      }
+      parts.push('', 'Fetched sources — use only facts from these pages:');
+      let fetched = 0;
+      for (const u of links) { parts.push('--- TinyFetch: ' + u); try { parts.push(fmt(await callFetch(u))); fetched++; } catch (e) { parts.push('TinyFetch failed: ' + e.message); } }
+      parts.push('\nNext: draft 7 posts, one per day, in your voice, using only facts above. Sort them READY (every fact traced to a fetched page) or HOLD (a time-sensitive fact with no date, or a date older than this week). Approve the exact text yourself before anything is scheduled or posted.');
+      text = parts.join('\n\n');
+      summary = { counts: 'Fetched ' + fetched + ' of ' + links.length + ' source(s)', bullets: titles.length ? titles : (links.length ? links.slice(0, 3) : ['No sources found. Add source links under More options and run again.']) };
+    }
+    showResults(text, summary, true);
+    status.textContent = 'Done. Step 2 below turns this into the finished piece.'; status.className = 'status';
+  } catch (e) {
+    showResults('Error: ' + e.message, { counts: 'The run failed', bullets: [] }, true);
+    status.textContent = 'The run failed. See the error in the results.'; status.className = 'status err';
+  }
+  btn.disabled = false; btn.textContent = 'Run it';
+};
+
+/* Step 2 handoff */
+document.querySelectorAll('[data-ai]').forEach(b => b.onclick = () => {
+  const site = AI_SITES[b.dataset.ai];
+  const prompt = buildPrompt();
+  try { localStorage.setItem('tinyfish_preferred_ai', b.dataset.ai); } catch (e) {}
+  markPreferredAI();
+  const usePrefill = site.q && prompt.length <= 4000;
+  window.open(usePrefill ? site.q + encodeURIComponent(prompt) : site.base, '_blank');
+  copyText(prompt, usePrefill ? ('Opened ' + site.name + ' with your prompt. If it did not prefill, just paste.') : ('Prompt copied. Paste it into ' + site.name + '.'));
+});
+$('copyPrompt').onclick = () => copyText(buildPrompt(), 'Prompt copied. Paste it into your AI.');
+$('copyRaw').onclick = () => copyText(lastResults, 'Raw data copied.');
+$('togglePreview').onclick = () => { const p = $('promptPrev'); p.hidden = !p.hidden; if (!p.hidden) p.textContent = buildPrompt(); };
+$('downloadAi').onclick = () => {
+  const w = WF[current];
+  const md = '# For my AI — finish this ' + w.title + ' run\n\n' + w.role + ' ' + w.ask + '\n\nMy input: ' + $('mainInput').value.trim() + '\n\n--- START LIVE DATA (fetched by TinyFish) ---\n' + lastResults + '\n--- END LIVE DATA ---\n\n' + w.ask + '\n';
+  const b = new Blob([md], { type: 'text/markdown' }); const a = document.createElement('a');
+  a.href = URL.createObjectURL(b); a.download = current + '-for-ai.md'; a.click(); URL.revokeObjectURL(a.href);
+};
+
+/* Agent handoff */
+function agentText() {
+  const w = WF[current];
+  return '# TinyFish Workflow — ' + w.title + '\n\nYou are my AI agent. Run this workflow for me end to end.\n\nFirst: if TinyFish is not set up yet, set it up first (free key: https://rustydrops.github.io/tinyfish-workflows/try/). Then explain what this workflow does, ask me whether I want to change anything or continue as written, and ask the questions you need for my case. Run only after I answer.\n\nWhat it does: ' + w.desc + '\n\n' + w.runBadge + '. ' + w.saveBadge + '.\n\nSteps:\n' + w.steps.map((s, i) => (i + 1) + '. ' + s).join('\n') + '\n\nFull workflow file (canonical): https://github.com/RustyDrops/tinyfish-workflows/blob/main/projects/' + current + '/workflow.md\n\nHard stop: show me the finished result and wait for my approval before anything is posted, published, or sent anywhere.\n';
+}
+$('copyWorkflow').onclick = () => copyText(agentText(), 'Workflow copied. Paste it to your AI agent.');
+$('downloadWorkflow').onclick = () => {
+  const b = new Blob([agentText()], { type: 'text/markdown' }); const a = document.createElement('a');
+  a.href = URL.createObjectURL(b); a.download = current + '-workflow.md'; a.click(); URL.revokeObjectURL(a.href);
+};
+
+showKey();
+render();
+</script>
 </body>
 </html>

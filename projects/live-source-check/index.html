@@ -64,6 +64,39 @@ a{color:#0064D1}
 <h2>Results</h2>
 <pre id="results">Results will appear here.</pre>
 <div class="row"><button class="btn2" id="copyBtn" type="button">Copy results</button><button class="btn2" id="downloadBtn" type="button">Download results</button></div>
+<style>
+.s2{margin-top:14px;background:#FDF6E0;border-radius:14px;padding:13px 14px}
+.s2 h3{margin:0 0 3px;font-size:15px}
+.s2 .sub{font-size:12.5px;color:#5B7186;margin:0 0 10px}
+.s2 .airow{display:flex;gap:7px;flex-wrap:wrap;align-items:center}
+.s2 .aibtn{padding:9px 16px;border-radius:999px;border:none;background:#16283F;color:#fff;font-size:13.5px;font-weight:700;cursor:pointer}
+.s2 .aibtn.pref{background:#7B61FF}
+.s2 .dlbtn{padding:9px 16px;border-radius:999px;border:none;background:#EAF2FC;color:#0064D1;font-size:13.5px;font-weight:700;cursor:pointer}
+.s2 .qrow{margin-top:9px;font-size:13px;color:#5B7186}
+.s2 .qrow button{background:none;border:none;color:#0064D1;font-weight:600;cursor:pointer;text-decoration:underline;text-underline-offset:3px;padding:2px 4px;font-size:13px}
+.s2 .chips{display:flex;gap:6px;flex-wrap:wrap;margin:0 0 10px;align-items:center}
+.s2 .chips .cl{font-size:12.5px;font-weight:700;color:#5B7186}
+.s2 .chip{padding:6px 13px;border-radius:999px;border:none;background:#fff;box-shadow:0 1px 5px rgba(22,40,63,.12);font-size:12.5px;font-weight:600;color:#33506E;cursor:pointer}
+.s2 .chip.on{background:#0082FB;color:#fff}
+.s2 pre.pv{background:#fff;border-radius:12px;padding:10px 12px;font-size:12px;white-space:pre-wrap;word-break:break-word;max-height:240px;overflow:auto;margin:8px 0 0}
+.s2 .toastline{font-size:12.5px;color:#33506E;margin-top:8px;min-height:1em}
+</style>
+<div class="s2" id="step2Box">
+<h3>Step 2 · Fix the draft with your AI</h3>
+<p class="sub">Your AI marks each claim confirmed, corrected, or unverifiable, using only the live data from Step 1.</p>
+<div class="chips" id="s2Chips" hidden></div>
+<div class="airow">
+<button class="aibtn" type="button" data-s2ai="chatgpt">Open in ChatGPT</button>
+<button class="aibtn" type="button" data-s2ai="claude">Open in Claude</button>
+<button class="aibtn" type="button" data-s2ai="gemini">Open in Gemini</button>
+<button class="dlbtn" type="button" id="s2Download">Download for AI (.md)</button>
+</div>
+<div class="qrow"><button type="button" id="s2CopyPrompt">Copy prompt</button> · <button type="button" id="s2CopyRaw">Copy raw data</button> · <button type="button" id="s2Preview">Preview prompt</button></div>
+<pre class="pv" id="s2Prev" hidden></pre>
+<div class="toastline" id="s2Msg"></div>
+<p class="sub" style="margin:8px 0 0">This sends the results to your AI.</p>
+</div>
+
 </div>
 </section>
 </main><aside class="card side">
@@ -106,6 +139,22 @@ document.getElementById('resultsWrap').scrollIntoView({behavior:'smooth'});
 };
 document.getElementById('copyBtn').onclick=async()=>{try{await navigator.clipboard.writeText(document.getElementById('results').textContent);document.getElementById('status').textContent='Results copied.';}catch(e){document.getElementById('status').textContent='Copy failed: '+e.message;}};
 document.getElementById('downloadBtn').onclick=()=>{const b=new Blob([document.getElementById('results').textContent],{type:'text/plain'});const a=document.createElement('a');a.href=URL.createObjectURL(b);a.download='live-source-check-results.txt';a.click();URL.revokeObjectURL(a.href);};
+
+/* Step 2 AI handoff */
+const S2={role:"You are my fact-checking editor.",ask:"Go through my draft claim by claim. For each claim, mark it confirmed, corrected (write the corrected value from the live data), or unverifiable (say so plainly). Then give me the fixed draft, ready to paste, with the corrected values in place. Use only the live data below. If a claim is not covered by the live data, mark it unverifiable instead of guessing.",chips:null,chip:null};
+const S2SITES={chatgpt:{name:'ChatGPT',base:'https://chatgpt.com/',q:'https://chatgpt.com/?q='},claude:{name:'Claude',base:'https://claude.ai/new',q:'https://claude.ai/new?q='},gemini:{name:'Gemini',base:'https://gemini.google.com/app',q:null}};
+function s2Msg(m){document.getElementById('s2Msg').textContent=m;}
+async function s2Copy(t,m){try{await navigator.clipboard.writeText(t);s2Msg(m);}catch(e){const ta=document.createElement('textarea');ta.value=t;document.body.appendChild(ta);ta.select();try{document.execCommand('copy');s2Msg(m);}catch(e2){s2Msg('Copy failed. Use Preview prompt or Download for AI.');}ta.remove();}}
+function s2Ask(){let a=S2.ask;if(S2.chips){a=a.replace('draft 7 posts, one per day','draft 7 posts, one per day, formatted as '+(S2.chip||S2.chips[0]));}return a;}
+function s2Prompt(){const inp=document.getElementById('draft').value.trim();const data=document.getElementById('results').textContent;return S2.role+'\n\n'+s2Ask()+'\n\nMy input: '+inp+'\n\n--- START LIVE DATA (fetched by TinyFish just now) ---\n'+data+'\n--- END LIVE DATA ---\n\n'+s2Ask();}
+function s2MarkPref(){let p='';try{p=localStorage.getItem('tinyfish_preferred_ai')||'';}catch(e){}document.querySelectorAll('[data-s2ai]').forEach(b=>b.classList.toggle('pref',b.dataset.s2ai===p));}
+if(S2.chips){const box=document.getElementById('s2Chips');box.hidden=false;S2.chip=S2.chips[0];box.innerHTML='<span class="cl">Format</span>'+S2.chips.map(o=>'<button type="button" class="chip'+(o===S2.chip?' on':'')+'" data-s2chip="'+o+'">'+o+'</button>').join('');box.querySelectorAll('[data-s2chip]').forEach(b=>b.onclick=()=>{S2.chip=b.dataset.s2chip;box.querySelectorAll('[data-s2chip]').forEach(x=>x.classList.toggle('on',x===b));const pv=document.getElementById('s2Prev');if(!pv.hidden)pv.textContent=s2Prompt();});}
+document.querySelectorAll('[data-s2ai]').forEach(b=>b.onclick=()=>{const site=S2SITES[b.dataset.s2ai];const prompt=s2Prompt();try{localStorage.setItem('tinyfish_preferred_ai',b.dataset.s2ai);}catch(e){}s2MarkPref();const use=site.q&&prompt.length<=4000;window.open(use?site.q+encodeURIComponent(prompt):site.base,'_blank');s2Copy(prompt,use?('Opened '+site.name+' with your prompt. If it did not prefill, just paste.'):('Prompt copied. Paste it into '+site.name+'.'));});
+document.getElementById('s2CopyPrompt').onclick=()=>s2Copy(s2Prompt(),'Prompt copied. Paste it into your AI.');
+document.getElementById('s2CopyRaw').onclick=()=>s2Copy(document.getElementById('results').textContent,'Raw data copied.');
+document.getElementById('s2Preview').onclick=()=>{const pv=document.getElementById('s2Prev');pv.hidden=!pv.hidden;if(!pv.hidden)pv.textContent=s2Prompt();};
+document.getElementById('s2Download').onclick=()=>{const md='# For my AI — finish this run\n\n'+S2.role+' '+s2Ask()+'\n\nMy input: '+(document.getElementById('draft').value.trim())+'\n\n--- START LIVE DATA (fetched by TinyFish) ---\n'+document.getElementById('results').textContent+'\n--- END LIVE DATA ---\n\n'+s2Ask()+'\n';const b=new Blob([md],{type:'text/markdown'});const a=document.createElement('a');a.href=URL.createObjectURL(b);a.download='live-source-check-for-ai.md';a.click();URL.revokeObjectURL(a.href);};
+s2MarkPref();
 </script>
 </body>
 </html>
