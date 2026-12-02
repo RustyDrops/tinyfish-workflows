@@ -1,0 +1,70 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>TinyFish Workflows</title>
+<style>
+*{box-sizing:border-box}
+body{margin:0;background:#F2F7FC;color:#16233a;font-family:system-ui,-apple-system,"Segoe UI",Roboto,Helvetica,Arial,sans-serif;line-height:1.55}
+.wrap{max-width:980px;margin:0 auto;padding:32px 18px 56px}
+header{text-align:center}
+h1{font-size:2.2rem;margin:8px 0;color:#0064D1}
+h2{margin:0 0 8px;font-size:1.25rem}
+p{margin:8px 0}
+.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(260px,1fr));gap:20px;margin-top:24px}
+.card{background:#fff;border:0;border-radius:20px;box-shadow:0 12px 32px rgba(0,100,209,.10),0 2px 8px rgba(22,51,90,.06);padding:24px;display:flex;flex-direction:column;gap:8px}
+.badge{display:inline-block;border-radius:999px;padding:5px 12px;font-size:.82rem;font-weight:600;margin:2px 4px 2px 0}
+.blue{background:#E3F0FF;color:#0064D1}.violet{background:#ECE8FF;color:#5B3EE6}.aqua{background:#E2F4F8;color:#0F7A92}.coral{background:#FFE7E2;color:#C93A26}.amber{background:#FFF1D6;color:#8A5A00}
+.btn{display:inline-block;background:#0082FB;color:#fff;text-decoration:none;border:0;border-radius:999px;padding:12px 20px;font-weight:650;cursor:pointer;text-align:center}
+.btn:hover{background:#0064D1}
+.btn2{display:inline-block;background:#fff;color:#0064D1;text-decoration:none;border:1px solid #BFD9F5;border-radius:999px;padding:11px 18px;font-weight:650;text-align:center}
+.row{display:flex;flex-wrap:wrap;gap:10px;margin-top:auto;padding-top:10px}
+footer{margin-top:28px}
+.small{font-size:.92rem;color:#4a5d75}
+a{color:#0064D1}
+@media(max-width:520px){h1{font-size:1.7rem}.wrap{padding:22px 14px 40px}}
+</style>
+</head>
+<body>
+<div class="wrap">
+<header>
+<span class="badge blue">Business Automation with AI Advent</span> <span class="badge violet">Tool: TinyFish</span>
+<h1>TinyFish Workflows</h1>
+<p>Four small, live-tested workflows for a real business. Pick one, run it in your browser with your TinyFish API key, or give its workflow file to your AI agent.</p>
+<p class="small">Your API key, when you use a runner, is saved only in localStorage on your own device. It is never sent anywhere except TinyFish.</p>
+</header>
+<div class="grid">
+<article class="card">
+<span><span class="badge blue">Day 1</span> <span class="badge amber">About 10 minutes</span></span>
+<h2>Live Source Check</h2>
+<p>Fact-check a claim against live sources before you post it.</p>
+<div class="row"><a class="btn" href="projects/live-source-check/">Open runner</a><a class="btn2" href="projects/live-source-check/workflow.md">Workflow</a></div>
+</article>
+<article class="card">
+<span><span class="badge violet">Day 2</span> <span class="badge amber">About 30 minutes to review</span></span>
+<h2>Post Researcher</h2>
+<p>Build a 7-day content bank from real sources, with stale info held back instead of posted.</p>
+<div class="row"><a class="btn" href="projects/post-researcher/">Open runner</a><a class="btn2" href="projects/post-researcher/workflow.md">Workflow</a></div>
+</article>
+<article class="card">
+<span><span class="badge aqua">Day 3</span> <span class="badge amber">About 15 minutes</span></span>
+<h2>Stale Sign Check</h2>
+<p>Your business information is out of sync across the web. This safety check scans everywhere your business is listed, compares each listing against your source of truth, and flags anything that does not match.</p>
+<div class="row"><a class="btn" href="projects/stale-sign-check/">Open runner</a><a class="btn2" href="projects/stale-sign-check/workflow.md">Workflow</a></div>
+</article>
+<article class="card">
+<span><span class="badge coral">Day 4</span> <span class="badge amber">About an hour a week</span></span>
+<h2>Weekly Web Sweep</h2>
+<p>Days 1 to 3 on one weekly loop, so your web presence mostly watches itself.</p>
+<div class="row"><a class="btn" href="projects/weekly-web-sweep/">Open runner</a><a class="btn2" href="projects/weekly-web-sweep/workflow.md">Workflow</a></div>
+</article>
+</div>
+<footer class="card">
+<h2>Get a TinyFish key</h2>
+<p>Need a key? <a href="https://agent.tinyfish.ai/sign-up?ref=v1.dXNlcl8zTGllbklLVk8yM2VEUklXUmhiSk9NRUpiMWg.OgsHiKSV3AOVGyDygAlpGInf0CMZRYWo3eF-JbK4DWc">Sign up for TinyFish with Rusty&apos;s referral link</a>.</p>
+<p class="small">Workflows: <a href="projects/live-source-check/workflow.md">Live Source Check</a> · <a href="projects/post-researcher/workflow.md">Post Researcher</a> · <a href="projects/stale-sign-check/workflow.md">Stale Sign Check</a> · <a href="projects/weekly-web-sweep/workflow.md">Weekly Web Sweep</a>. By Rusty Jordan.</p>
+</footer>
+</div>
+</body>
+</html>
