@@ -47,7 +47,7 @@ Drafts stop at an approval checkpoint. Nothing is published.
    workflow's logic and output shape; they are not a live
    TinyFetch run, and the package says so wherever they appear.
    A real live run WAS completed 2026-11-25 (after the login):
-   a 7-day bank for McSwain Theatre, Ada, OK, from 5 real sources,
+   a 7-day bank for a local theatre, from 5 real sources,
    5 READY and 2 HOLD drafts, self-lint P-1 to P-12 all PASS,
    recorded in the goal workspace (hidden_files/live-tests/
    postres/). The fixtures remain the reviewer-facing examples
