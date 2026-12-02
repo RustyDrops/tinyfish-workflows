@@ -4,6 +4,8 @@ Four small, live-tested workflows for a real business, from Business Automation 
 
 Live site: https://rustydrops.github.io/tinyfish-workflows/
 
+Try TinyFish: https://rustydrops.github.io/tinyfish-workflows/try/
+
 | Workflow | Live runner | Workflow file |
 |---|---|---|
 | Live Source Check — Fact-check a claim against live sources before you post it. About 10 minutes. | [Open runner](https://rustydrops.github.io/tinyfish-workflows/projects/live-source-check/) | [projects/live-source-check/workflow.md](projects/live-source-check/workflow.md) |
@@ -13,7 +15,7 @@ Live site: https://rustydrops.github.io/tinyfish-workflows/
 
 ## Get a TinyFish key
 
-A TinyFish account is needed to run the workflows: https://agent.tinyfish.ai/sign-up?ref=v1.dXNlcl8zTGllbklLVk8yM2VEUklXUmhiSk9NRUpiMWg.OgsHiKSV3AOVGyDygAlpGInf0CMZRYWo3eF-JbK4DWc
+A TinyFish account is needed to run the workflows: https://rustydrops.github.io/tinyfish-workflows/try/
 
 Your API key, when you use a runner, is saved only in localStorage on your own device. It is never sent anywhere except TinyFish.
 
