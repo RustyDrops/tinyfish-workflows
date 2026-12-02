@@ -18,7 +18,7 @@ routines. Day 4 combines them into one weekly loop.
 
 ## What you need
 
-- A TinyFish account (free to start): https://agent.tinyfish.ai/sign-up?ref=v1.dXNlcl8zTGllbklLVk8yM2VEUklXUmhiSk9NRUpiMWg.OgsHiKSV3AOVGyDygAlpGInf0CMZRYWo3eF-JbK4DWc
+- A TinyFish account (free to start): https://rustydrops.github.io/tinyfish-workflows/try/
 - About 30 to 60 minutes per routine the first time through
 
 ## Full packages
