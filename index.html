@@ -38,6 +38,7 @@
   .band { padding: 20px 24px 16px; color: #fff; }
   .band.live { background: linear-gradient(120deg, #7B61FF, #6547E8); }
   .band.post { background: linear-gradient(120deg, #0082FB, #0064D1); }
+  .band.stale { background: linear-gradient(120deg, #1599B8, #0F7E99); }
   .band h1 { margin: 0 0 4px; font-size: 24px; letter-spacing: -.01em; }
   .band p { margin: 0; font-size: 14px; opacity: .92; max-width: 560px; }
   .bandrow { display: flex; align-items: flex-start; gap: 14px; }
@@ -112,7 +113,7 @@
 <header class="topbar">
   <div class="topbar-in">
     <a class="brand" href="./"><span class="dot"></span>TinyFish Workflows</a>
-    <span class="pill">Advent · Day 2 of 24</span>
+    <span class="pill">Advent · Day 3 of 24</span>
     <div class="keybox" id="keyBox">
       <span id="keyEntry">
         <input type="password" id="apiKey" placeholder="Paste your TinyFish key" autocomplete="off">
@@ -146,7 +147,8 @@
 
     <div class="tabs" role="tablist">
       <button class="tab" data-wf="live-source-check">Day 1 · Live Source Check</button>
-      <button class="tab active" data-wf="post-researcher">Day 2 · Post Researcher</button>
+      <button class="tab" data-wf="post-researcher">Day 2 · Post Researcher</button>
+      <button class="tab active" data-wf="stale-sign-check">Day 3 · Stale Sign Check</button>
     </div>
 
     <div class="cols">
@@ -220,7 +222,7 @@
       <p>Check a claim in your draft against the live source before it goes out. Runs in about 1 minute, saves about 60 minutes.</p>
       <button class="btn ghost small" data-open="live-source-check">Open in workbench</button>
     </div>
-    <div class="card locked">
+    <div class="card">
       <div class="iconrow">
         <span class="doticon" style="background:#1599B8">
           <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 2"/></svg>
@@ -228,11 +230,8 @@
         <span class="pill">Day 3</span>
       </div>
       <h3>Stale Sign Check</h3>
-      <p>Unlocks tomorrow. Finds the listings and directories that still show your old hours, phone, or address, and ranks what to fix first.</p>
-      <span class="pill amber">
-        <svg width="11" height="11" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round"><rect x="5" y="11" width="14" height="9" rx="2"/><path d="M8 11V8a4 4 0 0 1 8 0v3"/></svg>
-        Locked · opens Dec 3
-      </span>
+      <p>Finds the listings and directories that still show your old hours, phone, or address, and ranks what to fix first. Runs in about 2 minutes, saves about 2 hours.</p>
+      <button class="btn ghost small" data-open="stale-sign-check">Open in workbench</button>
     </div>
     <div class="card">
       <div class="iconrow">
@@ -265,7 +264,8 @@ const AI_SITES = {
 };
 const ICONS = {
   live: '<svg viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="10.5" cy="10.5" r="6.5"/><path d="M15.5 15.5 21 21"/><path d="M8 10.5l1.8 1.8L13 9"/></svg>',
-  post: '<svg viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 5h13v14H6a2 2 0 0 1-2-2z"/><path d="M17 8h1.5A1.5 1.5 0 0 1 20 9.5V17a2 2 0 0 1-2 2"/><path d="M7.5 9h6M7.5 12.5h6M7.5 16h4"/></svg>'
+  post: '<svg viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 5h13v14H6a2 2 0 0 1-2-2z"/><path d="M17 8h1.5A1.5 1.5 0 0 1 20 9.5V17a2 2 0 0 1-2 2"/><path d="M7.5 9h6M7.5 12.5h6M7.5 16h4"/></svg>',
+  stale: '<svg viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 2"/></svg>'
 };
 const WF = {
   'live-source-check': {
@@ -305,9 +305,29 @@ const WF = {
     role: 'You are my social media writer.',
     ask: 'Using only the live data below, draft 7 posts, one per day, in my voice. Every fact in a post must trace to a fetched page in the data. Sort each draft READY (every fact traced) or HOLD (a time-sensitive fact with no date, or a date older than this week), and say why for each HOLD. Do not invent facts, dates, prices, or quotes that are not in the data.',
     runner: 'projects/post-researcher/'
+  },
+  'stale-sign-check': {
+    day: 'Day 3 · Dec 3', title: 'Stale Sign Check', band: 'stale', icon: 'stale',
+    desc: 'Enter your business name. TinyFish searches the directories that list you and fetches their pages, so every listing can be compared against your correct hours, address, and phone.',
+    runBadge: 'Runs in about 2 minutes', saveBadge: 'Saves about 2 hours',
+    inputLabel: 'Your business name',
+    demoInput: 'Ada Hardware',
+    more: [
+      { id: 'town', label: 'Town', rows: 1, ph: 'e.g. Ada, Oklahoma' },
+      { id: 'truth', label: 'Source of truth — correct hours, address, phone, open / closed status (optional)', rows: 2, ph: 'e.g. Mon–Fri 8:00 AM–5:00 PM; Sat 8:00 AM–1:00 PM; Sun closed. 123 Main St. (580) 555-0100. Open.' }
+    ],
+    steps: ['Enter the business name and town, plus the correct hours, address, and phone if you have them.', 'TinyFish Search finds the directories and listings that carry the business.', 'TinyFish Fetch pulls the full text of each listing page.', 'Compare every listing against the source of truth.', 'Rank the flags: wrong hours first, then wrong phone, then wrong address. The check only reports, it never edits a listing.'],
+    demoSummary: { counts: 'Demo run · 1 real mismatch found in the fetched listings', bullets: ['Saturday closing time reads 3:00 PM on one directory and 1:00 PM on another', 'Ranked as a Rank 1 flag, wrong hours hurt customers first', 'Both fetched pages kept as the evidence'] },
+    demoText: 'Demo result — add your TinyFish key to run your own\\n\\nIn Ada, Oklahoma, one hardware store\'s Saturday closing time reads 3:00 PM on one directory and 1:00 PM on another. Under the old scoring that mismatch counted for nothing, because neither listing credited an upstream feed. Under this version it is a Rank 1 flag with both fetched pages in the evidence table, which is where it belongs.',
+    step2Title: 'Step 2 · Build the fix list with your AI',
+    step2Sub: 'Your AI builds a ranked fix list from the evidence table: what each listing says now, what it should say, and the exact corrected text to paste.',
+    chips: null,
+    role: 'You are my listings manager.',
+    ask: 'From the evidence table in the live data below, build a ranked fix list. Rank 1: wrong hours or open/closed status. Rank 2: wrong phone. Rank 3: wrong address. For each flag give the listing, what it says now, what it should say (from the source of truth in the data), and the exact corrected text to paste. Put formatting-only issues in a separate no-action list. No evidence row, no finding: if a claim is not in the data, leave it out.',
+    runner: 'projects/stale-sign-check/'
   }
 };
-let current = 'post-researcher';
+let current = 'stale-sign-check';
 let lastResults = '';
 let lastSummary = null;
 let chipChoice = {};
@@ -447,6 +467,22 @@ $('runBtn').onclick = async () => {
       parts.push('\nMark each claim: confirmed, corrected (write down the live value), or unverifiable. Fix the draft with the corrected values.');
       text = parts.join('\n\n');
       summary = { counts: 'Found ' + urls.length + ' source(s) · fetched ' + fetched + ' page(s)', bullets: titles.length ? titles : ['No search results came back. Try a shorter, more specific claim.'] };
+    } else if (current === 'stale-sign-check') {
+      const town = $('town') ? $('town').value.trim() : '', truth = $('truth') ? $('truth').value.trim() : '';
+      const parts = ['Business: ' + input + (town ? ' — ' + town : ''), 'Source of truth: ' + (truth || '(not given — listings that disagree with each other are conflicts for the owner to settle)'), ''];
+      let urls = [], titles = [];
+      for (const q of [input + ' ' + town, input + ' hours']) {
+        parts.push('--- TinySearch: ' + q);
+        try { const d = await callSearch(q); parts.push(fmt(d)); urls = urls.concat(urlsFrom(d, 5)); if (!titles.length) titles = titlesFrom(d, 3); }
+        catch (e) { parts.push('TinySearch failed: ' + e.message); }
+      }
+      urls = [...new Set(urls)].slice(0, 8);
+      parts.push('', 'Evidence table — compare each fetched listing with the source of truth above.');
+      let fetched = 0;
+      for (const u of urls) { parts.push('--- TinyFetch: ' + u); try { parts.push(fmt(await callFetch(u))); fetched++; } catch (e) { parts.push('TinyFetch failed: ' + e.message); } }
+      parts.push('\\nRanked flags: Rank 1 wrong hours / open-closed, Rank 2 wrong phone, Rank 3 wrong address. Formatting-only issues go in a separate no-action list. No evidence row, no finding.');
+      text = parts.join('\\n\\n');
+      summary = { counts: 'Checked ' + fetched + ' listing page(s)', bullets: titles.length ? titles : ['No listings found. Check the business name and town and run again.'] };
     } else {
       const tone = $('tone') ? $('tone').value.trim() : '', banned = $('banned') ? $('banned').value.trim() : '';
       const parts = ['Topic: ' + input, 'Tone: ' + (tone || '(not given)'), 'Banned words: ' + (banned || '(none)'), ''];
