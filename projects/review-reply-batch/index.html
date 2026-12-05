@@ -1,0 +1,172 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Review Reply Batch — TinyFish Workflows</title>
+<style>
+*{box-sizing:border-box}
+[hidden]{display:none!important}
+body{margin:0;background:#F2F7FC;color:#16233a;font-family:system-ui,-apple-system,"Segoe UI",Roboto,Helvetica,Arial,sans-serif;line-height:1.5}
+.wrap{max-width:1080px;margin:0 auto;padding:16px 14px 40px}
+h1{font-size:1.35rem;margin:6px 0 2px;color:#0064D1}
+h2{font-size:1.1rem;margin:0 0 6px}
+p{margin:6px 0}
+.top{font-size:.9rem}
+.tag{margin:0 0 8px;color:#4a5d75}
+.card{background:#fff;border:0;border-radius:20px;box-shadow:0 12px 32px rgba(0,100,209,.10),0 2px 8px rgba(22,51,90,.06);padding:18px;margin:10px 0}
+.btn{display:inline-block;background:#0082FB;color:#fff;text-decoration:none;border:0;border-radius:999px;padding:11px 22px;font-weight:650;cursor:pointer}
+.btn:hover{background:#0064D1}
+.btn2{display:inline-block;background:#fff;color:#0064D1;text-decoration:none;border:1px solid #BFD9F5;border-radius:999px;padding:9px 16px;font-weight:650;cursor:pointer}
+.pill{display:inline-block;background:#E3F0FF;color:#0064D1;border-radius:999px;padding:4px 12px;font-weight:650;font-size:.85rem}
+.badges{margin:0 0 4px}
+.pill-blue{background:#0082FB;color:#fff}
+.pill-amber{background:#EFA00C;color:#fff}
+label{display:block;font-weight:650;margin:10px 0 4px}
+input,textarea,select{width:100%;border:1px solid #D7E3F2;border-radius:14px;padding:10px 12px;font:inherit;background:#fff}
+textarea{min-height:72px}
+.row2{display:grid;grid-template-columns:1fr 1fr;gap:10px}
+.keyrow{display:flex;gap:8px;align-items:center;flex-wrap:wrap}
+.keyrow input{flex:1;min-width:170px}
+pre{white-space:pre-wrap;word-break:break-word;background:#F2F7FC;border-radius:14px;padding:12px;margin:10px 0}
+.row{display:flex;flex-wrap:wrap;gap:10px;margin-top:10px}
+.small{font-size:.9rem;color:#4a5d75}
+.err{color:#C93A26;font-weight:650}
+details{margin-top:12px}
+summary{cursor:pointer;font-weight:650;color:#0064D1}
+a{color:#0064D1}
+.layout{display:grid;grid-template-columns:2fr 1fr;gap:16px;align-items:start}
+.side ol{margin:6px 0;padding-left:20px}
+.side p{margin:8px 0}
+@media(max-width:760px){.layout{grid-template-columns:1fr}}
+</style>
+</head>
+<body>
+<div class="wrap">
+<p class="top"><a href="../../">&larr; All workflows</a></p>
+<h1>Review Reply Batch</h1>
+<p class="tag">Every Google review answered, in one sitting, in your voice.</p>
+<div class="layout"><main>
+<section class="card">
+<p class="badges"><span class="pill pill-blue">Runs in about 2 minutes</span> <span class="pill pill-amber">Saves about 1 hour</span></p>
+<div id="keyEntry" class="keyrow"><input id="apiKey" type="password" autocomplete="off" placeholder="TinyFish API key"><button class="btn2" id="saveKey" type="button">Save key</button><a href="https://rustydrops.github.io/tinyfish-workflows/try/">Get a key</a></div>
+<div id="keySaved" hidden><span class="pill">Key saved</span> <button class="btn2" id="changeKey" type="button">Change</button></div>
+<p class="small" id="keyNote">Your key is saved only in localStorage on this device, and sent only to TinyFish when you press Run.</p>
+<p class="small">Demo example is prefilled with an invented example business. Replace it with yours, or press Run to see how it works.</p>
+<div class="row2">
+<div><label for="business">Business name</label><input id="business" type="text" placeholder="e.g. Sunrise Bakery" value="Sunrise Bakery"></div>
+<div><label for="town">Town</label><input id="town" type="text" placeholder="e.g. Example Town" value="Example Town"></div>
+</div>
+<details><summary>More options (optional)</summary>
+<label for="reviewLink">Google listing or review page link</label>
+<input id="reviewLink" type="text" placeholder="https://example.com/your-listing">
+<label for="voice">Your voice (tone notes, or a reply you wrote before)</label>
+<textarea id="voice" placeholder="Warm and plain. Short sentences. Sign off with my first name. Never say valued customer."></textarea>
+<label for="urgent">What counts as urgent (default: 1 to 2 stars, or any mention of safety, billing, or staff)</label>
+<input id="urgent" type="text" placeholder="e.g. also flag anything about accessibility">
+</details>
+<div class="row"><button class="btn" id="runBtn" type="button">Run Review Reply Batch</button></div>
+<p class="small" id="status"></p>
+<div id="resultsWrap">
+<h2>Results</h2>
+<pre id="results">Results will appear here.</pre>
+<div class="row"><button class="btn2" id="copyBtn" type="button">Copy results</button><button class="btn2" id="downloadBtn" type="button">Download results</button></div>
+<style>
+.s2{margin-top:14px;background:#FDF6E0;border-radius:14px;padding:13px 14px}
+.s2 h3{margin:0 0 3px;font-size:15px}
+.s2 .sub{font-size:12.5px;color:#5B7186;margin:0 0 10px}
+.s2 .airow{display:flex;gap:7px;flex-wrap:wrap;align-items:center}
+.s2 .aibtn{padding:9px 16px;border-radius:999px;border:none;background:#16283F;color:#fff;font-size:13.5px;font-weight:700;cursor:pointer}
+.s2 .aibtn.pref{background:#7B61FF}
+.s2 .dlbtn{padding:9px 16px;border-radius:999px;border:none;background:#EAF2FC;color:#0064D1;font-size:13.5px;font-weight:700;cursor:pointer}
+.s2 .qrow{margin-top:9px;font-size:13px;color:#5B7186}
+.s2 .qrow button{background:none;border:none;color:#0064D1;font-weight:600;cursor:pointer;text-decoration:underline;text-underline-offset:3px;padding:2px 4px;font-size:13px}
+.s2 .chips{display:flex;gap:6px;flex-wrap:wrap;margin:0 0 10px;align-items:center}
+.s2 .chips .cl{font-size:12.5px;font-weight:700;color:#5B7186}
+.s2 .chip{padding:6px 13px;border-radius:999px;border:none;background:#fff;box-shadow:0 1px 5px rgba(22,40,63,.12);font-size:12.5px;font-weight:600;color:#33506E;cursor:pointer}
+.s2 .chip.on{background:#0082FB;color:#fff}
+.s2 pre.pv{background:#fff;border-radius:12px;padding:10px 12px;font-size:12px;white-space:pre-wrap;word-break:break-word;max-height:240px;overflow:auto;margin:8px 0 0}
+.s2 .toastline{font-size:12.5px;color:#33506E;margin-top:8px;min-height:1em}
+</style>
+<div class="s2" id="step2Box">
+<h3>Step 2 · Get the reply batch from your AI</h3>
+<p class="sub">Your AI sorts the fetched reviews into the three buckets and drafts every reply in your voice, urgent first. You approve the batch and post the replies yourself.</p>
+<div class="chips" id="s2Chips" hidden></div>
+<div class="airow">
+<button class="aibtn" type="button" data-s2ai="chatgpt">Open in ChatGPT</button>
+<button class="aibtn" type="button" data-s2ai="claude">Open in Claude</button>
+<button class="aibtn" type="button" data-s2ai="gemini">Open in Gemini</button>
+<button class="dlbtn" type="button" id="s2Download">Download for AI (.md)</button>
+</div>
+<div class="qrow"><button type="button" id="s2CopyPrompt">Copy prompt</button> · <button type="button" id="s2CopyRaw">Copy raw data</button> · <button type="button" id="s2Preview">Preview prompt</button></div>
+<pre class="pv" id="s2Prev" hidden></pre>
+<div class="toastline" id="s2Msg"></div>
+<p class="sub" style="margin:8px 0 0">This sends the results to your AI.</p>
+</div>
+
+</div>
+</section>
+</main><aside class="card side">
+<h2>How it works</h2>
+<ol><li>Find the reviews. TinySearch locates the public Google review pages for the business, TinyFetch pulls them. Public web only, nothing behind a login.</li><li>Collect the unanswered: star rating, date, reviewer first name, and the full text of every review with no owner reply yet.</li><li>Sort into three buckets: thank-and-reply (4 to 5 stars, no problem raised), needs your eyes (3 stars, mixed, or an owner-only question), urgent (1 to 2 stars, or safety, billing, or staff mentioned).</li><li>Draft a reply for each review in your voice: thank them by name, answer the specific point, never argue, and invite unhappy reviewers to contact the business directly.</li><li>You approve the batch in one sitting and post the replies from your own account. On Friday the digest closes the week: unanswered count at zero, plus the themes customers keep raising.</li></ol>
+<p>Only 51% of business owners reply to their Google reviews, and 89% of customers expect a reply (BrightLocal). This workflow drafts only. It never posts a reply, never contacts a reviewer, and never opens a login-gated page.</p>
+<p><a href="https://github.com/RustyDrops/tinyfish-workflows/blob/main/projects/review-reply-batch/workflow.md">Give this to your AI agent</a></p>
+<p><a href="../../">&larr; Back to the gallery</a></p>
+</aside></div>
+</div>
+<script>
+  // TinyFish: Search is GET, Fetch is POST with a urls array
+const KEY='tinyfish-api-key';
+const DEMO='Review reply batch — [date]\nEXAMPLE DATA: invented example business (Sunrise Bakery) and invented example reviews. Your run uses your real reviews.\n- Reviews found: 6, unanswered: 6.\n- Buckets: thank-and-reply 3, needs your eyes 2, urgent 1.\n- URGENT: 2 stars, Dana: "Waited 25 minutes at the counter on Saturday and nobody said a word." Draft: "Dana, I am sorry. A 25 minute wait with no word from us is not how this counter should run. Please call the shop and ask for me directly. I want to hear the rest and make it right."\n- THANK-AND-REPLY: 5 stars, Marcus: "The sourdough sells out by ten and it is worth setting an alarm for." Draft: "Marcus, thank you. The alarm tip made the whole crew grin. See you Saturday."\n- NEEDS YOUR EYES: 3 stars, Priya: "Great bread, but parking at lunch is rough." Draft held for the owner, parking is an owner answer.\n- Friday digest themes: Saturday sellouts (2), parking (1), cake prices (1). Unanswered count target: zero.';
+const keyEl=document.getElementById('apiKey'),entry=document.getElementById('keyEntry'),saved=document.getElementById('keySaved');
+function showKey(){const v=localStorage.getItem(KEY)||'';keyEl.value=v;entry.hidden=!!v;saved.hidden=!v;}
+showKey();
+document.getElementById('saveKey').onclick=()=>{const v=keyEl.value.trim();if(v)localStorage.setItem(KEY,v);else localStorage.removeItem(KEY);showKey();};
+document.getElementById('changeKey').onclick=()=>{entry.hidden=false;saved.hidden=true;keyEl.focus();};
+function fmt(x){const a=Array.isArray(x)?x:(x&&x.results)||null;if(!a){const s=typeof x==='string'?x:JSON.stringify(x,null,2);return s.length>5000?s.slice(0,5000)+'\n[Truncated]':s;}const o=a.map((r,i)=>r&&r.snippet!==undefined?(i+1)+'. '+(r.title||'')+'\n '+(r.url||'')+'\n '+r.snippet:(r&&r.text!==undefined?'URL: '+(r.url||'')+(r.title?'\nTitle: '+r.title:'')+'\n'+String(r.text).slice(0,3000):JSON.stringify(r))).join('\n');return (o||'No results returned.')+(x&&x.errors&&x.errors.length?'\nFetch errors: '+x.errors.map(e=>typeof e==='string'?e:(e.url?e.url+': '+(e.error||e.message||''):JSON.stringify(e))).join(' | '):'');}
+async function callSearch(q){const k=(localStorage.getItem(KEY)||keyEl.value||'').trim();if(!k)throw new Error('Enter your TinyFish API key first.');let r;try{r=await fetch('https://api.search.tinyfish.ai?query='+encodeURIComponent(q),{headers:{'X-API-Key':k}});}catch(e){throw new Error('Could not reach TinySearch: '+e.message+'. The browser blocked the call (CORS or network) before TinyFish could answer.');}const t=await r.text();if(!r.ok)throw new Error('TinySearch returned HTTP '+r.status+': '+t.slice(0,600));try{return JSON.parse(t);}catch(e){return t;}}
+async function callFetch(u){const k=(localStorage.getItem(KEY)||keyEl.value||'').trim();if(!k)throw new Error('Enter your TinyFish API key first.');let r;try{r=await fetch('https://api.fetch.tinyfish.ai',{method:'POST',headers:{'Content-Type':'application/json','X-API-Key':k},body:JSON.stringify({urls:[u]})});}catch(e){throw new Error('Could not reach TinyFetch: '+e.message+'. The browser blocked the call (CORS or network) before TinyFish could answer.');}const t=await r.text();if(!r.ok)throw new Error('TinyFetch returned HTTP '+r.status+': '+t.slice(0,600));try{return JSON.parse(t);}catch(e){return t;}}
+function urlsFrom(d){const out=[];if(d&&Array.isArray(d.results)){d.results.forEach(r=>{if(r&&r.url)out.push(r.url);});return [...new Set(out)].slice(0,8);}const walk=x=>{if(!x)return;if(typeof x==='string'){if(/^https?:\/\//.test(x))out.push(x);return;}if(Array.isArray(x))x.forEach(walk);else if(typeof x==='object'){if(x.url)out.push(x.url);if(x.link)out.push(x.link);Object.values(x).forEach(walk);}};walk(d);return [...new Set(out)].slice(0,8);}
+document.getElementById('runBtn').onclick=async()=>{
+const status=document.getElementById('status'),out=document.getElementById('results');
+if(!(localStorage.getItem(KEY)||keyEl.value||'').trim()){out.textContent='Demo result — add your TinyFish key to run your own\n\n'+DEMO;status.textContent='Demo result shown. Add your TinyFish key to run your own.';document.getElementById('resultsWrap').scrollIntoView({behavior:'smooth'});return;}
+status.textContent='Running…';status.className='small';out.textContent='Running…';
+try{const biz=document.getElementById('business').value.trim(),town=document.getElementById('town').value.trim();
+if(!biz||!town)throw new Error('Enter the business name and town first.');
+const voice=document.getElementById('voice').value.trim();
+const urgentRule=document.getElementById('urgent').value.trim()||'1 to 2 stars, or any mention of safety, billing, or staff conduct';
+const parts=['Review reply batch — '+new Date().toDateString(),'Business: '+biz+' — '+town,'Owner voice: '+(voice||'(not given)'),'Urgent means: '+urgentRule];
+let urls=[];
+parts.push('','--- Find the reviews');
+try{const d=await callSearch(biz+' '+town+' Google reviews');parts.push(fmt(d));urls=urls.concat(urlsFrom(d));}catch(e){parts.push('TinySearch failed: '+e.message);}
+try{const d2=await callSearch(biz+' reviews');parts.push(fmt(d2));urls=urls.concat(urlsFrom(d2));}catch(e){parts.push('TinySearch failed: '+e.message);}
+const link=document.getElementById('reviewLink').value.trim();
+const toFetch=[...new Set((link?[link]:[]).concat(urls))].slice(0,8);
+parts.push('','--- TinyFetch: '+toFetch.length+' page(s)');
+let fetched=0;
+for(const u of toFetch){parts.push('--- '+u);try{parts.push(fmt(await callFetch(u)));fetched++;}catch(e){parts.push('TinyFetch failed: '+e.message);}}
+parts.push('\nBatch summary: fetched '+fetched+' review page(s).','Sort every unanswered review above into thank-and-reply, needs your eyes, or urgent ('+urgentRule+'), draft a reply for each in the owner voice, and put urgent drafts first. If a review page could not be fetched, mark it HELD instead of guessing.','Friday digest: unanswered count (target zero) and the themes customers keep raising, with counts.');
+out.textContent=parts.join('\n\n');status.textContent='Done. Fetched '+fetched+' page(s).';
+document.getElementById('resultsWrap').scrollIntoView({behavior:'smooth'});
+}catch(e){out.textContent='Error: '+e.message;status.textContent='The run failed. See the error above.';status.className='small err';document.getElementById('resultsWrap').scrollIntoView({behavior:'smooth'});}};
+document.getElementById('copyBtn').onclick=async()=>{try{await navigator.clipboard.writeText(document.getElementById('results').textContent);document.getElementById('status').textContent='Results copied.';}catch(e){document.getElementById('status').textContent='Copy failed: '+e.message;}};
+document.getElementById('downloadBtn').onclick=()=>{const b=new Blob([document.getElementById('results').textContent],{type:'text/plain'});const a=document.createElement('a');a.href=URL.createObjectURL(b);a.download='review-reply-batch-results.txt';a.click();URL.revokeObjectURL(a.href);};
+
+/* Step 2 AI handoff */
+const S2={role:"You are my review reply writer.",ask:"From the fetched review data below, build today's batch: 1) sort every unanswered review into thank-and-reply, needs your eyes, or urgent (1 to 2 stars, or any mention of safety, billing, or staff conduct), 2) draft a reply for each in my voice, thanking the reviewer by name and answering the specific point, never arguing and never offering anything in exchange for a changed review, 3) put urgent drafts first, 4) end with the Friday digest: the unanswered count and the themes customers keep raising, with counts. Use only reviews in the data. If a review page could not be fetched, mark it HELD instead of guessing.",chips:null,chip:null};
+const S2SITES={chatgpt:{name:'ChatGPT',base:'https://chatgpt.com/',q:'https://chatgpt.com/?q='},claude:{name:'Claude',base:'https://claude.ai/new',q:'https://claude.ai/new?q='},gemini:{name:'Gemini',base:'https://gemini.google.com/app',q:null}};
+function s2Msg(m){document.getElementById('s2Msg').textContent=m;}
+async function s2Copy(t,m){try{await navigator.clipboard.writeText(t);s2Msg(m);}catch(e){const ta=document.createElement('textarea');ta.value=t;document.body.appendChild(ta);ta.select();try{document.execCommand('copy');s2Msg(m);}catch(e2){s2Msg('Copy failed. Use Preview prompt or Download for AI.');}ta.remove();}}
+function s2Ask(){let a=S2.ask;if(S2.chips){a=a.replace('draft 7 posts, one per day','draft 7 posts, one per day, formatted as '+(S2.chip||S2.chips[0]));}return a;}
+function s2Prompt(){const inp=(document.getElementById('business').value.trim()+' — '+document.getElementById('town').value.trim());const data=document.getElementById('results').textContent;return S2.role+'\n\n'+s2Ask()+'\n\nMy input: '+inp+'\n\n--- START LIVE DATA (fetched by TinyFish just now) ---\n'+data+'\n--- END LIVE DATA ---\n\n'+s2Ask();}
+function s2MarkPref(){let p='';try{p=localStorage.getItem('tinyfish_preferred_ai')||'';}catch(e){}document.querySelectorAll('[data-s2ai]').forEach(b=>b.classList.toggle('pref',b.dataset.s2ai===p));}
+if(S2.chips){const box=document.getElementById('s2Chips');box.hidden=false;S2.chip=S2.chips[0];box.innerHTML='<span class="cl">Format</span>'+S2.chips.map(o=>'<button type="button" class="chip'+(o===S2.chip?' on':'')+'" data-s2chip="'+o+'">'+o+'</button>').join('');box.querySelectorAll('[data-s2chip]').forEach(b=>b.onclick=()=>{S2.chip=b.dataset.s2chip;box.querySelectorAll('[data-s2chip]').forEach(x=>x.classList.toggle('on',x===b));const pv=document.getElementById('s2Prev');if(!pv.hidden)pv.textContent=s2Prompt();});}
+document.querySelectorAll('[data-s2ai]').forEach(b=>b.onclick=()=>{const site=S2SITES[b.dataset.s2ai];const prompt=s2Prompt();try{localStorage.setItem('tinyfish_preferred_ai',b.dataset.s2ai);}catch(e){}s2MarkPref();const use=site.q&&prompt.length<=4000;window.open(use?site.q+encodeURIComponent(prompt):site.base,'_blank');s2Copy(prompt,use?('Opened '+site.name+' with your prompt. If it did not prefill, just paste.'):('Prompt copied. Paste it into '+site.name+'.'));});
+document.getElementById('s2CopyPrompt').onclick=()=>s2Copy(s2Prompt(),'Prompt copied. Paste it into your AI.');
+document.getElementById('s2CopyRaw').onclick=()=>s2Copy(document.getElementById('results').textContent,'Raw data copied.');
+document.getElementById('s2Preview').onclick=()=>{const pv=document.getElementById('s2Prev');pv.hidden=!pv.hidden;if(!pv.hidden)pv.textContent=s2Prompt();};
+document.getElementById('s2Download').onclick=()=>{const md='# For my AI — finish this run\n\n'+S2.role+' '+s2Ask()+'\n\nMy input: '+((document.getElementById('business').value.trim()+' — '+document.getElementById('town').value.trim()))+'\n\n--- START LIVE DATA (fetched by TinyFish) ---\n'+document.getElementById('results').textContent+'\n--- END LIVE DATA ---\n\n'+s2Ask()+'\n';const b=new Blob([md],{type:'text/markdown'});const a=document.createElement('a');a.href=URL.createObjectURL(b);a.download='review-reply-batch-for-ai.md';a.click();URL.revokeObjectURL(a.href);};
+s2MarkPref();
+</script>
+</body>
+</html>

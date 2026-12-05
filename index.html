@@ -40,6 +40,7 @@
   .band.post { background: linear-gradient(120deg, #0082FB, #0064D1); }
   .band.stale { background: linear-gradient(120deg, #1599B8, #0F7E99); }
   .band.sweep { background: linear-gradient(120deg, #F2604C, #D14A38); }
+  .band.reply { background: linear-gradient(120deg, #E8960C, #C77400); }
   .band h1 { margin: 0 0 4px; font-size: 24px; letter-spacing: -.01em; }
   .band p { margin: 0; font-size: 14px; opacity: .92; max-width: 560px; }
   .bandrow { display: flex; align-items: flex-start; gap: 14px; }
@@ -114,7 +115,7 @@
 <header class="topbar">
   <div class="topbar-in">
     <a class="brand" href="./"><span class="dot"></span>TinyFish Workflows</a>
-    <span class="pill">Advent · Day 4 of 24</span>
+    <span class="pill">Advent · Day 5 of 24</span>
     <div class="keybox" id="keyBox">
       <span id="keyEntry">
         <input type="password" id="apiKey" placeholder="Paste your TinyFish key" autocomplete="off">
@@ -150,7 +151,8 @@
       <button class="tab" data-wf="live-source-check">Day 1 · Live Source Check</button>
       <button class="tab" data-wf="post-researcher">Day 2 · Post Researcher</button>
       <button class="tab" data-wf="stale-sign-check">Day 3 · Stale Sign Check</button>
-      <button class="tab active" data-wf="weekly-web-sweep">Day 4 · Weekly Web Sweep</button>
+      <button class="tab" data-wf="weekly-web-sweep">Day 4 · Weekly Web Sweep</button>
+      <button class="tab active" data-wf="review-reply-batch">Day 5 · Review Reply Batch</button>
     </div>
 
     <div class="cols">
@@ -248,6 +250,17 @@
     </div>
     <div class="card">
       <div class="iconrow">
+        <span class="doticon" style="background:#EFA00C">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M21 11.5a8.38 8.38 0 0 1-8.5 8.5 8.5 8.5 0 0 1-3.8-.9L3 21l1.9-5.7a8.38 8.38 0 1 1 16.1-3.8z"/><path d="M8.5 10.5h7M8.5 13.5h4"/></svg>
+        </span>
+        <span class="pill amber">Day 5</span>
+      </div>
+      <h3>Review Reply Batch</h3>
+      <p>Sweeps your public Google reviews daily, sorts them into thank-and-reply, needs your eyes, and urgent, and drafts every reply in your voice for one approval sitting. Runs in about 2 minutes, saves about 1 hour.</p>
+      <button class="btn ghost small" data-open="review-reply-batch">Open in workbench</button>
+    </div>
+    <div class="card">
+      <div class="iconrow">
         <span class="doticon" style="background:#F2604C">
           <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3l1.9 4.6L18.5 9l-4.6 1.4L12 15l-1.9-4.6L5.5 9l4.6-1.4z"/><path d="M19 15l.8 2 2 .8-2 .8-.8 2-.8-2-2-.8 2-.8z"/></svg>
         </span>
@@ -279,7 +292,8 @@ const ICONS = {
   live: '<svg viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="10.5" cy="10.5" r="6.5"/><path d="M15.5 15.5 21 21"/><path d="M8 10.5l1.8 1.8L13 9"/></svg>',
   post: '<svg viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 5h13v14H6a2 2 0 0 1-2-2z"/><path d="M17 8h1.5A1.5 1.5 0 0 1 20 9.5V17a2 2 0 0 1-2 2"/><path d="M7.5 9h6M7.5 12.5h6M7.5 16h4"/></svg>',
   stale: '<svg viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 2"/></svg>',
-  sweep: '<svg viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M21 12a9 9 0 1 1-2.6-6.4"/><path d="M21 3v6h-6"/></svg>'
+  sweep: '<svg viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M21 12a9 9 0 1 1-2.6-6.4"/><path d="M21 3v6h-6"/></svg>',
+  reply: '<svg viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M21 11.5a8.38 8.38 0 0 1-8.5 8.5 8.5 8.5 0 0 1-3.8-.9L3 21l1.9-5.7a8.38 8.38 0 1 1 16.1-3.8z"/><path d="M8.5 10.5h7M8.5 13.5h4"/></svg>'
 };
 const WF = {
   'live-source-check': {
@@ -360,9 +374,30 @@ const WF = {
     role: 'You are my web manager.',
     ask: 'From the sweep data below, give me this week in order: 1) listing mismatches ranked (Rank 1 hours/open-closed, Rank 2 phone, Rank 3 address) with the corrected wording for each, 2) drafts marked READY or HELD with the reason for each HOLD, 3) any claim that was corrected before posting and what changed, 4) the next sweep date. Use only facts in the data. If something cannot be verified from the data, say so instead of guessing.',
     runner: 'projects/weekly-web-sweep/'
+  },
+  'review-reply-batch': {
+    day: 'Day 5 · Dec 5', title: 'Review Reply Batch', band: 'reply', icon: 'reply',
+    desc: 'Enter your business name. TinyFish finds your public Google reviews and fetches them, so every unanswered review can be sorted and drafted in your voice, ready for one approval sitting.',
+    runBadge: 'Runs in about 2 minutes', saveBadge: 'Saves about 1 hour',
+    inputLabel: 'Your business name',
+    demoInput: 'Sunrise Bakery',
+    more: [
+      { id: 'town', label: 'Town', rows: 1, ph: 'e.g. Ada, Oklahoma' },
+      { id: 'reviewLink', label: 'Google listing or review page link (optional)', rows: 1, ph: 'Paste the public listing link if you have it' },
+      { id: 'voice', label: 'Your voice — tone notes or a past reply (optional)', rows: 2, ph: 'e.g. Warm and plain. Short sentences. Never say valued customer.' }
+    ],
+    steps: ['Enter the business name and town, plus a review page link or voice notes if you have them.', 'TinyFish Search finds the public Google review pages and Fetch pulls them. Public web only, nothing behind a login.', 'Collect every review with no owner reply yet: stars, date, first name, full text.', 'Sort into thank-and-reply, needs your eyes, and urgent (1 to 2 stars, or safety, billing, or staff mentioned).', 'Draft each reply in the owner voice and hand over the batch. The owner approves and posts. The batch only drafts, it never posts.'],
+    demoSummary: { counts: 'Demo run · 6 example reviews sorted · a draft written for each one', bullets: ['Thank-and-reply: 3 · Needs your eyes: 2 · Urgent: 1', 'Every draft in the owner voice, ready for one approval sitting', 'Friday digest themes: Saturday sellouts (2), parking (1), cake prices (1)'] },
+    demoText: 'Demo result — add your TinyFish key to run your own\n\nEXAMPLE DATA: invented example business (Sunrise Bakery) and invented example reviews.\n\nReview reply batch\n- Reviews found: 6, unanswered: 6.\n- Buckets: thank-and-reply 3, needs your eyes 2, urgent 1.\n- Urgent first: a 2 star review about a 25 minute wait at the counter, and the draft invites the reviewer to call the shop and ask for the owner directly.\n- Friday digest themes: Saturday sellouts (2), parking (1), cake prices (1). Unanswered count target: zero.',
+    step2Title: 'Step 2 · Draft the replies with your AI',
+    step2Sub: 'Your AI sorts the fetched reviews into the three buckets and drafts every reply in your voice, urgent first.',
+    chips: null,
+    role: 'You are my review reply writer.',
+    ask: 'From the fetched review data below, build today\'s batch: 1) sort every unanswered review into thank-and-reply, needs your eyes, or urgent (1 to 2 stars, or any mention of safety, billing, or staff conduct), 2) draft a reply for each in my voice, thanking the reviewer by name and answering the specific point, never arguing and never offering anything in exchange for a changed review, 3) put urgent drafts first, 4) end with the Friday digest: the unanswered count and the themes customers keep raising, with counts. Use only reviews in the data. If a review page could not be fetched, mark it HELD instead of guessing.',
+    runner: 'projects/review-reply-batch/'
   }
 };
-let current = 'weekly-web-sweep';
+let current = 'review-reply-batch';
 let lastResults = '';
 let lastSummary = null;
 let chipChoice = {};
@@ -539,6 +574,23 @@ $('runBtn').onclick = async () => {
       parts.push('\\nWeekly sweep log: flags by rank (Rank 1 hours / open-closed, Rank 2 phone, Rank 3 address), drafts READY or HELD with reasons, claims verified or corrected before posting, and the next sweep date (same day and time next week). No evidence row, no finding.');
       text = parts.join('\\n\\n');
       summary = { counts: 'Checked ' + fetched + ' listing page(s)' + (srcLinks.length ? ' · fetched ' + srcLinks.length + ' source(s)' : ''), bullets: titles.length ? titles : ['No listings found. Check the business name and town and run again.'] };
+    } else if (current === 'review-reply-batch') {
+      const town = $('town') ? $('town').value.trim() : '', voice = $('voice') ? $('voice').value.trim() : '', link = $('reviewLink') ? $('reviewLink').value.trim() : '';
+      const parts = ['Business: ' + input + (town ? ' — ' + town : ''), 'Owner voice: ' + (voice || '(not given)'), ''];
+      let urls = [], titles = [];
+      for (const q of [input + ' ' + town + ' Google reviews', input + ' reviews']) {
+        parts.push('--- TinySearch: ' + q);
+        try { const d = await callSearch(q); parts.push(fmt(d)); urls = urls.concat(urlsFrom(d, 5)); if (!titles.length) titles = titlesFrom(d, 3); }
+        catch (e) { parts.push('TinySearch failed: ' + e.message); }
+      }
+      if (link) urls.unshift(link);
+      urls = [...new Set(urls)].slice(0, 8);
+      parts.push('', 'Fetched review pages — collect every review with no owner reply yet:');
+      let fetched = 0;
+      for (const u of urls) { parts.push('--- TinyFetch: ' + u); try { parts.push(fmt(await callFetch(u))); fetched++; } catch (e) { parts.push('TinyFetch failed: ' + e.message); } }
+      parts.push('\nSort into thank-and-reply, needs your eyes, or urgent (1 to 2 stars, or safety, billing, or staff mentioned). Draft a reply for each in the owner voice, urgent first, and close with the Friday digest: unanswered count and the themes customers keep raising, with counts. If a page could not be fetched, mark it HELD instead of guessing.');
+      text = parts.join('\\n\\n');
+      summary = { counts: 'Fetched ' + fetched + ' review page(s)', bullets: titles.length ? titles : ['No review pages found. Check the business name and town, or paste the listing link under More options.'] };
     } else {
       const tone = $('tone') ? $('tone').value.trim() : '', banned = $('banned') ? $('banned').value.trim() : '';
       const parts = ['Topic: ' + input, 'Tone: ' + (tone || '(not given)'), 'Banned words: ' + (banned || '(none)'), ''];
