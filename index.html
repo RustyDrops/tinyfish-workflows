@@ -378,7 +378,7 @@ const WF = {
   'review-reply-batch': {
     day: 'Day 5 · Dec 5', title: 'Review Reply Batch', band: 'reply', icon: 'reply',
     desc: 'Enter your business name. TinyFish finds your public Google reviews and fetches them, so every unanswered review can be sorted and drafted in your voice, ready for one approval sitting.',
-    runBadge: 'Runs in about 2 minutes', saveBadge: 'Saves about 1 hour',
+    runBadge: 'Runs in about 2 minutes', saveBadge: 'Saves about 1 hour', hideBadges: true,
     inputLabel: 'Your business name',
     demoInput: 'Sunrise Bakery',
     more: [
@@ -386,7 +386,7 @@ const WF = {
       { id: 'reviewLink', label: 'Google listing or review page link (optional)', rows: 1, ph: 'Paste the public listing link if you have it' },
       { id: 'voice', label: 'Your voice — tone notes or a past reply (optional)', rows: 2, ph: 'e.g. Warm and plain. Short sentences. Never say valued customer.' }
     ],
-    steps: ['Enter the business name and town, plus a review page link or voice notes if you have them.', 'TinyFish Search finds the public Google review pages and Fetch pulls them. Public web only, nothing behind a login.', 'Collect every review with no owner reply yet: stars, date, first name, full text.', 'Sort into thank-and-reply, needs your eyes, and urgent (1 to 2 stars, or safety, billing, or staff mentioned).', 'Draft each reply in the owner voice and hand over the batch. The owner approves and posts. The batch only drafts, it never posts.'],
+    steps: ['TinySearch finds your public Google review pages. TinyFetch pulls them in.', 'Collect every unanswered review: stars, date, reviewer name, full text.', 'Sort them into thank-and-reply, needs your eyes, and urgent.', 'Draft a reply to each one in your own voice.', 'You approve the batch and post it. The workflow never posts.'],
     demoSummary: { counts: 'Demo run · 6 example reviews sorted · a draft written for each one', bullets: ['Thank-and-reply: 3 · Needs your eyes: 2 · Urgent: 1', 'Every draft in the owner voice, ready for one approval sitting', 'Friday digest themes: Saturday sellouts (2), parking (1), cake prices (1)'] },
     demoText: 'Demo result — add your TinyFish key to run your own\n\nEXAMPLE DATA: invented example business (Sunrise Bakery) and invented example reviews.\n\nReview reply batch\n- Reviews found: 6, unanswered: 6.\n- Buckets: thank-and-reply 3, needs your eyes 2, urgent 1.\n- Urgent first: a 2 star review about a 25 minute wait at the counter, and the draft invites the reviewer to call the shop and ask for the owner directly.\n- Friday digest themes: Saturday sellouts (2), parking (1), cake prices (1). Unanswered count target: zero.',
     step2Title: 'Step 2 · Draft the replies with your AI',
@@ -488,6 +488,7 @@ function render() {
   $('dayBadge').textContent = w.day;
   $('runBadge').textContent = w.runBadge;
   $('saveBadge').textContent = w.saveBadge;
+  document.querySelector('.badges').style.display = w.hideBadges ? 'none' : '';
   $('inputLabel').textContent = w.inputLabel;
   $('mainInput').value = w.demoInput;
   $('moreInner').innerHTML = w.more.map(m => '<div><label class="flabel" for="' + m.id + '">' + m.label + '</label>' + (m.rows > 1 ? '<textarea id="' + m.id + '" rows="' + m.rows + '" placeholder="' + m.ph + '"></textarea>' : '<input type="text" id="' + m.id + '" placeholder="' + m.ph + '">') + '</div>').join('');

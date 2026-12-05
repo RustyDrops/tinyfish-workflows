@@ -48,7 +48,6 @@ a{color:#0064D1}
 <p class="tag">Every Google review answered, in one sitting, in your voice.</p>
 <div class="layout"><main>
 <section class="card">
-<p class="badges"><span class="pill pill-blue">Runs in about 2 minutes</span> <span class="pill pill-amber">Saves about 1 hour</span></p>
 <div id="keyEntry" class="keyrow"><input id="apiKey" type="password" autocomplete="off" placeholder="TinyFish API key"><button class="btn2" id="saveKey" type="button">Save key</button><a href="https://rustydrops.github.io/tinyfish-workflows/try/">Get a key</a></div>
 <div id="keySaved" hidden><span class="pill">Key saved</span> <button class="btn2" id="changeKey" type="button">Change</button></div>
 <p class="small" id="keyNote">Your key is saved only in localStorage on this device, and sent only to TinyFish when you press Run.</p>
@@ -108,8 +107,8 @@ a{color:#0064D1}
 </section>
 </main><aside class="card side">
 <h2>How it works</h2>
-<ol><li>Find the reviews. TinySearch locates the public Google review pages for the business, TinyFetch pulls them. Public web only, nothing behind a login.</li><li>Collect the unanswered: star rating, date, reviewer first name, and the full text of every review with no owner reply yet.</li><li>Sort into three buckets: thank-and-reply (4 to 5 stars, no problem raised), needs your eyes (3 stars, mixed, or an owner-only question), urgent (1 to 2 stars, or safety, billing, or staff mentioned).</li><li>Draft a reply for each review in your voice: thank them by name, answer the specific point, never argue, and invite unhappy reviewers to contact the business directly.</li><li>You approve the batch in one sitting and post the replies from your own account. On Friday the digest closes the week: unanswered count at zero, plus the themes customers keep raising.</li></ol>
-<p>Only 51% of business owners reply to their Google reviews, and 89% of customers expect a reply (BrightLocal). This workflow drafts only. It never posts a reply, never contacts a reviewer, and never opens a login-gated page.</p>
+<ol><li>TinySearch finds your public Google review pages. TinyFetch pulls them in.</li><li>Collect every unanswered review: stars, date, reviewer name, full text.</li><li>Sort them into thank-and-reply, needs your eyes, and urgent.</li><li>Draft a reply to each one in your own voice.</li><li>You approve the batch and post it. The workflow never posts.</li></ol>
+<p>Only 51% of owners reply to reviews. 89% of customers expect one (BrightLocal).</p>
 <p><a href="https://github.com/RustyDrops/tinyfish-workflows/blob/main/projects/review-reply-batch/workflow.md">Give this to your AI agent</a></p>
 <p><a href="../../">&larr; Back to the gallery</a></p>
 </aside></div>
