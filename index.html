@@ -41,6 +41,7 @@
   .band.stale { background: linear-gradient(120deg, #1599B8, #0F7E99); }
   .band.sweep { background: linear-gradient(120deg, #F2604C, #D14A38); }
   .band.reply { background: linear-gradient(120deg, #E8960C, #C77400); }
+  .band.watch { background: linear-gradient(120deg, #0064D1, #7B61FF); }
   .band h1 { margin: 0 0 4px; font-size: 24px; letter-spacing: -.01em; }
   .band p { margin: 0; font-size: 14px; opacity: .92; max-width: 560px; }
   .bandrow { display: flex; align-items: flex-start; gap: 14px; }
@@ -115,7 +116,7 @@
 <header class="topbar">
   <div class="topbar-in">
     <a class="brand" href="./"><span class="dot"></span>TinyFish Workflows</a>
-    <span class="pill">Advent · Day 5 of 24</span>
+    <span class="pill">Advent · Day 6 of 24</span>
     <div class="keybox" id="keyBox">
       <span id="keyEntry">
         <input type="password" id="apiKey" placeholder="Paste your TinyFish key" autocomplete="off">
@@ -152,7 +153,8 @@
       <button class="tab" data-wf="post-researcher">Day 2 · Post Researcher</button>
       <button class="tab" data-wf="stale-sign-check">Day 3 · Stale Sign Check</button>
       <button class="tab" data-wf="weekly-web-sweep">Day 4 · Weekly Web Sweep</button>
-      <button class="tab active" data-wf="review-reply-batch">Day 5 · Review Reply Batch</button>
+      <button class="tab" data-wf="review-reply-batch">Day 5 · Review Reply Batch</button>
+      <button class="tab active" data-wf="no-show-watch">Day 6 · No-Show Watch</button>
     </div>
 
     <div class="cols">
@@ -261,6 +263,17 @@
     </div>
     <div class="card">
       <div class="iconrow">
+        <span class="doticon" style="background:#0064D1">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="5" width="18" height="16" rx="2"/><path d="M3 10h18M8 3v4M16 3v4"/><path d="M9 15.5l2 2 4-4"/></svg>
+        </span>
+        <span class="pill">Day 6</span>
+      </div>
+      <h3>No-Show Watch</h3>
+      <p>Reads your public booking page every morning and flags the same-day and next-day gaps worth filling: open slots inside your busy hours, and slots that just freed up. Runs in about 2 minutes, saves about 30 minutes.</p>
+      <button class="btn ghost small" data-open="no-show-watch">Open in workbench</button>
+    </div>
+    <div class="card">
+      <div class="iconrow">
         <span class="doticon" style="background:#F2604C">
           <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3l1.9 4.6L18.5 9l-4.6 1.4L12 15l-1.9-4.6L5.5 9l4.6-1.4z"/><path d="M19 15l.8 2 2 .8-2 .8-.8 2-.8-2-2-.8 2-.8z"/></svg>
         </span>
@@ -293,7 +306,8 @@ const ICONS = {
   post: '<svg viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 5h13v14H6a2 2 0 0 1-2-2z"/><path d="M17 8h1.5A1.5 1.5 0 0 1 20 9.5V17a2 2 0 0 1-2 2"/><path d="M7.5 9h6M7.5 12.5h6M7.5 16h4"/></svg>',
   stale: '<svg viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 2"/></svg>',
   sweep: '<svg viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M21 12a9 9 0 1 1-2.6-6.4"/><path d="M21 3v6h-6"/></svg>',
-  reply: '<svg viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M21 11.5a8.38 8.38 0 0 1-8.5 8.5 8.5 8.5 0 0 1-3.8-.9L3 21l1.9-5.7a8.38 8.38 0 1 1 16.1-3.8z"/><path d="M8.5 10.5h7M8.5 13.5h4"/></svg>'
+  reply: '<svg viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M21 11.5a8.38 8.38 0 0 1-8.5 8.5 8.5 8.5 0 0 1-3.8-.9L3 21l1.9-5.7a8.38 8.38 0 1 1 16.1-3.8z"/><path d="M8.5 10.5h7M8.5 13.5h4"/></svg>',
+  watch: '<svg viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="5" width="18" height="16" rx="2"/><path d="M3 10h18M8 3v4M16 3v4"/><path d="M9 15.5l2 2 4-4"/></svg>'
 };
 const WF = {
   'live-source-check': {
@@ -395,9 +409,30 @@ const WF = {
     role: 'You are my review reply writer.',
     ask: 'From the fetched review data below, build today\'s batch: 1) sort every unanswered review into thank-and-reply, needs your eyes, or urgent (1 to 2 stars, or any mention of safety, billing, or staff conduct), 2) draft a reply for each in my voice, thanking the reviewer by name and answering the specific point, never arguing and never offering anything in exchange for a changed review, 3) put urgent drafts first, 4) end with the Friday digest: the unanswered count and the themes customers keep raising, with counts. Use only reviews in the data. If a review page could not be fetched, mark it HELD instead of guessing.',
     runner: 'projects/review-reply-batch/'
+  },
+  'no-show-watch': {
+    day: 'Day 6 · Dec 6', title: 'No-Show Watch', band: 'watch', icon: 'watch',
+    desc: 'Enter your business name. TinyFish fetches your public booking page and flags the same-day and next-day gaps: open slots inside your busy hours, and slots that freed up since the last check.',
+    runBadge: 'Runs in about 2 minutes', saveBadge: 'Saves about 30 minutes', hideBadges: true,
+    inputLabel: 'Your business name',
+    demoInput: 'Willow Lane Salon',
+    more: [
+      { id: 'town', label: 'Town', rows: 1, ph: 'e.g. Ada, Oklahoma' },
+      { id: 'bookingLink', label: 'Public booking page link (optional)', rows: 1, ph: 'Booksy, Square, or wherever the public books' },
+      { id: 'busyHours', label: 'Your busy hours (optional)', rows: 1, ph: 'e.g. Friday and Saturday, 9 AM to 5 PM' }
+    ],
+    steps: ['TinySearch finds your public booking page. TinyFetch reads the slots on it.', 'Same-day and next-day gaps get flagged: open slots inside your busy hours.', 'Slots that freed up since the last check get flagged too.', 'You get one morning list, early enough to act on.', 'You post the opening or offer it to your waitlist. The watch messages nobody.'],
+    demoSummary: { counts: 'Demo run · 3 gaps flagged on the example booking page', bullets: ['Same-day: Sat 11:30 AM haircut and Sat 3:15 PM color, both inside busy hours', 'Freed up since the last check: Sat 10:00 AM cut and finish', 'The watch reads only the public page, never private bookings'] },
+    demoText: 'Demo result — add your TinyFish key to run your own\n\nEXAMPLE DATA: invented example business (Willow Lane Salon) and an invented example booking page.\n\nNo-Show Watch, morning list\n- Booking page checked: Willow Lane Salon, public Booksy page (example).\n- Busy hours given: Friday and Saturday, 9 AM to 5 PM.\n- Same-day gaps: Saturday 11:30 AM haircut (45 min) and Saturday 3:15 PM color (90 min), both open inside busy hours.\n- Freed up since the last check: Saturday 10:00 AM cut and finish.\n- Next-day gaps: none inside busy hours.\n- The watch never sees private bookings, never knows who booked, and never messages a client.',
+    step2Title: 'Step 2 · Get the morning gap list from your AI',
+    step2Sub: 'Your AI reads the fetched booking page, flags the gaps inside your busy hours, and writes the morning list. You decide what to do with each opening.',
+    chips: null,
+    role: 'You are my front-desk assistant.',
+    ask: 'From the fetched public booking page below, build this morning\'s gap list: 1) same-day open slots that fall inside my busy hours, 2) next-day open slots inside my busy hours, 3) any slot that is open now but was not open at the last check, marked FREED UP. One list, soonest first, with the service name and length where the page shows them. Use only slots visible in the data. Never invent a booking, a client name, or a reason a slot is open: the watch sees only the public page, never private bookings. If the booking page could not be fetched, mark it HELD instead of guessing.',
+    runner: 'projects/no-show-watch/'
   }
 };
-let current = 'review-reply-batch';
+let current = 'no-show-watch';
 let lastResults = '';
 let lastSummary = null;
 let chipChoice = {};
@@ -592,6 +627,25 @@ $('runBtn').onclick = async () => {
       parts.push('\nSort into thank-and-reply, needs your eyes, or urgent (1 to 2 stars, or safety, billing, or staff mentioned). Draft a reply for each in the owner voice, urgent first, and close with the Friday digest: unanswered count and the themes customers keep raising, with counts. If a page could not be fetched, mark it HELD instead of guessing.');
       text = parts.join('\\n\\n');
       summary = { counts: 'Fetched ' + fetched + ' review page(s)', bullets: titles.length ? titles : ['No review pages found. Check the business name and town, or paste the listing link under More options.'] };
+    } else if (current === 'no-show-watch') {
+      const town = $('town') ? $('town').value.trim() : '', link = $('bookingLink') ? $('bookingLink').value.trim() : '', busy = $('busyHours') ? $('busyHours').value.trim() : '';
+      const parts = ['Business: ' + input + (town ? ' — ' + town : ''), 'Busy hours: ' + (busy || '(not given, flag every open slot today and tomorrow)'), ''];
+      let urls = [], titles = [];
+      if (link) { urls.push(link); }
+      else {
+        for (const q of [input + ' ' + town + ' book online', input + ' Booksy Square booking appointments']) {
+          parts.push('--- TinySearch: ' + q);
+          try { const d = await callSearch(q); parts.push(fmt(d)); urls = urls.concat(urlsFrom(d, 5)); if (!titles.length) titles = titlesFrom(d, 3); }
+          catch (e) { parts.push('TinySearch failed: ' + e.message); }
+        }
+      }
+      urls = [...new Set(urls)].slice(0, 6);
+      parts.push('', 'Fetched public booking page — read the slots the public can see:');
+      let fetched = 0;
+      for (const u of urls) { parts.push('--- TinyFetch: ' + u); try { parts.push(fmt(await callFetch(u))); fetched++; } catch (e) { parts.push('TinyFetch failed: ' + e.message); } }
+      parts.push('\nMorning list: list the same-day and next-day open slots inside the busy hours (' + (busy || 'not given') + '), soonest first, service name and length where shown, and mark slots not open at the last check as FREED UP. Never invent a booking, a client name, or a reason a slot is open. If the booking page could not be fetched, mark it HELD instead of guessing.');
+      text = parts.join('\n\n');
+      summary = { counts: 'Fetched ' + fetched + ' booking page(s)', bullets: titles.length ? titles : ['The watch reads only the public booking page. It never sees private bookings and never messages a client.'] };
     } else {
       const tone = $('tone') ? $('tone').value.trim() : '', banned = $('banned') ? $('banned').value.trim() : '';
       const parts = ['Topic: ' + input, 'Tone: ' + (tone || '(not given)'), 'Banned words: ' + (banned || '(none)'), ''];

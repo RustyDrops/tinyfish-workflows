@@ -1,0 +1,168 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>No-Show Watch — TinyFish Workflows</title>
+<style>
+*{box-sizing:border-box}
+[hidden]{display:none!important}
+body{margin:0;background:#F2F7FC;color:#16233a;font-family:system-ui,-apple-system,"Segoe UI",Roboto,Helvetica,Arial,sans-serif;line-height:1.5}
+.wrap{max-width:1080px;margin:0 auto;padding:16px 14px 40px}
+h1{font-size:1.35rem;margin:6px 0 2px;color:#0064D1}
+h2{font-size:1.1rem;margin:0 0 6px}
+p{margin:6px 0}
+.top{font-size:.9rem}
+.tag{margin:0 0 8px;color:#4a5d75}
+.card{background:#fff;border:0;border-radius:20px;box-shadow:0 12px 32px rgba(0,100,209,.10),0 2px 8px rgba(22,51,90,.06);padding:18px;margin:10px 0}
+.btn{display:inline-block;background:#0082FB;color:#fff;text-decoration:none;border:0;border-radius:999px;padding:11px 22px;font-weight:650;cursor:pointer}
+.btn:hover{background:#0064D1}
+.btn2{display:inline-block;background:#fff;color:#0064D1;text-decoration:none;border:1px solid #BFD9F5;border-radius:999px;padding:9px 16px;font-weight:650;cursor:pointer}
+.pill{display:inline-block;background:#E3F0FF;color:#0064D1;border-radius:999px;padding:4px 12px;font-weight:650;font-size:.85rem}
+label{display:block;font-weight:650;margin:10px 0 4px}
+input,textarea,select{width:100%;border:1px solid #D7E3F2;border-radius:14px;padding:10px 12px;font:inherit;background:#fff}
+textarea{min-height:72px}
+.row2{display:grid;grid-template-columns:1fr 1fr;gap:10px}
+.keyrow{display:flex;gap:8px;align-items:center;flex-wrap:wrap}
+.keyrow input{flex:1;min-width:170px}
+pre{white-space:pre-wrap;word-break:break-word;background:#F2F7FC;border-radius:14px;padding:12px;margin:10px 0}
+.row{display:flex;flex-wrap:wrap;gap:10px;margin-top:10px}
+.small{font-size:.9rem;color:#4a5d75}
+.err{color:#C93A26;font-weight:650}
+details{margin-top:12px}
+summary{cursor:pointer;font-weight:650;color:#0064D1}
+a{color:#0064D1}
+.layout{display:grid;grid-template-columns:2fr 1fr;gap:16px;align-items:start}
+.side ol{margin:6px 0;padding-left:20px}
+.side p{margin:8px 0}
+@media(max-width:760px){.layout{grid-template-columns:1fr}}
+</style>
+</head>
+<body>
+<div class="wrap">
+<p class="top"><a href="../../">&larr; All workflows</a></p>
+<h1>No-Show Watch</h1>
+<p class="tag">Your public booking page, checked every morning for gaps worth filling.</p>
+<div class="layout"><main>
+<section class="card">
+<div id="keyEntry" class="keyrow"><input id="apiKey" type="password" autocomplete="off" placeholder="TinyFish API key"><button class="btn2" id="saveKey" type="button">Save key</button><a href="https://rustydrops.github.io/tinyfish-workflows/try/">Get a key</a></div>
+<div id="keySaved" hidden><span class="pill">Key saved</span> <button class="btn2" id="changeKey" type="button">Change</button></div>
+<p class="small" id="keyNote">Your key is saved only in localStorage on this device, and sent only to TinyFish when you press Run.</p>
+<p class="small">Demo example is prefilled with an invented example business. Replace it with yours, or press Run to see how it works.</p>
+<div class="row2">
+<div><label for="business">Business name</label><input id="business" type="text" placeholder="e.g. Willow Lane Salon" value="Willow Lane Salon"></div>
+<div><label for="town">Town</label><input id="town" type="text" placeholder="e.g. Example Town" value="Example Town"></div>
+</div>
+<details><summary>More options (optional)</summary>
+<label for="bookingLink">Public booking page link (Booksy, Square, or wherever you take bookings)</label>
+<input id="bookingLink" type="text" placeholder="https://example.com/your-booking-page">
+<label for="busyHours">Your busy hours (the hours a gap is worth filling)</label>
+<input id="busyHours" type="text" placeholder="e.g. Friday and Saturday, 9 AM to 5 PM">
+</details>
+<div class="row"><button class="btn" id="runBtn" type="button">Run No-Show Watch</button></div>
+<p class="small" id="status"></p>
+<div id="resultsWrap">
+<h2>Results</h2>
+<pre id="results">Results will appear here.</pre>
+<div class="row"><button class="btn2" id="copyBtn" type="button">Copy results</button><button class="btn2" id="downloadBtn" type="button">Download results</button></div>
+<style>
+.s2{margin-top:14px;background:#FDF6E0;border-radius:14px;padding:13px 14px}
+.s2 h3{margin:0 0 3px;font-size:15px}
+.s2 .sub{font-size:12.5px;color:#5B7186;margin:0 0 10px}
+.s2 .airow{display:flex;gap:7px;flex-wrap:wrap;align-items:center}
+.s2 .aibtn{padding:9px 16px;border-radius:999px;border:none;background:#16283F;color:#fff;font-size:13.5px;font-weight:700;cursor:pointer}
+.s2 .aibtn.pref{background:#7B61FF}
+.s2 .dlbtn{padding:9px 16px;border-radius:999px;border:none;background:#EAF2FC;color:#0064D1;font-size:13.5px;font-weight:700;cursor:pointer}
+.s2 .qrow{margin-top:9px;font-size:13px;color:#5B7186}
+.s2 .qrow button{background:none;border:none;color:#0064D1;font-weight:600;cursor:pointer;text-decoration:underline;text-underline-offset:3px;padding:2px 4px;font-size:13px}
+.s2 .chips{display:flex;gap:6px;flex-wrap:wrap;margin:0 0 10px;align-items:center}
+.s2 .chips .cl{font-size:12.5px;font-weight:700;color:#5B7186}
+.s2 .chip{padding:6px 13px;border-radius:999px;border:none;background:#fff;box-shadow:0 1px 5px rgba(22,40,63,.12);font-size:12.5px;font-weight:600;color:#33506E;cursor:pointer}
+.s2 .chip.on{background:#0082FB;color:#fff}
+.s2 pre.pv{background:#fff;border-radius:12px;padding:10px 12px;font-size:12px;white-space:pre-wrap;word-break:break-word;max-height:240px;overflow:auto;margin:8px 0 0}
+.s2 .toastline{font-size:12.5px;color:#33506E;margin-top:8px;min-height:1em}
+</style>
+<div class="s2" id="step2Box">
+<h3>Step 2 · Get the morning gap list from your AI</h3>
+<p class="sub">Your AI reads the fetched booking page, flags the gaps inside your busy hours, and writes the morning list. You decide what to do with each opening.</p>
+<div class="chips" id="s2Chips" hidden></div>
+<div class="airow">
+<button class="aibtn" type="button" data-s2ai="chatgpt">Open in ChatGPT</button>
+<button class="aibtn" type="button" data-s2ai="claude">Open in Claude</button>
+<button class="aibtn" type="button" data-s2ai="gemini">Open in Gemini</button>
+<button class="dlbtn" type="button" id="s2Download">Download for AI (.md)</button>
+</div>
+<div class="qrow"><button type="button" id="s2CopyPrompt">Copy prompt</button> · <button type="button" id="s2CopyRaw">Copy raw data</button> · <button type="button" id="s2Preview">Preview prompt</button></div>
+<pre class="pv" id="s2Prev" hidden></pre>
+<div class="toastline" id="s2Msg"></div>
+<p class="sub" style="margin:8px 0 0">This sends the results to your AI.</p>
+</div>
+
+</div>
+</section>
+</main><aside class="card side">
+<h2>How it works</h2>
+<ol><li>TinySearch finds your public booking page. TinyFetch reads the slots on it.</li><li>Same-day and next-day gaps get flagged: open slots inside your busy hours.</li><li>Slots that freed up since the last check get flagged too.</li><li>You get one morning list, early enough to act on.</li><li>You post the opening or offer it to your waitlist. The watch messages nobody.</li></ol>
+<p>No-shows average about 23% of booked appointments across 105 studies (Dantas et al., 2018).</p>
+<p><a href="https://github.com/RustyDrops/tinyfish-workflows/blob/main/projects/no-show-watch/workflow.md">Give this to your AI agent</a></p>
+<p><a href="../../">&larr; Back to the gallery</a></p>
+</aside></div>
+</div>
+<script>
+  // TinyFish: Search is GET, Fetch is POST with a urls array
+const KEY='tinyfish-api-key';
+const DEMO='No-Show Watch — [date]\nEXAMPLE DATA: invented example business (Willow Lane Salon) and an invented example booking page. Your run uses your real public booking page.\n- Booking page checked: Willow Lane Salon, public Booksy page (example).\n- Busy hours given: Friday and Saturday, 9 AM to 5 PM.\n- SAME-DAY gaps worth filling: Saturday 11:30 AM, haircut, 45 min, open inside busy hours. Saturday 3:15 PM, color, 90 min, open inside busy hours.\n- FREED UP since the last check: Saturday 10:00 AM, cut and finish, not open at yesterday\'s check.\n- NEXT-DAY gaps: none inside busy hours.\n- The watch reads only the public page. It never sees private bookings, never knows who booked, and never messages a client.';
+const keyEl=document.getElementById('apiKey'),entry=document.getElementById('keyEntry'),saved=document.getElementById('keySaved');
+function showKey(){const v=localStorage.getItem(KEY)||'';keyEl.value=v;entry.hidden=!!v;saved.hidden=!v;}
+showKey();
+document.getElementById('saveKey').onclick=()=>{const v=keyEl.value.trim();if(v)localStorage.setItem(KEY,v);else localStorage.removeItem(KEY);showKey();};
+document.getElementById('changeKey').onclick=()=>{entry.hidden=false;saved.hidden=true;keyEl.focus();};
+function fmt(x){const a=Array.isArray(x)?x:(x&&x.results)||null;if(!a){const s=typeof x==='string'?x:JSON.stringify(x,null,2);return s.length>5000?s.slice(0,5000)+'\n[Truncated]':s;}const o=a.map((r,i)=>r&&r.snippet!==undefined?(i+1)+'. '+(r.title||'')+'\n '+(r.url||'')+'\n '+r.snippet:(r&&r.text!==undefined?'URL: '+(r.url||'')+(r.title?'\nTitle: '+r.title:'')+'\n'+String(r.text).slice(0,3000):JSON.stringify(r))).join('\n');return (o||'No results returned.')+(x&&x.errors&&x.errors.length?'\nFetch errors: '+x.errors.map(e=>typeof e==='string'?e:(e.url?e.url+': '+(e.error||e.message||''):JSON.stringify(e))).join(' | '):'');}
+async function callSearch(q){const k=(localStorage.getItem(KEY)||keyEl.value||'').trim();if(!k)throw new Error('Enter your TinyFish API key first.');let r;try{r=await fetch('https://api.search.tinyfish.ai?query='+encodeURIComponent(q),{headers:{'X-API-Key':k}});}catch(e){throw new Error('Could not reach TinySearch: '+e.message+'. The browser blocked the call (CORS or network) before TinyFish could answer.');}const t=await r.text();if(!r.ok)throw new Error('TinySearch returned HTTP '+r.status+': '+t.slice(0,600));try{return JSON.parse(t);}catch(e){return t;}}
+async function callFetch(u){const k=(localStorage.getItem(KEY)||keyEl.value||'').trim();if(!k)throw new Error('Enter your TinyFish API key first.');let r;try{r=await fetch('https://api.fetch.tinyfish.ai',{method:'POST',headers:{'Content-Type':'application/json','X-API-Key':k},body:JSON.stringify({urls:[u]})});}catch(e){throw new Error('Could not reach TinyFetch: '+e.message+'. The browser blocked the call (CORS or network) before TinyFish could answer.');}const t=await r.text();if(!r.ok)throw new Error('TinyFetch returned HTTP '+r.status+': '+t.slice(0,600));try{return JSON.parse(t);}catch(e){return t;}}
+function urlsFrom(d){const out=[];if(d&&Array.isArray(d.results)){d.results.forEach(r=>{if(r&&r.url)out.push(r.url);});return [...new Set(out)].slice(0,8);}const walk=x=>{if(!x)return;if(typeof x==='string'){if(/^https?:\/\//.test(x))out.push(x);return;}if(Array.isArray(x))x.forEach(walk);else if(typeof x==='object'){if(x.url)out.push(x.url);if(x.link)out.push(x.link);Object.values(x).forEach(walk);}};walk(d);return [...new Set(out)].slice(0,8);}
+document.getElementById('runBtn').onclick=async()=>{
+const status=document.getElementById('status'),out=document.getElementById('results');
+if(!(localStorage.getItem(KEY)||keyEl.value||'').trim()){out.textContent='Demo result — add your TinyFish key to run your own\n\n'+DEMO;status.textContent='Demo result shown. Add your TinyFish key to run your own.';document.getElementById('resultsWrap').scrollIntoView({behavior:'smooth'});return;}
+status.textContent='Running…';status.className='small';out.textContent='Running…';
+try{const biz=document.getElementById('business').value.trim(),town=document.getElementById('town').value.trim();
+if(!biz)throw new Error('Enter the business name first.');
+const busy=document.getElementById('busyHours').value.trim();
+const parts=['No-Show Watch — '+new Date().toDateString(),'Business: '+biz+(town?' — '+town:''),'Busy hours: '+(busy||'(not given, flag every open slot today and tomorrow)')];
+let urls=[];
+const link=document.getElementById('bookingLink').value.trim();
+if(link){parts.push('','--- Booking page given by the owner');urls.push(link);}
+else{
+parts.push('','--- Find the public booking page');
+try{const d=await callSearch(biz+' '+town+' book online');parts.push(fmt(d));urls=urls.concat(urlsFrom(d));}catch(e){parts.push('TinySearch failed: '+e.message);}
+try{const d2=await callSearch(biz+' Booksy Square booking appointments');parts.push(fmt(d2));urls=urls.concat(urlsFrom(d2));}catch(e){parts.push('TinySearch failed: '+e.message);}
+}
+const toFetch=[...new Set(urls)].slice(0,6);
+parts.push('','--- TinyFetch: '+toFetch.length+' page(s)');
+let fetched=0;
+for(const u of toFetch){parts.push('--- '+u);try{parts.push(fmt(await callFetch(u)));fetched++;}catch(e){parts.push('TinyFetch failed: '+e.message);}}
+parts.push('\nMorning list: from the fetched public booking page above, list the same-day and next-day open slots that fall inside the busy hours ('+(busy||'not given')+'), soonest first, with the service name and length where the page shows them. Mark any slot that was not open at the last check as FREED UP. Never invent a booking, a client name, or a reason a slot is open: the watch sees only the public page. If the booking page could not be fetched, mark it HELD instead of guessing.');
+out.textContent=parts.join('\n\n');status.textContent='Done. Fetched '+fetched+' page(s).';
+document.getElementById('resultsWrap').scrollIntoView({behavior:'smooth'});
+}catch(e){out.textContent='Error: '+e.message;status.textContent='The run failed. See the error above.';status.className='small err';document.getElementById('resultsWrap').scrollIntoView({behavior:'smooth'});}};
+document.getElementById('copyBtn').onclick=async()=>{try{await navigator.clipboard.writeText(document.getElementById('results').textContent);document.getElementById('status').textContent='Results copied.';}catch(e){document.getElementById('status').textContent='Copy failed: '+e.message;}};
+document.getElementById('downloadBtn').onclick=()=>{const b=new Blob([document.getElementById('results').textContent],{type:'text/plain'});const a=document.createElement('a');a.href=URL.createObjectURL(b);a.download='no-show-watch-results.txt';a.click();URL.revokeObjectURL(a.href);};
+
+/* Step 2 AI handoff */
+const S2={role:"You are my front-desk assistant.",ask:"From the fetched public booking page below, build this morning's gap list: 1) same-day open slots that fall inside my busy hours, 2) next-day open slots inside my busy hours, 3) any slot that is open now but was not open at the last check, marked FREED UP. One list, soonest first, with the service name and length where the page shows them. Use only slots visible in the data. Never invent a booking, a client name, or a reason a slot is open: the watch sees only the public page, never private bookings. If the booking page could not be fetched, mark it HELD instead of guessing.",chips:null,chip:null};
+const S2SITES={chatgpt:{name:'ChatGPT',base:'https://chatgpt.com/',q:'https://chatgpt.com/?q='},claude:{name:'Claude',base:'https://claude.ai/new',q:'https://claude.ai/new?q='},gemini:{name:'Gemini',base:'https://gemini.google.com/app',q:null}};
+function s2Msg(m){document.getElementById('s2Msg').textContent=m;}
+async function s2Copy(t,m){try{await navigator.clipboard.writeText(t);s2Msg(m);}catch(e){const ta=document.createElement('textarea');ta.value=t;document.body.appendChild(ta);ta.select();try{document.execCommand('copy');s2Msg(m);}catch(e2){s2Msg('Copy failed. Use Preview prompt or Download for AI.');}ta.remove();}}
+function s2Ask(){let a=S2.ask;if(S2.chips){a=a.replace('draft 7 posts, one per day','draft 7 posts, one per day, formatted as '+(S2.chip||S2.chips[0]));}return a;}
+function s2Prompt(){const inp=(document.getElementById('business').value.trim()+' — '+document.getElementById('town').value.trim());const data=document.getElementById('results').textContent;return S2.role+'\n\n'+s2Ask()+'\n\nMy input: '+inp+'\n\n--- START LIVE DATA (fetched by TinyFish just now) ---\n'+data+'\n--- END LIVE DATA ---\n\n'+s2Ask();}
+function s2MarkPref(){let p='';try{p=localStorage.getItem('tinyfish_preferred_ai')||'';}catch(e){}document.querySelectorAll('[data-s2ai]').forEach(b=>b.classList.toggle('pref',b.dataset.s2ai===p));}
+if(S2.chips){const box=document.getElementById('s2Chips');box.hidden=false;S2.chip=S2.chips[0];box.innerHTML='<span class="cl">Format</span>'+S2.chips.map(o=>'<button type="button" class="chip'+(o===S2.chip?' on':'')+'" data-s2chip="'+o+'">'+o+'</button>').join('');box.querySelectorAll('[data-s2chip]').forEach(b=>b.onclick=()=>{S2.chip=b.dataset.s2chip;box.querySelectorAll('[data-s2chip]').forEach(x=>x.classList.toggle('on',x===b));const pv=document.getElementById('s2Prev');if(!pv.hidden)pv.textContent=s2Prompt();});}
+document.querySelectorAll('[data-s2ai]').forEach(b=>b.onclick=()=>{const site=S2SITES[b.dataset.s2ai];const prompt=s2Prompt();try{localStorage.setItem('tinyfish_preferred_ai',b.dataset.s2ai);}catch(e){}s2MarkPref();const use=site.q&&prompt.length<=4000;window.open(use?site.q+encodeURIComponent(prompt):site.base,'_blank');s2Copy(prompt,use?('Opened '+site.name+' with your prompt. If it did not prefill, just paste.'):('Prompt copied. Paste it into '+site.name+'.'));});
+document.getElementById('s2CopyPrompt').onclick=()=>s2Copy(s2Prompt(),'Prompt copied. Paste it into your AI.');
+document.getElementById('s2CopyRaw').onclick=()=>s2Copy(document.getElementById('results').textContent,'Raw data copied.');
+document.getElementById('s2Preview').onclick=()=>{const pv=document.getElementById('s2Prev');pv.hidden=!pv.hidden;if(!pv.hidden)pv.textContent=s2Prompt();};
+document.getElementById('s2Download').onclick=()=>{const md='# For my AI — finish this run\n\n'+S2.role+' '+s2Ask()+'\n\nMy input: '+((document.getElementById('business').value.trim()+' — '+document.getElementById('town').value.trim()))+'\n\n--- START LIVE DATA (fetched by TinyFish) ---\n'+document.getElementById('results').textContent+'\n--- END LIVE DATA ---\n\n'+s2Ask()+'\n';const b=new Blob([md],{type:'text/markdown'});const a=document.createElement('a');a.href=URL.createObjectURL(b);a.download='no-show-watch-for-ai.md';a.click();URL.revokeObjectURL(a.href);};
+s2MarkPref();
+</script>
+</body>
+</html>
