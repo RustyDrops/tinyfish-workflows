@@ -118,7 +118,7 @@
 <header class="topbar">
   <div class="topbar-in">
     <a class="brand" href="./"><span class="dot"></span>TinyFish Workflows</a>
-    <span class="pill">Advent · Day 8 of 24</span>
+    <span class="pill">Advent · Day 7 of 24</span>
     <div class="keybox" id="keyBox">
       <span id="keyEntry">
         <input type="password" id="apiKey" placeholder="Paste your TinyFish key" autocomplete="off">
@@ -157,8 +157,7 @@
       <button class="tab" data-wf="weekly-web-sweep">Day 4 · Weekly Web Sweep</button>
       <button class="tab" data-wf="review-reply-batch">Day 5 · Review Reply Batch</button>
       <button class="tab" data-wf="no-show-watch">Day 6 · No-Show Watch</button>
-      <button class="tab" data-wf="review-gap-audit">Day 7 · Review Gap Audit</button>
-      <button class="tab active" data-wf="fake-review-shield">Day 8 · Fake Review Shield</button>
+      <button class="tab active" data-wf="review-gap-audit">Day 7 · Review Gap Audit</button>
     </div>
 
     <div class="cols">
@@ -286,17 +285,6 @@
       <h3>Review Gap Audit</h3>
       <p>Builds the table of you plus about 15 nearby competitors, rating, review count, and links, then reads the phrases happy customers use about the competitors at 80+ reviews. Runs in about 2 minutes, saves about 2 hours.</p>
       <button class="btn ghost small" data-open="review-gap-audit">Open in workbench</button>
-    </div>
-    <div class="card">
-      <div class="iconrow">
-        <span class="doticon" style="background:#C93A26">
-          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3l7 3v5c0 4.6-3 8.6-7 10-4-1.4-7-5.4-7-10V6z"/><path d="M9.3 12l2 2 3.6-4.2"/></svg>
-        </span>
-        <span class="pill">Day 8</span>
-      </div>
-      <h3>Fake Review Shield</h3>
-      <p>Watches your public Google listing for a sudden cluster of 1-star reviews, captures every flagged review into one evidence packet, and preps Google's merchant-extortion report for your final click. Runs in about 2 minutes, saves about 1 hour.</p>
-      <button class="btn ghost small" data-open="fake-review-shield">Open in workbench</button>
     </div>
     <div class="card">
       <div class="iconrow">
@@ -480,28 +468,8 @@ const WF = {
     ask: 'From the fetched data below, build the review gap audit: 1) one table with my business plus every competitor found (about 15), each with rating, review count, and link, ranked by review count with mine marked, 2) the gap in one line: my count against the top competitor and the median, 3) the exact phrases happy customers use about the competitors at 80+ reviews, quoted from the fetched text, 4) a short list of ask phrases built from those words, for in-person use. Use only businesses and numbers in the data. If a listing could not be fetched, mark it HELD instead of guessing. Never invent a rating, a count, or a quote.',
     runner: 'projects/review-gap-audit/'
   },
-  'fake-review-shield': {
-    day: 'Day 8 · Dec 8', title: 'Fake Review Shield', band: 'shield', icon: 'shield',
-    desc: 'Enter your business name. TinyFish watches your public Google listing for a sudden cluster of 1-star reviews, captures every flagged review into one evidence packet, and preps Google\'s merchant-extortion report for your final click.',
-    runBadge: 'Runs in about 2 minutes', saveBadge: 'Saves about 1 hour', hideBadges: true,
-    inputLabel: 'Your business name',
-    demoInput: 'Bayfront Imports',
-    more: [
-      { id: 'town', label: 'Town', rows: 1, ph: 'e.g. Miami, Florida' },
-      { id: 'listingLink', label: 'Google listing or review page link (optional)', rows: 1, ph: 'Paste the public listing link if you have it' }
-    ],
-    steps: ['TinySearch finds your public Google listing. TinyFetch pulls the recent reviews.', 'Every review comes in with its text, date, reviewer name, and link.', 'A sudden cluster of 1-star reviews gets flagged, with the pattern written out.', 'Each flagged review goes into one evidence packet, ready to attach.', 'The extortion report is prepped for Google\'s form. The final click stays yours.'],
-    demoSummary: { counts: 'Demo run · 1 example cluster flagged · 4 reviews in the packet', bullets: ['4 reviews at 1 star inside 2 days, all claiming a bait-and-switch', 'Packet holds each review\'s text, date, reviewer name, and URL', 'Report prepped for Google\'s merchant-extortion form, awaiting the owner cross-check'] },
-    demoText: 'Demo result — add your TinyFish key to run your own\n\nEXAMPLE DATA: invented example business (Bayfront Imports) and invented example reviews.\n\nFake Review Shield\n- Cluster flagged: 4 reviews at 1 star inside 2 days.\n- Review 1: 1 star, "Paid for expedited shipping, got a bait and switch, wrong item entirely." Reviewer name as shown: J. M.\n- Review 2: 1 star, "Bait and switch. Advertised one thing, shipped another." Reviewer name as shown: R. T.\n- Review 3: 1 star, "Total bait and switch, avoid." Reviewer name as shown: K. L.\n- Review 4: 1 star, "Switched my order for a cheaper item." Reviewer name as shown: D. P.\n- The pattern: the same claim in all four, posted in a tight window. The owner cross-checks the names against real customers before anything is submitted.\n- Evidence packet built, report prepped for Google\'s merchant-extortion form. The final click stays with the owner.',
-    step2Title: 'Step 2 · Build the evidence packet with your AI',
-    step2Sub: 'Your AI checks the fetched reviews for a 1-star cluster, builds the evidence packet, and preps Google\'s extortion report for your final click.',
-    chips: null,
-    role: 'You are my review investigator.',
-    ask: 'From the fetched review data below, run the shield check: 1) flag any sudden cluster of 1-star reviews (several inside a short window, similar claims, or claims about things this business does not sell) and state the pattern, 2) build the evidence packet: every flagged review with full text, date, reviewer name exactly as shown, and URL, 3) prep the text for Google\'s merchant-extortion report form from the packet, ready for my final click, 4) list the reviewer names I still need to cross-check against my real customers. Use only reviews in the data. Never invent a review, a date, or a URL. If the listing could not be fetched, mark it HELD instead of guessing. You prep the report; I submit it.',
-    runner: 'projects/fake-review-shield/'
-  }
 };
-let current = 'fake-review-shield';
+let current = 'review-gap-audit';
 let lastResults = '';
 let lastSummary = null;
 let chipChoice = {};
@@ -732,23 +700,6 @@ $('runBtn').onclick = async () => {
       parts.push('\nGap table: build one table with my business plus every competitor found (about 15), rating, review count, and link for each, ranked by review count with mine marked. Then quote the exact phrases happy customers use about the competitors at 80+ reviews, from the fetched text only. Never invent a rating, a review count, or a quote. If a listing could not be fetched, mark it HELD instead of guessing.');
       text = parts.join('\n\n');
       summary = { counts: 'Fetched ' + fetched + ' listing page(s)', bullets: titles.length ? titles : ['No listings found. Check the business name and town and run again.'] };
-    } else if (current === 'fake-review-shield') {
-      const town = $('town') ? $('town').value.trim() : '', link = $('listingLink') ? $('listingLink').value.trim() : '';
-      const parts = ['Business: ' + input + (town ? ' — ' + town : ''), ''];
-      let urls = [], titles = [];
-      if (link) urls.push(link);
-      for (const q of [input + ' ' + town + ' Google reviews', input + ' reviews']) {
-        parts.push('--- TinySearch: ' + q);
-        try { const d = await callSearch(q); parts.push(fmt(d)); urls = urls.concat(urlsFrom(d, 5)); if (!titles.length) titles = titlesFrom(d, 3); }
-        catch (e) { parts.push('TinySearch failed: ' + e.message); }
-      }
-      urls = [...new Set(urls)].slice(0, 10);
-      parts.push('', 'Fetched listing and review pages — read the recent reviews exactly as shown:');
-      let fetched = 0;
-      for (const u of urls) { parts.push('--- TinyFetch: ' + u); try { parts.push(fmt(await callFetch(u))); fetched++; } catch (e) { parts.push('TinyFetch failed: ' + e.message); } }
-      parts.push('\nShield check: flag any sudden cluster of 1-star reviews (several inside a short window, similar claims, or claims about things this business does not sell) and state the pattern. Build the evidence packet: every flagged review with full text, date, reviewer name exactly as shown, and URL. Then prep the text for Google\'s merchant-extortion report form from the packet, ready for the owner\'s final click, and list the names the owner still needs to cross-check against real customers. Never invent a review, a date, or a URL. If the listing could not be fetched, mark it HELD instead of guessing.');
-      text = parts.join('\n\n');
-      summary = { counts: 'Fetched ' + fetched + ' page(s)', bullets: titles.length ? titles : ['No listing found. Check the business name and town, or paste the listing link under More options.'] };
     } else {
       const tone = $('tone') ? $('tone').value.trim() : '', banned = $('banned') ? $('banned').value.trim() : '';
       const parts = ['Topic: ' + input, 'Tone: ' + (tone || '(not given)'), 'Banned words: ' + (banned || '(none)'), ''];
