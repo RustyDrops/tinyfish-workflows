@@ -44,6 +44,7 @@
   .band.watch { background: linear-gradient(120deg, #0064D1, #7B61FF); }
   .band.gap { background: linear-gradient(120deg, #1599B8, #0082FB); }
   .band.shield { background: linear-gradient(120deg, #C93A26, #7B61FF); }
+  .band.guard { background: linear-gradient(120deg, #7B61FF, #F2604C); }
   .band h1 { margin: 0 0 4px; font-size: 24px; letter-spacing: -.01em; }
   .band p { margin: 0; font-size: 14px; opacity: .92; max-width: 560px; }
   .bandrow { display: flex; align-items: flex-start; gap: 14px; }
@@ -118,7 +119,7 @@
 <header class="topbar">
   <div class="topbar-in">
     <a class="brand" href="./"><span class="dot"></span>TinyFish Workflows</a>
-    <span class="pill">Advent · Day 7 of 24</span>
+    <span class="pill">Advent · Day 8 of 24</span>
     <div class="keybox" id="keyBox">
       <span id="keyEntry">
         <input type="password" id="apiKey" placeholder="Paste your TinyFish key" autocomplete="off">
@@ -157,7 +158,8 @@
       <button class="tab" data-wf="weekly-web-sweep">Day 4 · Weekly Web Sweep</button>
       <button class="tab" data-wf="review-reply-batch">Day 5 · Review Reply Batch</button>
       <button class="tab" data-wf="no-show-watch">Day 6 · No-Show Watch</button>
-      <button class="tab active" data-wf="review-gap-audit">Day 7 · Review Gap Audit</button>
+      <button class="tab" data-wf="review-gap-audit">Day 7 · Review Gap Audit</button>
+      <button class="tab active" data-wf="quote-price-guard">Day 8 · Quote Price Guard</button>
     </div>
 
     <div class="cols">
@@ -288,6 +290,17 @@
     </div>
     <div class="card">
       <div class="iconrow">
+        <span class="doticon" style="background:#4B32B8">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M20.59 13.41 11.17 4H4v7.17l9.41 9.42a2 2 0 0 0 2.83 0l4.18-4.18a2 2 0 0 0 0-2.83z"/><circle cx="7.5" cy="7.5" r="1.3"/></svg>
+        </span>
+        <span class="pill">Day 8</span>
+      </div>
+      <h3>Quote Price Guard</h3>
+      <p>Re-checks every priced item in your open quotes against the live supplier page each week. Anything that moved, up, down, or out of stock, is flagged with the old price beside the new one, and the digest totals the dollars at price risk. Runs in about 2 minutes, saves about 1 hour.</p>
+      <button class="btn ghost small" data-open="quote-price-guard">Open in workbench</button>
+    </div>
+    <div class="card">
+      <div class="iconrow">
         <span class="doticon" style="background:#F2604C">
           <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3l1.9 4.6L18.5 9l-4.6 1.4L12 15l-1.9-4.6L5.5 9l4.6-1.4z"/><path d="M19 15l.8 2 2 .8-2 .8-.8 2-.8-2-2-.8 2-.8z"/></svg>
         </span>
@@ -323,7 +336,8 @@ const ICONS = {
   reply: '<svg viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M21 11.5a8.38 8.38 0 0 1-8.5 8.5 8.5 8.5 0 0 1-3.8-.9L3 21l1.9-5.7a8.38 8.38 0 1 1 16.1-3.8z"/><path d="M8.5 10.5h7M8.5 13.5h4"/></svg>',
   watch: '<svg viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="5" width="18" height="16" rx="2"/><path d="M3 10h18M8 3v4M16 3v4"/><path d="M9 15.5l2 2 4-4"/></svg>',
   gap: '<svg viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M5 20v-6M11 20V6M17 20v-9"/><path d="M3 20h18"/></svg>',
-  shield: '<svg viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3l7 3v5c0 4.6-3 8.6-7 10-4-1.4-7-5.4-7-10V6z"/><path d="M9.3 12l2 2 3.6-4.2"/></svg>'
+  shield: '<svg viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3l7 3v5c0 4.6-3 8.6-7 10-4-1.4-7-5.4-7-10V6z"/><path d="M9.3 12l2 2 3.6-4.2"/></svg>',
+  guard: '<svg viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M20.59 13.41 11.17 4H4v7.17l9.41 9.42a2 2 0 0 0 2.83 0l4.18-4.18a2 2 0 0 0 0-2.83z"/><circle cx="7.5" cy="7.5" r="1.3"/></svg>'
 };
 const WF = {
   'live-source-check': {
@@ -468,8 +482,28 @@ const WF = {
     ask: 'From the fetched data below, build the review gap audit: 1) one table with my business plus every competitor found (about 15), each with rating, review count, and link, ranked by review count with mine marked, 2) the gap in one line: my count against the top competitor and the median, 3) the exact phrases happy customers use about the competitors at 80+ reviews, quoted from the fetched text, 4) a short list of ask phrases built from those words, for in-person use. Use only businesses and numbers in the data. If a listing could not be fetched, mark it HELD instead of guessing. Never invent a rating, a count, or a quote.',
     runner: 'projects/review-gap-audit/'
   },
+  'quote-price-guard': {
+    day: 'Day 8 · Dec 8', title: 'Quote Price Guard', band: 'guard', icon: 'guard',
+    desc: 'Enter your business name and your open quote items. TinyFish re-checks every priced item against the live supplier page, flags anything that moved up, down, or out of stock with the old price beside the new one, and totals the dollars at price risk.',
+    runBadge: 'Runs in about 2 minutes', saveBadge: 'Saves about 1 hour', hideBadges: true,
+    inputLabel: 'Your business name',
+    demoInput: 'Redbud Remodeling',
+    more: [
+      { id: 'town', label: 'Town', rows: 1, ph: 'e.g. Ada, Oklahoma' },
+      { id: 'items', label: 'Open quote items, one per line: item, quoted price, supplier page link (optional)', rows: 3, ph: 'e.g. White oak stair treads (set of 6), $84.00 each' }
+    ],
+    steps: ['TinySearch finds the supplier page for each priced item in your open quotes.', 'TinyFetch reads the live price and stock status on each page.', 'Anything that moved, up, down, or out of stock, is flagged with the old price beside the new one.', 'The digest totals one number: dollars at price risk.', 'A follow-up with honest pricing is drafted for you. You send it, the guard never does.'],
+    demoSummary: { counts: 'Demo run · 3 example items checked · 1 up, 1 down, 1 out of stock', bullets: ['Stair treads up $12.50 each: $75.00 at price risk on the set', 'Paint down $17.00, no action needed', 'Hinges out of stock at the quoted supplier'] },
+    demoText: 'Demo result — add your TinyFish key to run your own\n\nEXAMPLE DATA: invented example business (Redbud Remodeling) and invented example supplier prices.\n\nQuote Price Guard\n- Items checked: 3 priced items from 1 open quote.\n- White oak stair treads (set of 6): quoted $84.00 each, live supplier price $96.50 each. UP $12.50 each, $75.00 on the set.\n- Exterior latex paint, 5 gal: quoted $189.00, live supplier price $172.00. DOWN $17.00. Good news, no action needed.\n- Soft-close cabinet hinges (box of 40): quoted $6.25 each, live supplier page shows out of stock. No live price to compare.\n- Dollars at price risk: $75.00, the amount that would come out of the margin if the customer says yes at the quoted price.\n- A follow-up draft with the honest pricing is ready for the owner to send. The guard never sends it.',
+    step2Title: 'Step 2 · Check the prices with your AI',
+    step2Sub: 'Your AI compares every quoted price with the live supplier page, flags what moved, and drafts the follow-up with honest pricing.',
+    chips: null,
+    role: 'You are my pricing analyst.',
+    ask: 'From the fetched supplier pages below, build the weekly price check: 1) one line per quoted item: item, quoted price, live supplier price exactly as shown on the fetched page, and the flag (UP, DOWN, OUT OF STOCK, or NO CHANGE) with the dollar difference, 2) the dollars at price risk: the total of the up moves across my open quotes, with the lines that make it up, 3) a follow-up draft for the customer with the honest pricing, ready for me to send. Use only prices on the fetched pages. If a price is not on the fetched page, mark that item HELD instead of guessing. Never invent a price, a stock status, or a supplier. You draft the follow-up; I send it.',
+    runner: 'projects/quote-price-guard/'
+  }
 };
-let current = 'review-gap-audit';
+let current = 'quote-price-guard';
 let lastResults = '';
 let lastSummary = null;
 let chipChoice = {};
@@ -700,6 +734,28 @@ $('runBtn').onclick = async () => {
       parts.push('\nGap table: build one table with my business plus every competitor found (about 15), rating, review count, and link for each, ranked by review count with mine marked. Then quote the exact phrases happy customers use about the competitors at 80+ reviews, from the fetched text only. Never invent a rating, a review count, or a quote. If a listing could not be fetched, mark it HELD instead of guessing.');
       text = parts.join('\n\n');
       summary = { counts: 'Fetched ' + fetched + ' listing page(s)', bullets: titles.length ? titles : ['No listings found. Check the business name and town and run again.'] };
+    } else if (current === 'quote-price-guard') {
+      const town = $('town') ? $('town').value.trim() : '';
+      const lines = $('items') ? $('items').value.split('\n').map(x => x.trim()).filter(Boolean).slice(0, 8) : [];
+      const parts = ['Business: ' + input + (town ? ' — ' + town : ''), '', 'Open quote items (quoted prices as given):'];
+      lines.forEach(l => parts.push('- ' + l));
+      if (!lines.length) parts.push('(none given, add items under More options)');
+      let urls = [], titles = [];
+      for (const l of lines) {
+        const m = l.match(/https?:\/\/\S+/);
+        if (m) { urls.push(m[0]); continue; }
+        const name = l.replace(/\$[\d,]+(\.\d{2})?/g, '').replace(/,+\s*$/, '').trim();
+        parts.push('--- TinySearch: ' + name + ' buy price');
+        try { const d = await callSearch(name + ' buy price'); parts.push(fmt(d)); const u = urlsFrom(d, 3); if (u.length) urls.push(u[0]); if (!titles.length) titles = titlesFrom(d, 3); }
+        catch (e) { parts.push('TinySearch failed: ' + e.message); }
+      }
+      urls = [...new Set(urls)].slice(0, 8);
+      parts.push('', 'Fetched supplier pages, read the live price and stock status on each:');
+      let fetched = 0;
+      for (const u of urls) { parts.push('--- TinyFetch: ' + u); try { parts.push(fmt(await callFetch(u))); fetched++; } catch (e) { parts.push('TinyFetch failed: ' + e.message); } }
+      parts.push('\nPrice check: for each quoted item, compare the quoted price with the live price on the fetched supplier page and flag it UP, DOWN, OUT OF STOCK, or NO CHANGE, with the old price next to the new one and the dollar difference. Total the dollars at price risk: the up moves across the open quotes. Then draft the customer follow-up with the honest pricing, ready for the owner to send. Never invent a price or a stock status: if a price is not on the fetched page, mark that item HELD instead of guessing.');
+      text = parts.join('\n\n');
+      summary = { counts: 'Fetched ' + fetched + ' supplier page(s)', bullets: titles.length ? titles : ['No supplier pages found. Add a supplier page link to an item under More options and run again.'] };
     } else {
       const tone = $('tone') ? $('tone').value.trim() : '', banned = $('banned') ? $('banned').value.trim() : '';
       const parts = ['Topic: ' + input, 'Tone: ' + (tone || '(not given)'), 'Banned words: ' + (banned || '(none)'), ''];
