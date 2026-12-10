@@ -46,6 +46,7 @@
   .band.shield { background: linear-gradient(120deg, #C93A26, #7B61FF); }
   .band.guard { background: linear-gradient(120deg, #7B61FF, #F2604C); }
   .band.door { background: linear-gradient(120deg, #0064D1, #1599B8); }
+  .band.faq { background: linear-gradient(120deg, #1599B8, #7B61FF); }
   .band h1 { margin: 0 0 4px; font-size: 24px; letter-spacing: -.01em; }
   .band p { margin: 0; font-size: 14px; opacity: .92; max-width: 560px; }
   .bandrow { display: flex; align-items: flex-start; gap: 14px; }
@@ -120,7 +121,7 @@
 <header class="topbar">
   <div class="topbar-in">
     <a class="brand" href="./"><span class="dot"></span>TinyFish Workflows</a>
-    <span class="pill">Advent · Day 9 of 24</span>
+    <span class="pill">Advent · Day 10 of 24</span>
     <div class="keybox" id="keyBox">
       <span id="keyEntry">
         <input type="password" id="apiKey" placeholder="Paste your TinyFish key" autocomplete="off">
@@ -161,7 +162,8 @@
       <button class="tab" data-wf="no-show-watch">Day 6 · No-Show Watch</button>
       <button class="tab" data-wf="review-gap-audit">Day 7 · Review Gap Audit</button>
       <button class="tab" data-wf="quote-price-guard">Day 8 · Quote Price Guard</button>
-      <button class="tab active" data-wf="lead-door-audit">Day 9 · Lead Door Audit</button>
+      <button class="tab" data-wf="lead-door-audit">Day 9 · Lead Door Audit</button>
+      <button class="tab active" data-wf="weekend-faq-bank">Day 10 · Weekend FAQ Bank</button>
     </div>
 
     <div class="cols">
@@ -312,6 +314,18 @@
       <p>Mystery-shops your own front doors once a month: every contact form link, click-to-call and booking link followed, every promise on your site checked against the next page, plus the door table for your 10 nearest competitors. Dead doors ranked by lost leads. Runs in about 20 minutes, saves about 3 hours.</p>
       <button class="btn ghost small" data-open="lead-door-audit">Open in workbench</button>
     </div>
+    <div class="card">
+      <div class="iconrow">
+        <span class="doticon" style="background:#1599B8">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="9"/><path d="M9.5 9.3a2.6 2.6 0 1 1 3.4 2.5c-.7.3-.9.7-.9 1.4"/><circle cx="12" cy="17" r="0.6"/></svg>
+        </span>
+        <span class="pill">Day 10</span>
+      </div>
+      <h3>Weekend FAQ Bank</h3>
+      <p>Sweeps your public questions weekly from Google Q and A, review sites, and product pages, groups them by question, checks each answer against the live page so price and stock are current, and drafts your top 5 ready-to-send replies plus a pinned FAQ. Runs in about 30 minutes, saves about 5 hours.</p>
+      <button class="btn ghost small" data-open="weekend-faq-bank">Open in workbench</button>
+    </div>
+
 
     <div class="card">
       <div class="iconrow">
@@ -352,7 +366,8 @@ const ICONS = {
   gap: '<svg viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M5 20v-6M11 20V6M17 20v-9"/><path d="M3 20h18"/></svg>',
   shield: '<svg viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3l7 3v5c0 4.6-3 8.6-7 10-4-1.4-7-5.4-7-10V6z"/><path d="M9.3 12l2 2 3.6-4.2"/></svg>',
   guard: '<svg viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M20.59 13.41 11.17 4H4v7.17l9.41 9.42a2 2 0 0 0 2.83 0l4.18-4.18a2 2 0 0 0 0-2.83z"/><circle cx="7.5" cy="7.5" r="1.3"/></svg>',
-  door: '<svg viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M13 4h5a1 1 0 0 1 1 1v14a1 1 0 0 1-1 1h-5z"/><path d="M13 4H6a1 1 0 0 0-1 1v14a1 1 0 0 0 1 1h7z"/><circle cx="15.5" cy="12" r="1"/></svg>'
+  door: '<svg viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M13 4h5a1 1 0 0 1 1 1v14a1 1 0 0 1-1 1h-5z"/><path d="M13 4H6a1 1 0 0 0-1 1v14a1 1 0 0 0 1 1h7z"/><circle cx="15.5" cy="12" r="1"/></svg>',
+  faq: '<svg viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="9"/><path d="M9.5 9.3a2.6 2.6 0 1 1 3.4 2.5c-.7.3-.9.7-.9 1.4"/><circle cx="12" cy="17" r="0.6"/></svg>'
 };
 const WF = {
   'live-source-check': {
@@ -536,9 +551,29 @@ const WF = {
     role: 'You are my lead door auditor.',
     ask: 'From the fetched page data below, build the audit: 1) list every lead door per site (form link, booking link, phone link, quote link, email link), 2) for each failed door give the page, link text, target URL, what came back, and an impact rank (dead or wrong contact or booking target first, phone mismatch second, buried or mislabeled third), 3) list competitor failures separately as market notes, 4) never claim a form was submitted or a booking started, and mark any page that could not be fetched as HELD.',
     runner: 'projects/lead-door-audit/'
+  },
+  'weekend-faq-bank': {
+    day: 'Day 10 · Dec 10', title: 'Weekend FAQ Bank', band: 'faq', icon: 'faq',
+    desc: 'Enter your business name and town. TinyFish sweeps your public questions from reviews, Q and A sections, and product pages, groups them by question, and checks each answer against your live pages so the price and stock in every answer are current.',
+    runBadge: 'Runs in about 30 minutes', saveBadge: 'Saves about 5 hours', hideBadges: true,
+    inputLabel: 'Your business name',
+    demoInput: 'Sunrise Bakery',
+    more: [
+      { id: 'town', label: 'Town', rows: 1, ph: 'e.g. Example Town' },
+      { id: 'topics', label: 'Topics to focus on, or a page link (optional)', rows: 1, ph: 'e.g. birthday orders, parking' }
+    ],
+    steps: ['TinySearch collects the real public questions customers ask about your business.', 'TinyFetch pulls your live product, FAQ, and policy pages.', 'Questions are grouped by what is asked, duplicates merged with their ask counts.', 'Each answer is checked against the live page, so price and stock are current.', 'Your top 5 ready-to-send replies are drafted plus a pinned FAQ. A question no live page answers is marked HELD for you, never invented.'],
+    demoSummary: { counts: 'Demo run · 9 questions collected · 6 grouped entries · 5 ready · 1 held', bullets: ['Do you take birthday cake orders? Asked 3 times, answered from the orders page', 'Is there parking nearby? Asked 2 times, answered from the visit page', 'HELD: Do you deliver outside town? No live page answers it'] },
+    demoText: 'Demo result — add your TinyFish key to run your own\n\nEXAMPLE DATA: invented example questions and invented example answers.\n\nWeekend FAQ Bank\n- Questions collected: 9. Grouped entries: 6. Ready: 5. HELD: 1.\n- ENTRY: Do you take birthday cake orders? Asked 3 times. Answer (invented example): Yes, with two days notice, per the fetched orders page.\n- ENTRY: Is there parking nearby? Asked 2 times. Answer (invented example): Street parking on the same block, per the fetched visit page.\n- HELD: Do you deliver outside town? No fetched page answers this. Owner to answer.',
+    step2Title: 'Step 2 · Build the FAQ bank with your AI',
+    step2Sub: 'Your AI groups the questions, writes each answer only from your fetched pages with its source, and marks the rest HELD.',
+    chips: null,
+    role: 'You are my FAQ researcher.',
+    ask: 'From the fetched data below, build the FAQ bank: 1) group duplicate questions, keep the ask count and source pages, 2) write each answer only from what a fetched business or product page actually says, with its source URL, 3) mark any question no live page answers as HELD for the owner, never invent an answer, and mark any page that could not be fetched as HELD.',
+    runner: 'projects/weekend-faq-bank/'
   }
 };
-let current = 'lead-door-audit';
+let current = 'weekend-faq-bank';
 let lastResults = '';
 let lastSummary = null;
 let chipChoice = {};
@@ -804,6 +839,21 @@ $('runBtn').onclick = async () => {
       let fetched = 0;
       for (const u of toFetch) { parts.push('--- ' + u); try { parts.push(fmt(await callFetch(u))); fetched++; } catch (e) { parts.push('TinyFetch failed: ' + e.message); } }
       parts.push('\nDoor audit: list every lead door per site (form link, booking link, phone link, quote link, email link) from the fetched pages, fetch-check each target, and rank failures by lost lead impact, dead or wrong contact or booking target first, phone mismatch second, buried or mislabeled third. Never claim a form was submitted or a booking started. Mark any page that could not be fetched as HELD instead of guessing.');
+      text = parts.join('\n\n');
+      summary = { counts: 'Fetched ' + fetched + ' page(s)', bullets: titles.length ? titles : ['No pages found. Check the business name and town and run again.'] };
+    } else if (current === 'weekend-faq-bank') {
+      const town = $('town') ? $('town').value.trim() : '';
+      const topics = $('topics') ? $('topics').value.trim() : '';
+      const parts = ['Weekend FAQ Bank - ' + new Date().toDateString(), 'Business: ' + input + (town ? ' - ' + town : ''), 'Topics: ' + (topics || '(none given)'), '', '--- Search results'];
+      let urls = [], titles = [];
+      try { const d = await callSearch(input + ' ' + town + ' questions customers ask'); parts.push(fmt(d)); urls = urls.concat(urlsFrom(d, 8)); titles = titlesFrom(d, 3); } catch (e) { parts.push('TinySearch failed: ' + e.message); }
+      try { const d2 = await callSearch(input + ' ' + town + ' reviews questions'); parts.push(fmt(d2)); urls = urls.concat(urlsFrom(d2, 8)); } catch (e) { parts.push('TinySearch failed: ' + e.message); }
+      const link = /^https?:\/\//.test(topics) ? topics : '';
+      const toFetch = [...new Set((link ? [link] : []).concat(urls))].slice(0, 8);
+      parts.push('', '--- TinyFetch: ' + toFetch.length + ' page(s)');
+      let fetched = 0;
+      for (const u of toFetch) { parts.push('--- ' + u); try { parts.push(fmt(await callFetch(u))); fetched++; } catch (e) { parts.push('TinyFetch failed: ' + e.message); } }
+      parts.push('\nFAQ bank: group the public questions found by what is asked, keep ask counts and source pages, write each answer only from what a fetched page says with its source URL, and mark any question no fetched page answers as HELD. Never invent an answer.');
       text = parts.join('\n\n');
       summary = { counts: 'Fetched ' + fetched + ' page(s)', bullets: titles.length ? titles : ['No pages found. Check the business name and town and run again.'] };
     } else {
