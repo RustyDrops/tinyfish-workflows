@@ -47,6 +47,7 @@
   .band.guard { background: linear-gradient(120deg, #7B61FF, #F2604C); }
   .band.door { background: linear-gradient(120deg, #0064D1, #1599B8); }
   .band.faq { background: linear-gradient(120deg, #1599B8, #7B61FF); }
+  .band.stock { background: linear-gradient(120deg, #E8960C, #F2604C); }
   .band h1 { margin: 0 0 4px; font-size: 24px; letter-spacing: -.01em; }
   .band p { margin: 0; font-size: 14px; opacity: .92; max-width: 560px; }
   .bandrow { display: flex; align-items: flex-start; gap: 14px; }
@@ -121,7 +122,7 @@
 <header class="topbar">
   <div class="topbar-in">
     <a class="brand" href="./"><span class="dot"></span>TinyFish Workflows</a>
-    <span class="pill">Advent · Day 10 of 24</span>
+    <span class="pill">Advent · Day 11 of 24</span>
     <div class="keybox" id="keyBox">
       <span id="keyEntry">
         <input type="password" id="apiKey" placeholder="Paste your TinyFish key" autocomplete="off">
@@ -163,7 +164,8 @@
       <button class="tab" data-wf="review-gap-audit">Day 7 · Review Gap Audit</button>
       <button class="tab" data-wf="quote-price-guard">Day 8 · Quote Price Guard</button>
       <button class="tab" data-wf="lead-door-audit">Day 9 · Lead Door Audit</button>
-      <button class="tab active" data-wf="weekend-faq-bank">Day 10 · Weekend FAQ Bank</button>
+      <button class="tab" data-wf="weekend-faq-bank">Day 10 · Weekend FAQ Bank</button>
+      <button class="tab active" data-wf="reorder-stock-check">Day 11 · Reorder Stock Check</button>
     </div>
 
     <div class="cols">
@@ -326,6 +328,18 @@
       <button class="btn ghost small" data-open="weekend-faq-bank">Open in workbench</button>
     </div>
 
+    <div class="card">
+      <div class="iconrow">
+        <span class="doticon" style="background:#E8960C">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M21 8l-9-5-9 5v8l9 5 9-5z"/><path d="M3 8l9 5 9-5"/><path d="M12 13v8"/></svg>
+        </span>
+        <span class="pill">Day 11</span>
+      </div>
+      <h3>Reorder Stock Check</h3>
+      <p>Walks your reorder list across every supplier page weekly: stock, current price, pack-size changes, with an alternate supplier search for anything out of stock. One list comes back: buy now, wait, substitute. Runs in about 15 minutes, saves about 2 hours.</p>
+      <button class="btn ghost small" data-open="reorder-stock-check">Open in workbench</button>
+    </div>
+
 
     <div class="card">
       <div class="iconrow">
@@ -367,7 +381,8 @@ const ICONS = {
   shield: '<svg viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3l7 3v5c0 4.6-3 8.6-7 10-4-1.4-7-5.4-7-10V6z"/><path d="M9.3 12l2 2 3.6-4.2"/></svg>',
   guard: '<svg viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M20.59 13.41 11.17 4H4v7.17l9.41 9.42a2 2 0 0 0 2.83 0l4.18-4.18a2 2 0 0 0 0-2.83z"/><circle cx="7.5" cy="7.5" r="1.3"/></svg>',
   door: '<svg viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M13 4h5a1 1 0 0 1 1 1v14a1 1 0 0 1-1 1h-5z"/><path d="M13 4H6a1 1 0 0 0-1 1v14a1 1 0 0 0 1 1h7z"/><circle cx="15.5" cy="12" r="1"/></svg>',
-  faq: '<svg viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="9"/><path d="M9.5 9.3a2.6 2.6 0 1 1 3.4 2.5c-.7.3-.9.7-.9 1.4"/><circle cx="12" cy="17" r="0.6"/></svg>'
+  faq: '<svg viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="9"/><path d="M9.5 9.3a2.6 2.6 0 1 1 3.4 2.5c-.7.3-.9.7-.9 1.4"/><circle cx="12" cy="17" r="0.6"/></svg>',
+  stock: '<svg viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M21 8l-9-5-9 5v8l9 5 9-5z"/><path d="M3 8l9 5 9-5"/><path d="M12 13v8"/></svg>'
 };
 const WF = {
   'live-source-check': {
@@ -571,9 +586,30 @@ const WF = {
     role: 'You are my FAQ researcher.',
     ask: 'From the fetched data below, build the FAQ bank: 1) group duplicate questions, keep the ask count and source pages, 2) write each answer only from what a fetched business or product page actually says, with its source URL, 3) mark any question no live page answers as HELD for the owner, never invent an answer, and mark any page that could not be fetched as HELD.',
     runner: 'projects/weekend-faq-bank/'
+  },
+  'reorder-stock-check': {
+    day: 'Day 11 · Dec 11', title: 'Reorder Stock Check', band: 'stock', icon: 'stock',
+    desc: 'Enter your business name and your first reorder item. TinyFish walks your reorder list across supplier pages: stock wording, live price, and pack size, compared with your baseline, with an alternate supplier search for anything out of stock.',
+    runBadge: 'Runs in about 15 minutes', saveBadge: 'Saves about 2 hours', hideBadges: true,
+    inputLabel: 'Your business name',
+    demoInput: 'Sunrise Bakery',
+    more: [
+      { id: 'town', label: 'Town', rows: 1, ph: 'e.g. Example Town' },
+      { id: 'items', label: 'First reorder item and supplier', rows: 1, ph: 'e.g. bread flour 50 lb, WebstaurantStore' },
+      { id: 'urgent', label: 'Extra focus or threshold (optional)', rows: 1, ph: 'e.g. flag price jumps over 10 percent' }
+    ],
+    steps: ['TinySearch finds each reorder item on its supplier\'s public site. TinyFetch pulls the product page.', 'Record stock wording exactly as shown, plus live price and pack size.', 'Compare with the baseline: flag stock outs and price jumps.', 'Anything out of stock gets an alternate supplier search, with a price.', 'You place every order yourself. The workflow never orders or pays.'],
+    demoSummary: { counts: 'Demo run · 4 items checked · 2 fine · 1 flagged · 1 held', bullets: ['FLAGGED: Coffee beans 1 kg bag, out of stock, price up 12 percent on baseline', 'FINE: Paper cups pack of 100, in stock, price unchanged', 'HELD: Trade only syrup, supplier page sits behind a trade login'] },
+    demoText: 'Demo result — add your TinyFish key to run your own\n\nEXAMPLE DATA: invented example items and invented example prices. Your run uses live fetched supplier pages.\n\nReorder Stock Check\n- Items checked: 4. Fine: 2. Flagged: 1. HELD: 1.\n- FLAGGED: Coffee beans 1 kg bag (invented item), page wording Out of stock, live price 14.00, previous baseline 12.50, jump +1.50 (+12 percent). Source: invented supplier page.\n- FINE: Paper cups pack of 100 (invented item), page wording In stock, price unchanged from baseline.\n- FINE: Sugar 2 kg (invented item), page wording In stock, price unchanged.\n- HELD: Trade only syrup, supplier page sits behind a trade login, not fetched.\n- Baseline table saved for the next check in this invented example.',
+    step2Title: 'Step 2 · Build the reorder report with your AI',
+    step2Sub: 'Your AI builds the report from the fetched data, in the exact output format for this workflow. You approve and act yourself.',
+    chips: null,
+    role: 'You are my reorder stock checker.',
+    ask: 'From the fetched supplier data below, build the check report: 1) record stock wording exactly as the page shows it and the live price per item, never guessing stock the page does not state, 2) flag out of stock items and price jumps at or above the threshold against the baseline, with amount and percent, 3) end with the baseline table for the next check, and mark any item that could not be verified as HELD.',
+    runner: 'projects/reorder-stock-check/'
   }
 };
-let current = 'weekend-faq-bank';
+let current = 'reorder-stock-check';
 let lastResults = '';
 let lastSummary = null;
 let chipChoice = {};
@@ -841,6 +877,21 @@ $('runBtn').onclick = async () => {
       parts.push('\nDoor audit: list every lead door per site (form link, booking link, phone link, quote link, email link) from the fetched pages, fetch-check each target, and rank failures by lost lead impact, dead or wrong contact or booking target first, phone mismatch second, buried or mislabeled third. Never claim a form was submitted or a booking started. Mark any page that could not be fetched as HELD instead of guessing.');
       text = parts.join('\n\n');
       summary = { counts: 'Fetched ' + fetched + ' page(s)', bullets: titles.length ? titles : ['No pages found. Check the business name and town and run again.'] };
+    } else if (current === 'reorder-stock-check') {
+      const town = $('town') ? $('town').value.trim() : '';
+      const items = $('items') ? $('items').value.trim() : '';
+      const urgent = $('urgent') ? $('urgent').value.trim() : '';
+      const parts = ['Reorder Stock Check - ' + new Date().toDateString(), 'Business: ' + input + (town ? ' - ' + town : ''), 'First item: ' + (items || '(none given)'), urgent ? 'Focus: ' + urgent : '', '', '--- Search results'];
+      let urls = [], titles = [];
+      try { const d = await callSearch((items || input) + ' supplier buy'); parts.push(fmt(d)); urls = urls.concat(urlsFrom(d, 8)); titles = titlesFrom(d, 3); } catch (e) { parts.push('TinySearch failed: ' + e.message); }
+      try { const d2 = await callSearch(input + ' supplies price'); parts.push(fmt(d2)); urls = urls.concat(urlsFrom(d2, 8)); } catch (e) { parts.push('TinySearch failed: ' + e.message); }
+      urls = [...new Set(urls)].slice(0, 8);
+      parts.push('', '--- TinyFetch: ' + urls.length + ' page(s)');
+      let fetched = 0;
+      for (const u of urls) { parts.push('--- ' + u); try { parts.push(fmt(await callFetch(u))); fetched++; } catch (e) { parts.push('TinyFetch failed: ' + e.message); } }
+      parts.push('\nReorder report: for each item, record the stock wording exactly as the fetched page shows it and the live price and pack size. Compare with the baseline and flag out of stock items and price jumps, with amount and percent. For anything out of stock, note the alternate supplier and price found in the fetched data. Mark anything that could not be verified as HELD instead of guessing. End with the baseline table for the next check.');
+      text = parts.join('\n\n');
+      summary = { counts: 'Fetched ' + fetched + ' page(s)', bullets: titles.length ? titles : ['No supplier pages found. Add the supplier name to the item and run again.'] };
     } else if (current === 'weekend-faq-bank') {
       const town = $('town') ? $('town').value.trim() : '';
       const topics = $('topics') ? $('topics').value.trim() : '';
