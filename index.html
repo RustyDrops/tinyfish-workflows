@@ -49,6 +49,7 @@
   .band.faq { background: linear-gradient(120deg, #1599B8, #7B61FF); }
   .band.stock { background: linear-gradient(120deg, #E8960C, #F2604C); }
   .band.fix { background: linear-gradient(120deg, #0064D1, #EFA00C); }
+  .band.social { background: linear-gradient(120deg, #7B61FF, #1599B8); }
   .band h1 { margin: 0 0 4px; font-size: 24px; letter-spacing: -.01em; }
   .band p { margin: 0; font-size: 14px; opacity: .92; max-width: 560px; }
   .bandrow { display: flex; align-items: flex-start; gap: 14px; }
@@ -123,7 +124,7 @@
 <header class="topbar">
   <div class="topbar-in">
     <a class="brand" href="./"><span class="dot"></span>TinyFish Workflows</a>
-    <span class="pill">Advent · Day 12 of 24</span>
+    <span class="pill">Advent · Day 13 of 24</span>
     <div class="keybox" id="keyBox">
       <span id="keyEntry">
         <input type="password" id="apiKey" placeholder="Paste your TinyFish key" autocomplete="off">
@@ -167,7 +168,8 @@
       <button class="tab" data-wf="lead-door-audit">Day 9 · Lead Door Audit</button>
       <button class="tab" data-wf="weekend-faq-bank">Day 10 · Weekend FAQ Bank</button>
       <button class="tab" data-wf="reorder-stock-check">Day 11 · Reorder Stock Check</button>
-      <button class="tab active" data-wf="storefront-fix-list">Day 12 · Storefront Fix List</button>
+      <button class="tab" data-wf="storefront-fix-list">Day 12 · Storefront Fix List</button>
+      <button class="tab active" data-wf="social-material-finder">Day 13 · Social Material Finder</button>
     </div>
 
     <div class="cols">
@@ -354,6 +356,18 @@
       <button class="btn ghost small" data-open="storefront-fix-list">Open in workbench</button>
     </div>
 
+    <div class="card">
+      <div class="iconrow">
+        <span class="doticon" style="background:#7B61FF">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="4" width="18" height="17" rx="2"/><path d="M3 9h18"/><path d="M8 2v4"/><path d="M16 2v4"/></svg>
+        </span>
+        <span class="pill">Day 13</span>
+      </div>
+      <h3>Social Material Finder</h3>
+      <p>Every Monday it sweeps local events, new arrivals, and the community calendar, checks every date and price, and drafts the week of posts from what it found. Anything that does not check out gets flagged, not drafted. You approve every draft.</p>
+      <button class="btn ghost small" data-open="social-material-finder">Open in workbench</button>
+    </div>
+
 
     <div class="card">
       <div class="iconrow">
@@ -397,7 +411,8 @@ const ICONS = {
   door: '<svg viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M13 4h5a1 1 0 0 1 1 1v14a1 1 0 0 1-1 1h-5z"/><path d="M13 4H6a1 1 0 0 0-1 1v14a1 1 0 0 0 1 1h7z"/><circle cx="15.5" cy="12" r="1"/></svg>',
   faq: '<svg viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="9"/><path d="M9.5 9.3a2.6 2.6 0 1 1 3.4 2.5c-.7.3-.9.7-.9 1.4"/><circle cx="12" cy="17" r="0.6"/></svg>',
   stock: '<svg viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M21 8l-9-5-9 5v8l9 5 9-5z"/><path d="M3 8l9 5 9-5"/><path d="M12 13v8"/></svg>',
-  fix: '<svg viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M3 9l1.7-5h14.6L21 9"/><path d="M3 9h18v2a3 3 0 0 1-6 0 3 3 0 0 1-6 0 3 3 0 0 1-6 0z"/><path d="M5 13v8h14v-8"/></svg>'
+  fix: '<svg viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M3 9l1.7-5h14.6L21 9"/><path d="M3 9h18v2a3 3 0 0 1-6 0 3 3 0 0 1-6 0 3 3 0 0 1-6 0z"/><path d="M5 13v8h14v-8"/></svg>',
+  social: '<svg viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="4" width="18" height="17" rx="2"/><path d="M3 9h18"/><path d="M8 2v4"/><path d="M16 2v4"/></svg>'
 };
 const WF = {
   'live-source-check': {
@@ -643,9 +658,30 @@ const WF = {
     role: 'You are my storefront auditor.',
     ask: 'From the fetched page data below, build the ranked fix list: 1) compare hours, phone, address, open or closed status, and prices on each page against the source of truth, quoting what the page says and what the truth says, 2) rank wrong hours first, then phone, prices, address, dead links, and stale seasonal pages, 3) count formatting-only differences separately as no-action, and mark any page that could not be fetched as HELD.',
     runner: 'projects/storefront-fix-list/'
+  },
+  'social-material-finder': {
+    day: 'Day 13 · Dec 13', title: 'Social Material Finder', band: 'social', icon: 'social',
+    desc: 'Enter your business name and town. TinyFish sweeps local events, new arrivals in your category, the community calendar, and supplier announcements, checks every date and price, and drafts the week of post material from what it found.',
+    runBadge: 'Weekly Monday sweep', saveBadge: 'No blank page', hideBadges: true,
+    inputLabel: 'Your business name',
+    demoInput: 'Example Bookshop',
+    more: [
+      { id: 'town', label: 'Town', rows: 1, ph: 'e.g. Example Town' },
+      { id: 'items', label: 'One source page or event link (optional)', rows: 1, ph: 'e.g. your library events page link' },
+      { id: 'urgent', label: 'Extra focus or threshold (optional)', rows: 1, ph: 'e.g. a date window or a category' }
+    ],
+    steps: ['TinySearch sweeps local events, new arrivals, the community calendar, and supplier announcements.', 'TinyFetch pulls each source page and every date, day, time, and price is recorded exactly as shown.', 'Any item whose source disagrees with itself gets flagged and held back from drafting.', 'One post is drafted per verified item, in your voice.', 'A monitor on the event pages flags a date change before the post goes out. You approve every draft.'],
+    demoSummary: { counts: 'Demo run · 5 items verified · 1 flagged · 1 held', bullets: ['VERIFIED: Library author talk, Tuesday 11:00 AM, date confirmed on the fetched page', 'FLAGGED: Author signing whose own event page lists two different dates', 'HELD: One supplier announcement page sits behind a login, not fetched'] },
+    demoText: 'Demo result — add your TinyFish key to run your own\n\nEXAMPLE DATA: invented example items. Your run uses live fetched public pages.\n\nSocial Material Pack\n- Items verified: 5. FLAGGED: 1. HELD: 1.\n- VERIFIED: Library author talk, Tuesday 11:00 AM, date and time confirmed on the fetched library page.\n- VERIFIED: 3 new releases, prices and on-sale dates confirmed on the fetched releases page.\n- VERIFIED: Community market day, Saturday, date confirmed on the community calendar.\n- FLAGGED: Author signing whose own event page lists two different dates. Held back from drafting.\n- HELD: One supplier announcement page sits behind a login, not fetched.\n- Drafts written for the 5 verified items.',
+    step2Title: 'Step 2 · Build the material pack with your AI',
+    step2Sub: 'Your AI builds the pack and drafts from the fetched data, in the exact output format for this workflow. You approve every draft.',
+    chips: null,
+    role: 'You are my social material finder.',
+    ask: 'From the fetched public web data below, build the material pack and draft posts: 1) list each finding with its date, day of the week, time, and price exactly as the fetched page shows them, never inventing a fact the page does not state, 2) flag any item whose source disagrees with itself about a date, showing both versions, and do not draft it, 3) draft one post per verified item in my voice, then mark any item that could not be verified as HELD.',
+    runner: 'projects/social-material-finder/'
   }
 };
-let current = 'storefront-fix-list';
+let current = 'social-material-finder';
 let lastResults = '';
 let lastSummary = null;
 let chipChoice = {};
@@ -944,6 +980,22 @@ $('runBtn').onclick = async () => {
       parts.push('\nFix list: compare hours, phone, address, open or closed status, and prices on each fetched page against the source of truth, quoting what the page says and what the truth says. Rank wrong hours first, then phone, prices, address, dead links, and stale seasonal pages. Count formatting-only differences separately as no-action. Mark any page that could not be fetched as HELD instead of guessing.');
       text = parts.join('\n\n');
       summary = { counts: 'Fetched ' + fetched + ' page(s)', bullets: titles.length ? titles : ['No pages found. Check the business name and town and run again.'] };
+    } else if (current === 'social-material-finder') {
+      const town = $('town') ? $('town').value.trim() : '';
+      const items = $('items') ? $('items').value.trim() : '';
+      const urgent = $('urgent') ? $('urgent').value.trim() : '';
+      const parts = ['Social Material Finder - ' + new Date().toDateString(), 'Business: ' + input + (town ? ' - ' + town : ''), 'Source link: ' + (items || '(none given)'), urgent ? 'Focus: ' + urgent : '', '', '--- Search results'];
+      let urls = [], titles = [];
+      try { const d = await callSearch(input + ' ' + town + ' events calendar'); parts.push(fmt(d)); urls = urls.concat(urlsFrom(d, 8)); titles = titlesFrom(d, 3); } catch (e) { parts.push('TinySearch failed: ' + e.message); }
+      try { const d2 = await callSearch(input + ' new arrivals announcements'); parts.push(fmt(d2)); urls = urls.concat(urlsFrom(d2, 8)); } catch (e) { parts.push('TinySearch failed: ' + e.message); }
+      const link = /^https?:\/\//.test(items) ? items : '';
+      urls = [...new Set((link ? [link] : []).concat(urls))].slice(0, 8);
+      parts.push('', '--- TinyFetch: ' + urls.length + ' page(s)');
+      let fetched = 0;
+      for (const u of urls) { parts.push('--- ' + u); try { parts.push(fmt(await callFetch(u))); fetched++; } catch (e) { parts.push('TinyFetch failed: ' + e.message); } }
+      parts.push('\nMaterial pack: list each finding with its date, day of the week, time, and price exactly as the fetched page shows them. Flag any item whose source disagrees with itself about a date, showing both versions, and do not draft it. Draft one post per verified item. Mark anything that could not be verified as HELD instead of guessing.');
+      text = parts.join('\n\n');
+      summary = { counts: 'Fetched ' + fetched + ' page(s)', bullets: titles.length ? titles : ['No sources found. Check the business name and town and run again.'] };
     } else if (current === 'weekend-faq-bank') {
       const town = $('town') ? $('town').value.trim() : '';
       const topics = $('topics') ? $('topics').value.trim() : '';
