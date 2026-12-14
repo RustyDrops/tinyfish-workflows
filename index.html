@@ -50,6 +50,7 @@
   .band.stock { background: linear-gradient(120deg, #E8960C, #F2604C); }
   .band.fix { background: linear-gradient(120deg, #0064D1, #EFA00C); }
   .band.social { background: linear-gradient(120deg, #7B61FF, #1599B8); }
+  .band.signal { background: linear-gradient(120deg, #F2604C, #7B61FF); }
   .band h1 { margin: 0 0 4px; font-size: 24px; letter-spacing: -.01em; }
   .band p { margin: 0; font-size: 14px; opacity: .92; max-width: 560px; }
   .bandrow { display: flex; align-items: flex-start; gap: 14px; }
@@ -124,7 +125,7 @@
 <header class="topbar">
   <div class="topbar-in">
     <a class="brand" href="./"><span class="dot"></span>TinyFish Workflows</a>
-    <span class="pill">Advent · Day 13 of 24</span>
+    <span class="pill">Advent · Day 14 of 24</span>
     <div class="keybox" id="keyBox">
       <span id="keyEntry">
         <input type="password" id="apiKey" placeholder="Paste your TinyFish key" autocomplete="off">
@@ -169,7 +170,8 @@
       <button class="tab" data-wf="weekend-faq-bank">Day 10 · Weekend FAQ Bank</button>
       <button class="tab" data-wf="reorder-stock-check">Day 11 · Reorder Stock Check</button>
       <button class="tab" data-wf="storefront-fix-list">Day 12 · Storefront Fix List</button>
-      <button class="tab active" data-wf="social-material-finder">Day 13 · Social Material Finder</button>
+      <button class="tab" data-wf="social-material-finder">Day 13 · Social Material Finder</button>
+      <button class="tab active" data-wf="buyer-signal-watch">Day 14 · Buyer Signal Watch</button>
     </div>
 
     <div class="cols">
@@ -368,6 +370,18 @@
       <button class="btn ghost small" data-open="social-material-finder">Open in workbench</button>
     </div>
 
+    <div class="card">
+      <div class="iconrow">
+        <span class="doticon" style="background:#F2604C">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M4.9 19.1a10 10 0 1 1 14.2 0"/><path d="M7.5 16.5a6 6 0 1 1 8.5 0"/><circle cx="12" cy="12" r="1.6"/></svg>
+        </span>
+        <span class="pill">Day 14</span>
+      </div>
+      <h3>Buyer Signal Watch</h3>
+      <p>Sweeps your 5 to 10 buyer phrases daily, shortlists the real public asks (right area, not competitors), and drafts a helpful reply in your voice. You approve and post. Nothing is auto-posted. The sweep runs in about 15 minutes.</p>
+      <button class="btn ghost small" data-open="buyer-signal-watch">Open in workbench</button>
+    </div>
+
 
     <div class="card">
       <div class="iconrow">
@@ -412,7 +426,8 @@ const ICONS = {
   faq: '<svg viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="9"/><path d="M9.5 9.3a2.6 2.6 0 1 1 3.4 2.5c-.7.3-.9.7-.9 1.4"/><circle cx="12" cy="17" r="0.6"/></svg>',
   stock: '<svg viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M21 8l-9-5-9 5v8l9 5 9-5z"/><path d="M3 8l9 5 9-5"/><path d="M12 13v8"/></svg>',
   fix: '<svg viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M3 9l1.7-5h14.6L21 9"/><path d="M3 9h18v2a3 3 0 0 1-6 0 3 3 0 0 1-6 0 3 3 0 0 1-6 0z"/><path d="M5 13v8h14v-8"/></svg>',
-  social: '<svg viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="4" width="18" height="17" rx="2"/><path d="M3 9h18"/><path d="M8 2v4"/><path d="M16 2v4"/></svg>'
+  social: '<svg viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="4" width="18" height="17" rx="2"/><path d="M3 9h18"/><path d="M8 2v4"/><path d="M16 2v4"/></svg>',
+  signal: '<svg viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M4.9 19.1a10 10 0 1 1 14.2 0"/><path d="M7.5 16.5a6 6 0 1 1 8.5 0"/><circle cx="12" cy="12" r="1.6"/></svg>'
 };
 const WF = {
   'live-source-check': {
@@ -679,9 +694,30 @@ const WF = {
     role: 'You are my social material finder.',
     ask: 'From the fetched public web data below, build the material pack and draft posts: 1) list each finding with its date, day of the week, time, and price exactly as the fetched page shows them, never inventing a fact the page does not state, 2) flag any item whose source disagrees with itself about a date, showing both versions, and do not draft it, 3) draft one post per verified item in my voice, then mark any item that could not be verified as HELD.',
     runner: 'projects/social-material-finder/'
+  },
+  'buyer-signal-watch': {
+    day: 'Day 14 · Dec 14', title: 'Buyer Signal Watch', band: 'signal', icon: 'signal',
+    desc: 'Enter your business name and town. TinyFish sweeps your 5 to 10 buyer phrases daily across public posts, shortlists the real asks (right area, not a competitor), and drafts a helpful reply in your voice. You approve and post; nothing is auto-posted.',
+    runBadge: 'Runs in about 15 minutes', saveBadge: 'Replaces hours of hunting', hideBadges: true,
+    inputLabel: 'Your business name',
+    demoInput: 'Example Coaching',
+    more: [
+      { id: 'town', label: 'Town', rows: 1, ph: 'e.g. Example Town' },
+      { id: 'items', label: 'First buyer phrase', rows: 1, ph: 'e.g. looking for a business coach' },
+      { id: 'urgent', label: 'Extra focus or threshold (optional)', rows: 1, ph: 'e.g. this week only' }
+    ],
+    steps: ['TinySearch sweeps your 5 to 10 buyer phrases across public posts, daily.', 'TinyFetch pulls each candidate thread so the ask can be read in full.', 'Shortlist only genuine buyer asks in your area: never a competitor, a marketing post, or your own posts.', 'Draft one helpful reply per ask in your voice: answer first, offer second.', 'You approve and post every reply yourself. Nothing is auto-posted.'],
+    demoSummary: { counts: 'Demo run · 5 threads found · 2 shortlisted · 2 rejected · 1 held', bullets: ['SHORTLISTED: A genuine ask in the service area, draft reply attached', 'REJECTED: One thread was a competitor marketing post, one was outside the area', 'HELD: One thread sits behind a login wall, not fetched'] },
+    demoText: 'Demo result — add your TinyFish key to run your own\n\nEXAMPLE DATA: invented example asks and invented example drafts. Your run uses live fetched public threads.\n\nBuyer Signal Watch\n- Threads found: 5. Shortlisted: 2. Rejected: 2. HELD: 1.\n- SHORTLISTED: Invented poster asks who to use for a service in the example town. Draft reply: a helpful answer first, in the owner voice.\n- SHORTLISTED: Second invented ask, right area, genuine question, draft reply attached.\n- REJECTED: One thread was a competitor marketing post. One was outside the service area.\n- HELD: One thread sits behind a login wall, not fetched.',
+    step2Title: 'Step 2 · Build the buyer shortlist with your AI',
+    step2Sub: 'Your AI builds the shortlist and drafts from the fetched data, in the exact output format for this workflow. You approve and post yourself.',
+    chips: null,
+    role: 'You are my buyer signal watcher.',
+    ask: 'From the fetched public threads below, build the daily shortlist: 1) keep only genuine buyer asks in my service area, never a competitor, a marketing post, or my own posts, 2) quote each ask briefly in the poster own words with platform, handle, date, and thread URL, 3) draft one helpful reply per ask in my voice, answer first and offer second, 4) list rejected threads with a one-line reason, and mark any thread that could not be verified as HELD. Never post anything.',
+    runner: 'projects/buyer-signal-watch/'
   }
 };
-let current = 'social-material-finder';
+let current = 'buyer-signal-watch';
 let lastResults = '';
 let lastSummary = null;
 let chipChoice = {};
@@ -996,6 +1032,21 @@ $('runBtn').onclick = async () => {
       parts.push('\nMaterial pack: list each finding with its date, day of the week, time, and price exactly as the fetched page shows them. Flag any item whose source disagrees with itself about a date, showing both versions, and do not draft it. Draft one post per verified item. Mark anything that could not be verified as HELD instead of guessing.');
       text = parts.join('\n\n');
       summary = { counts: 'Fetched ' + fetched + ' page(s)', bullets: titles.length ? titles : ['No sources found. Check the business name and town and run again.'] };
+    } else if (current === 'buyer-signal-watch') {
+      const town = $('town') ? $('town').value.trim() : '';
+      const items = $('items') ? $('items').value.trim() : '';
+      const urgent = $('urgent') ? $('urgent').value.trim() : '';
+      const parts = ['Buyer Signal Watch - ' + new Date().toDateString(), 'Business: ' + input + (town ? ' - ' + town : ''), 'First phrase: ' + (items || '(none given)'), urgent ? 'Focus: ' + urgent : '', '', '--- Search results'];
+      let urls = [], titles = [];
+      try { const d = await callSearch((items || input) + ' ' + town); parts.push(fmt(d)); urls = urls.concat(urlsFrom(d, 8)); titles = titlesFrom(d, 3); } catch (e) { parts.push('TinySearch failed: ' + e.message); }
+      try { const d2 = await callSearch('who do you use for ' + input + ' ' + town); parts.push(fmt(d2)); urls = urls.concat(urlsFrom(d2, 8)); } catch (e) { parts.push('TinySearch failed: ' + e.message); }
+      urls = [...new Set(urls)].slice(0, 8);
+      parts.push('', '--- TinyFetch: ' + urls.length + ' page(s)');
+      let fetched = 0;
+      for (const u of urls) { parts.push('--- ' + u); try { parts.push(fmt(await callFetch(u))); fetched++; } catch (e) { parts.push('TinyFetch failed: ' + e.message); } }
+      parts.push('\nShortlist: keep only genuine buyer asks in the service area, never a competitor, a marketing post, or our own posts. Quote each ask briefly with platform, handle, date, and thread URL. Draft one helpful reply per ask, answer first and offer second. List rejected threads with a one-line reason. Mark anything that could not be verified as HELD instead of guessing. Never post anything.');
+      text = parts.join('\n\n');
+      summary = { counts: 'Fetched ' + fetched + ' page(s)', bullets: titles.length ? titles : ['No threads found. Check the phrase and town and run again.'] };
     } else if (current === 'weekend-faq-bank') {
       const town = $('town') ? $('town').value.trim() : '';
       const topics = $('topics') ? $('topics').value.trim() : '';
